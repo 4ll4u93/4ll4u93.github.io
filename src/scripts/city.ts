@@ -334,7 +334,7 @@ export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
   const gl = context;
   const stages = [...hero.querySelectorAll<HTMLElement>('[data-stage]')];
   const tags = [...hero.querySelectorAll<HTMLElement>('[data-host]')];
-  const pause = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
+  const pause = hero.querySelector<HTMLButtonElement>('[data-pause]');
   const front = hero.querySelector<HTMLElement>('[data-front]') ?? document.createElement('div');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { legs, arrivals, breach } = schedule();
@@ -401,8 +401,11 @@ export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
   /** Position in the story: 0 to 1 is the first step, 1 to 2 the second, and so on. */
   function chapter() {
     if (!steps.length) return 0;
-    const first = steps[0].getBoundingClientRect();
-    return (innerHeight * 0.68 - first.top) / first.height;
+    // Steps differ in height, so measure within the one crossing the reading line.
+    const line = innerHeight * 0.68;
+    const boxes = steps.map((step) => step.getBoundingClientRect());
+    const i = Math.max(0, boxes.findLastIndex((box) => box.top <= line));
+    return i + (line - boxes[i].top) / boxes[i].height;
   }
   function storyTime(at: number) {
     const i = Math.min(marks.length - 2, Math.max(0, Math.floor(at)));
@@ -444,7 +447,7 @@ export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
     const at: Vec3 = [mix(wide[0], focus.x, walk), mix(0, 1.2, walk), mix(wide[2], focus.z, walk)];
     const reach = mix(away, near, walk);
     const eye: Vec3 = [at[0] + Math.sin(turn) * Math.cos(tilt) * reach, at[1] + Math.sin(tilt) * reach, at[2] + Math.cos(turn) * Math.cos(tilt) * reach];
-    const matrix = camera(eye, at, narrow ? 0.62 : 0.56, aspect, narrow ? [mix(0.04, 0, walk), mix(0.5, 0.42, walk)] : [mix(0.1, 0.34, walk), mix(0.2, 0, walk)]);
+    const matrix = camera(eye, at, narrow ? 0.62 : 0.56, aspect, narrow ? [mix(0.04, 0, walk), mix(steps.length ? 0.5 : 0.72, 0.42, walk)] : [mix(0.1, 0.34, walk), mix(steps.length ? 0.2 : 0.38, 0, walk)]);
 
     const live = Math.max(0, time);
     const segments = new Float32Array(legs.length * 4);
@@ -502,7 +505,9 @@ export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
       const p = [host.x, host.height, host.z, 1];
       const [x, y, , w] = [0, 1, 2, 3].map((r) => p.reduce((sum, v, c) => sum + v * matrix[c * 4 + r], 0));
       tag.style.transform = `translate(${((x / w) * 0.5 + 0.5) * canvas.clientWidth}px, ${(0.5 - (y / w) * 0.5) * canvas.clientHeight}px)`;
-      tag.classList.toggle('on', i < owned || (i === 0 && found > 0.5));
+      // On wide screens the left side belongs to the text.
+      const clear = narrow || walk < 0.5 || x / w > -0.15;
+      tag.classList.toggle('on', clear && (i < owned || (i === 0 && found > 0.5)));
       tag.classList.toggle('seen', i === 0 && !owned);
     });
     stages.forEach((stage, i) => {
@@ -562,8 +567,8 @@ export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
   hero.classList.add('live');
   if (still) return;
 
-  pause.hidden = false;
-  pause.addEventListener('click', () => {
+  if (pause) pause.hidden = false;
+  pause?.addEventListener('click', () => {
     paused = !paused;
     pause.textContent = paused ? 'Resume' : 'Pause';
   });

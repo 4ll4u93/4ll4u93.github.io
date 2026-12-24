@@ -34,13 +34,11 @@ export const SITE = {
   role: 'Offensive Security Consultant',
   location: 'Hanoi, Vietnam',
   exploitDb: 'https://www.exploit-db.com/?author=10220',
-  tagline: 'Offensive security consultant. I break into enterprise networks, cloud and applications with permission, then help close the way in.',
+  tagline: 'I break into enterprise networks, cloud and applications with permission, then help close the way in.',
   description:
     'I work in red teaming, penetration testing and attack surface management. This blog covers techniques, tooling and publicly disclosed vulnerabilities.',
   linkedin: '', // e.g. https://www.linkedin.com/in/...  (hidden while empty)
   email: 'doannmbk@gmail.com', // public; leave empty to hide
-
-  statement: 'I find the path an attacker would take through an enterprise, prove that it works, and help the people who own it shut it down.',
 
   about: [
     'I have worked in offensive security since 2017, starting in penetration testing and moving into red teaming, cloud security and attack surface management. I currently consult on attack surface management at National Australia Bank and am a Senior Consultant at Veilron Technologies.',
@@ -133,13 +131,13 @@ export interface Client {
 /** Only organisations that may be named in public. Others belong in private/clients.json. */
 export const CLIENTS: Client[] = [
   { name: 'National Australia Bank', work: 'Attack surface management', logo: 'nab.svg' },
-  { name: 'Agribank', work: 'Security training', logo: 'agribank.png' },
+  { name: 'Agribank', work: 'Security training', logo: 'agribank.svg' },
   { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png' },
   { name: 'VietCredit', work: 'Security training', logo: 'vietcredit.png' },
-  { name: 'Vietnam Customs', work: 'Security training', icon: 'container' },
+  { name: 'Vietnam Customs', work: 'Security training', logo: 'vietnam-customs.png' },
   { name: 'Vietnam Tax Authority', work: 'Security training', logo: 'vietnam-tax.png' },
   { name: 'CMC Cyber Security', work: 'Penetration testing lead', logo: 'cmc.svg' },
-  { name: 'Veilron Technologies', work: 'Red team consulting', icon: 'shield-check' },
+  { name: 'Veilron Technologies', work: 'Red team consulting', logo: 'veilron.png' },
 ];
 
 export const SERVICES = [
@@ -200,13 +198,24 @@ export const PROCESS = [
   { icon: 'rotate-ccw', name: 'Retest', text: 'Once your team has fixed the findings, I check that each one is really closed.' },
 ];
 
-/** Where confidential engagements took place, without naming anyone. */
-export const SECTORS = [
-  { icon: 'credit-card', name: 'Banking' },
-  { icon: 'smartphone', name: 'Fintech' },
-  { icon: 'landmark', name: 'Government' },
-  { icon: 'graduation-cap', name: 'Education technology' },
-  { icon: 'code', name: 'Software' },
+/** Engagements under confidentiality: the sector and the work, never the name.
+    The contracts require consent in writing before a client may be named. */
+export const CONFIDENTIAL = [
+  { icon: 'landmark', sector: 'Commercial bank', region: 'Southeast Asia', work: 'Red team, social engineering, web and mobile testing, architecture review' },
+  { icon: 'landmark', sector: 'Commercial bank', region: 'Southeast Asia', work: 'Red team exercise with the defending team' },
+  { icon: 'credit-card', sector: 'Digital bank', region: 'Southeast Asia', work: 'Red team and security posture assessment' },
+  { icon: 'smartphone', sector: 'Fintech company', region: 'Southeast Asia', work: 'External and internal red team' },
+  { icon: 'car', sector: 'Insurance services group', region: 'Southeast Asia', work: 'Web, network and wireless penetration tests' },
+  { icon: 'network', sector: 'Enterprise group', region: 'Asia', work: 'Firewall and VPN hardening review with retest' },
+  { icon: 'fingerprint', sector: 'Large enterprise', region: 'Asia', work: 'Application protection assessment, three rounds' },
+  { icon: 'house', sector: 'Smart home platform', region: 'Asia', work: 'Mobile security assessment, Android and iOS' },
+  { icon: 'factory', sector: 'Manufacturer', region: 'Europe', work: 'Web application penetration test with retest' },
+  { icon: 'calendar-clock', sector: 'Scheduling software', region: 'Europe', work: 'Web application and API penetration test' },
+  { icon: 'lock', sector: 'Business software', region: 'Europe', work: 'Authentication security assessment' },
+  { icon: 'siren', sector: 'Security operations', region: 'Europe', work: 'Incident response investigation and playbooks' },
+  { icon: 'users-round', sector: 'Enterprise HR platform', region: 'Vietnam', work: 'Penetration test and architecture review' },
+  { icon: 'graduation-cap', sector: 'Education platform', region: 'Vietnam', work: 'API penetration test' },
+  { icon: 'building-2', sector: 'Provincial government', region: 'Vietnam', work: 'Information security review' },
 ];
 
 /** The five steps told alongside the 3D scene. */

@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { WALKTHROUGH } from '../site';
+
+const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
+---
+<div class="track night" data-walk>
+  <div class="view">
+    <div class="scene" aria-hidden="true">
+      <canvas></canvas>
+      {hosts.map((host) => <span class="host" data-host><b>{host}</b></span>)}
+    </div>
+  </div>
+  <div class="steps wrap">
+    {WALKTHROUGH.map(({ stage, icon, attack, defence }, i) => (
+      <section class="step" data-step>
+        <div class="card">
+          {i === 0 && <h2>How an attack unfolds</h2>}
+          <h3><span class="mark"><Icon name={icon} size={26} /></span>{stage}</h3>
+          <p>{attack}</p>
+          <p class="stop"><strong><Icon name="shield-check" size={19} />What stops it</strong>{defence}</p>
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { startCity } from '../scripts/city';
+  // The second scene is only built when the reader gets near it.
+  const track = document.querySelector<HTMLElement>('[data-walk]')!;
+  new IntersectionObserver(
+    ([entry], watch) => {
+      if (!entry.isIntersecting) return;
+      watch.disconnect();
+      startCity(track.querySelector<HTMLElement>('.view')!, [...track.querySelectorAll<HTMLElement>('[data-step]')]);
+    },
+    { rootMargin: '80% 0px' },
+  ).observe(track);
+</script>
+
+<style>
+  .track { position: relative; margin-inline: calc(50% - 50vw); margin-top: clamp(4rem, 7vw, 7rem); background: var(--bg); color: var(--text); }
+  .view { --walk: 0; position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .scene { position: absolute; inset: 0; background: url('/city-red.webp') 60% 0 / cover; }
+  .scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--shade) / 0.9) 8%, rgb(var(--shade) / 0.45) 38%, transparent 62%), linear-gradient(to top, var(--bg), transparent 16%, transparent 84%, var(--bg)); pointer-events: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .live canvas { opacity: 1; transition: opacity 0.9s; }
+  .host { position: absolute; z-index: 1; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.35s; }
+  .host.on { opacity: 1; }
+  .host::before { content: ''; position: absolute; left: 0; bottom: 4px; width: 1px; height: 34px; background: var(--accent); }
+  .host b { position: absolute; left: 0; bottom: 38px; padding: 0.2rem 0.55rem; font: 600 0.9rem/1.4 var(--sans); white-space: nowrap; color: #180203; background: var(--accent); }
+  .host.seen::before, .host.seen b { background: #f1e4e5; }
+  .steps { position: relative; z-index: 1; margin-top: -100svh; pointer-events: none; }
+  .step { display: flex; align-items: center; min-height: 88svh; }
+  .step:first-child { min-height: 104svh; }
+  .card { max-width: 28rem; pointer-events: auto; }
+  h2 { margin-bottom: 2.25rem; }
+  h3 { display: flex; align-items: center; gap: 1rem; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; }
+  .mark { flex: none; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; color: var(--on-fill); background: var(--fill); border-radius: 3px; }
+  .card p { margin-top: 1.1rem; font-size: 1.15rem; line-height: 1.5; text-wrap: pretty; }
+  .card .stop { margin-top: 1.5rem; padding: 1.1rem 1.3rem; font-size: 1.05rem; background: color-mix(in srgb, var(--raised) 86%, transparent); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
+  .stop strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; font-weight: 600; color: var(--accent); }
+  @media (max-width: 45rem) {
+    .scene::after { background: linear-gradient(to top, var(--bg) 20%, rgb(var(--shade) / 0.72) 48%, transparent 66%); }
+    .step, .step:first-child { align-items: flex-end; min-height: 100svh; padding-bottom: 9svh; }
+    .card p { margin-top: 0.8rem; font-size: 1.05rem; }
+    .card .stop { margin-top: 1rem; padding: 0.9rem 1rem; font-size: 1rem; }
+  }
+  @media print { .track { display: none; } }
+</style>

@@ -1,75 +1,55 @@
 ---
+import Badge from './Badge.astro';
 import Icon from './Icon.astro';
-import { SITE, WALKTHROUGH } from '../site';
+import { CERTIFICATES, CLIENTS, CONFIDENTIAL, SITE, STATS } from '../site';
 
-const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
+const badges = CERTIFICATES.filter((cert) => !cert.expired);
+const logos = CLIENTS.filter((client) => client.logo);
 ---
-<div class="track night">
-  <section class="hero">
-    <div class="scene" aria-hidden="true">
-      <canvas></canvas>
-      {hosts.map((host) => <span class="host" data-host><b>{host}</b></span>)}
-    </div>
-    <div class="wrap front" data-front>
+<section class="hero night">
+  <div class="scene" aria-hidden="true"><canvas></canvas></div>
+  <div class="wrap front">
+    <div class="intro">
       <h1>{SITE.name.split(' ').map((word) => <Fragment><span class="word"><span data-text={word}>{word}</span></span>{' '}</Fragment>)}</h1>
-      <div class="under">
-        <p>{SITE.tagline}</p>
-        <div class="buttons">
-          <a class="button primary" href="/services/">See services <Icon name="arrow-right" size={19} /></a>
-          {SITE.email && <a class="button" href={`mailto:${SITE.email}`}><Icon name="mail" size={19} />Email me</a>}
-        </div>
+      <p class="role">{SITE.role}</p>
+      <p class="tagline">{SITE.tagline}</p>
+      <div class="buttons">
+        <a class="button primary" href="/services/">See services <Icon name="arrow-right" size={19} /></a>
+        <a class="button" href="/about/"><Icon name="file-text" size={19} />Full profile</a>
+        {SITE.email && <a class="button" href={`mailto:${SITE.email}`}><Icon name="mail" size={19} />Email me</a>}
       </div>
-      <ol>
-        {WALKTHROUGH.map(({ stage, icon, detail }) => (
-          <li class="done" data-stage><strong><Icon name={icon} size={18} />{stage}</strong><span>{detail}</span></li>
-        ))}
-      </ol>
-      <p class="note">Scroll to follow the attack, or <a href="#after">skip ahead</a>. <button type="button" data-pause hidden>Pause</button></p>
     </div>
-  </section>
 
-  <div class="steps wrap">
-    {WALKTHROUGH.map(({ stage, icon, attack, defence }) => (
-      <section class="step" data-step>
-        <div class="card">
-          <span class="mark"><Icon name={icon} size={30} /></span>
-          <h2>{stage}</h2>
-          <p>{attack}</p>
-          <p class="stop"><strong><Icon name="shield-check" size={19} />What stops it</strong>{defence}</p>
-        </div>
-      </section>
-    ))}
+    <dl class="stats">
+      {STATS.map(({ icon, value, label }) => <div><Icon name={icon} size={24} /><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+
+    <div class="strip">
+      <a href="/about/#certifications" class="label">Certified</a>
+      <ul class="badges">{badges.map((cert) => <li title={cert.name}><Badge cert={cert} /></li>)}</ul>
+    </div>
+    <div class="strip">
+      <a href="#organisations" class="label">Worked with</a>
+      <ul class="logos">{logos.map((client) => <li><img src={`/logos/${client.logo}`} alt={client.name} title={client.name} /></li>)}<li><a class="more" href="#organisations"><Icon name="lock" size={16} />{CONFIDENTIAL.length} more, confidential</a></li></ul>
+    </div>
+    <button type="button" class="pause" data-pause hidden>Pause</button>
   </div>
-</div>
-<div id="after"></div>
+</section>
 
 <script>
   import { startCity } from '../scripts/city';
-  startCity(document.querySelector<HTMLElement>('.hero')!, [...document.querySelectorAll<HTMLElement>('[data-step]')]);
+  startCity(document.querySelector<HTMLElement>('.hero')!);
 </script>
 
 <style>
-  .track { position: relative; background: var(--bg); color: var(--text); }
-  .hero { --walk: 0; position: sticky; top: 0; display: flex; align-items: flex-end; height: max(100svh, 40rem); overflow: hidden; }
+  .hero { position: relative; display: flex; align-items: flex-end; min-height: max(100svh, 44rem); overflow: hidden; background: var(--bg); color: var(--text); }
   .scene { position: absolute; inset: 0; background: url('/city-red.webp') 60% 0 / cover; }
-  .scene::after { content: ''; position: absolute; inset: 0; opacity: calc(1 - var(--walk)); background: linear-gradient(to top, var(--bg) 4%, rgb(var(--shade) / 0.86) 24%, rgb(var(--shade) / 0.3) 46%, transparent 62%), linear-gradient(to bottom, rgb(var(--shade) / 0.7), transparent 16%); pointer-events: none; }
-  .scene::before { content: ''; position: absolute; z-index: 1; inset: 0; opacity: var(--walk); background: linear-gradient(90deg, rgb(var(--shade) / 0.88) 8%, rgb(var(--shade) / 0.45) 38%, transparent 62%), linear-gradient(to top, var(--bg), transparent 18%); pointer-events: none; }
+  .scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 24%, rgb(var(--shade) / 0.82) 42%, rgb(var(--shade) / 0.25) 68%, transparent 80%), linear-gradient(to bottom, rgb(var(--shade) / 0.75), transparent 15%); pointer-events: none; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .live canvas { opacity: 1; transition: opacity 0.9s; }
 
-  .host { position: absolute; z-index: 1; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.35s; }
-  .host.on { opacity: 1; }
-  .host::before { content: ''; position: absolute; left: 0; bottom: 4px; width: 1px; height: 34px; background: var(--accent); transform-origin: bottom; }
-  .host.on::before { animation: grow 0.35s ease-out; }
-  .host b { position: absolute; left: 0; bottom: 38px; padding: 0.2rem 0.55rem; font: 600 0.88rem/1.4 var(--sans); white-space: nowrap; color: #180203; background: var(--accent); }
-  .host.seen::before, .host.seen b { background: #cfe8f5; }
-  .host:last-of-type::before { height: 46px; background: var(--alert); }
-  .host:last-of-type b { bottom: 50px; background: var(--alert); color: #1a0402; }
-  @keyframes grow { from { transform: scaleY(0); } }
-
-  .front { position: relative; z-index: 2; padding-block: 8rem 1.75rem; pointer-events: none; opacity: calc(1 - var(--walk) * 1.8); transform: translateY(calc(var(--walk) * -5rem)); }
-  .front :is(a, button, h1, p) { pointer-events: auto; }
-  h1 { font-size: clamp(3.3rem, 9.4vw, 9.6rem); font-weight: 560; font-stretch: 100%; line-height: 0.92; letter-spacing: -0.052em; margin-left: -0.045em; text-wrap: wrap; }
+  .front { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; gap: 0 3rem; padding-block: 9rem 1.5rem; }
+  h1 { font-size: clamp(2.9rem, 5.6vw, 5.7rem); font-weight: 560; line-height: 0.96; letter-spacing: -0.045em; margin-left: -0.04em; text-wrap: wrap; }
   .word { display: inline-block; overflow: hidden; padding: 0.06em 0.06em 0.2em 0; margin: -0.06em -0.05em -0.2em 0; }
   .word > span { display: inline-block; animation: lift 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
   .word:nth-child(2) > span { animation-delay: 0.34s; }
@@ -96,52 +76,43 @@ const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
     4%, 100% { opacity: 0; }
   }
   @keyframes lift { from { transform: translateY(115%) rotate(4deg); } }
-  .under { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-top: 1.6rem; animation: appear 1s 0.75s both; }
-  .under p { max-width: 35rem; text-wrap: balance; font-size: 1.22rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 78%, var(--bg)); }
+  .role { margin-top: 0.7rem; font-size: 1.35rem; font-weight: 600; color: var(--accent); }
+  .tagline { max-width: 34rem; margin-top: 0.6rem; font-size: 1.15rem; line-height: 1.5; text-wrap: pretty; color: color-mix(in srgb, var(--text) 84%, var(--bg)); }
+  .buttons { margin-top: 1.5rem; }
+  .intro > :not(h1), .stats, .strip { animation: appear 0.9s 0.55s both; }
   @keyframes appear { from { opacity: 0; transform: translateY(14px); } }
 
-  ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; margin: 2.75rem 0 0; padding: 0; list-style: none; animation: appear 1s 0.95s both; }
-  li { position: relative; padding-top: 0.85rem; font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
-  li::before, li::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: rgb(255 255 255 / 0.14); }
-  li::after { background: var(--accent); transform: scaleX(var(--part, 1)); transform-origin: left; }
-  li:last-child::after { background: var(--alert); }
-  li strong { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: color 0.3s; }
-  li span { display: block; opacity: 0; transition: opacity 0.4s; }
-  li.now strong, li.done strong { color: var(--text); }
-  li.done span { opacity: 1; }
-  .note { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); }
-  .note :is(button, a) { padding: 0.2rem 0; font: inherit; color: var(--text); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--line); box-shadow: 0 0 0 1px var(--line), 0 0 70px -24px rgb(var(--glow) / 0.6); }
+  .stats div { display: grid; grid-template-columns: 1fr auto; padding: 1.1rem 1.25rem; background: rgb(var(--shade) / 0.86); }
+  .stats :global(.icon) { grid-area: 1 / 2; color: var(--accent); }
+  dd { grid-area: 1 / 1; margin: 0; font-size: clamp(2.2rem, 3.2vw, 3.1rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
+  dt { grid-column: span 2; margin-top: 0.45rem; font-size: 0.97rem; line-height: 1.35; color: var(--muted); }
 
-  .steps { position: relative; z-index: 1; pointer-events: none; padding-bottom: 12svh; }
-  .step { display: flex; align-items: center; min-height: 88svh; }
-  .card { max-width: 27rem; pointer-events: auto; }
-  .card h2 { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.2rem); line-height: 1; }
-  .card p { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 86%, var(--bg)); text-wrap: pretty; }
-  .card .stop { margin-top: 1.75rem; padding: 1.1rem 1.3rem; font-size: 1.05rem; color: var(--text); background: color-mix(in srgb, var(--raised) 86%, transparent); border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.08); }
-  .mark { display: grid; place-items: center; width: 3.8rem; height: 3.8rem; margin-bottom: 1.4rem; color: var(--on-fill); background: var(--fill); border-radius: 3px; }
-  .step:last-child .mark { color: #240501; background: var(--alert); }
-  .stop strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; font-weight: 600; color: var(--accent); }
+  .strip { grid-column: 1 / -1; display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: 1.5rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  .stats + .strip { margin-top: 2rem; }
+  .label { color: var(--muted); text-decoration: none; }
+  .label:hover { color: var(--accent); }
+  .strip ul { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .badges li { width: 4.4rem; height: 4.4rem; transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .badges li:hover { transform: translateY(-5px) scale(1.08); }
+  .logos li { display: grid; place-items: center; }
+  .more { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; font-weight: 600; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  .logos img { display: block; max-width: 7.6rem; height: 2.6rem; object-fit: contain; }
+  .pause { position: absolute; right: 1.5rem; top: 5rem; padding: 0.3rem 0.5rem; font: 500 0.88rem/1.4 var(--sans); color: var(--muted); background: none; border: 0; cursor: pointer; }
+  .pause:hover { color: var(--text); }
 
+  @media (max-width: 62rem) {
+    .front { grid-template-columns: minmax(0, 1fr); padding-top: 14rem; }
+    .stats { margin-top: 2rem; }
+    .strip { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    .strip ul { flex-wrap: wrap; justify-content: flex-start; }
+    .badges li { width: 3.7rem; height: 3.7rem; }
+    .logos img { max-width: 7rem; height: 2.2rem; }
+  }
   @media (max-width: 45rem) {
-    .front { padding-bottom: 1.25rem; }
     h1 { font-size: clamp(2.9rem, 16.2vw, 6rem); }
     .word:first-child { display: block; }
-    .under { flex-direction: column; align-items: start; }
-    .under p { font-size: 1.1rem; }
-    ol { position: relative; gap: 0.4rem; min-height: 4.2rem; margin-top: 2rem; }
-    li { position: static; }
-    li::before, li::after { inset: 0 auto auto calc(var(--i) * 20%); width: calc(20% - 0.3rem); }
-    li:nth-child(1) { --i: 0; } li:nth-child(2) { --i: 1; } li:nth-child(3) { --i: 2; } li:nth-child(4) { --i: 3; } li:nth-child(5) { --i: 4; }
-    /* Only the latest stage keeps its text. */
-    li strong, li span, li.done span { position: absolute; left: 0; right: 0; opacity: 0; transition: none; }
-    li strong { top: 0.9rem; }
-    li span, li.done span { top: 2.4rem; }
-    li.done:not(:has(+ .done)) strong, li.done:not(:has(+ .done)) span { opacity: 1; }
-
-    .scene::before { background: linear-gradient(to top, var(--bg) 20%, rgb(var(--shade) / 0.7) 48%, transparent 66%); }
-    .step { align-items: flex-end; padding-bottom: 9svh; }
-    .card p { margin-top: 0.8rem; font-size: 1.05rem; }
-    .card .stop { margin-top: 1rem; padding: 0.9rem 1rem; font-size: 1rem; }
+    .stats div { padding: 0.9rem 1rem; }
   }
-  @media print { .track { display: none; } }
 </style>

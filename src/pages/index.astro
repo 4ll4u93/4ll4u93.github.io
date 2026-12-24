@@ -10,23 +10,17 @@ import Icon from '../components/Icon.astro';
 import PostCards from '../components/PostCards.astro';
 import Recognition from '../components/Recognition.astro';
 import Services from '../components/Services.astro';
-import Statement from '../components/Statement.astro';
-import Stats from '../components/Stats.astro';
-import Ticker from '../components/Ticker.astro';
+import Walkthrough from '../components/Walkthrough.astro';
 import { getPosts } from '../lib/posts';
-import { ADVISORIES, EXPERIENCE, SITE } from '../site';
+import { ADVISORIES, EXPERIENCE } from '../site';
 
 const posts = (await getPosts()).slice(0, 4);
-const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.svg', 'CMC Cyber Security': '/logos/cmc-mark.svg' };
+const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.svg', 'CMC Cyber Security': '/logos/cmc-mark.svg', 'Veilron Technologies': '/logos/veilron-mark.png' };
 ---
 <Base>
   <Hero slot="opening" />
 
-  <Stats />
-
-  <Ticker words={['Red team', 'Exploit', 'Initial access', 'Pivot', 'Domain admin']} />
-  <Demos />
-  <section class="section">
+  <section class="first">
     <div class="section-head">
       <h2>What I can take care of for you</h2>
       <a href="/services/">How an engagement runs</a>
@@ -35,9 +29,7 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
   </section>
 
   <Clients />
-
-  <section class="section"><Statement text={SITE.statement} /></section>
-
+  <Demos />
   <Honeycomb />
 
   <section class="section">
@@ -48,7 +40,7 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
     <ol class="jobs">
       {EXPERIENCE.map((job) => (
         <li class="rise">
-          <span class="logo night">{LOGOS[job.company] ? <img src={LOGOS[job.company]} alt="" loading="lazy" /> : <Icon name={job.company.startsWith('Veilron') ? 'shield-check' : 'users'} size={28} />}</span>
+          <span class="logo night">{LOGOS[job.company] ? <img src={LOGOS[job.company]} alt="" loading="lazy" /> : <Icon name="users" size={28} />}</span>
           <div>
             <h3>{job.role}</h3>
             <p>{job.company}</p>
@@ -69,6 +61,8 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
     <Recognition />
   </section>
 
+  <Walkthrough />
+
   <section class="section">
     <div class="section-head">
       <h2>Writing</h2>
@@ -81,6 +75,7 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
 </Base>
 
 <style>
+  .first { padding-top: 1rem; }
   .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .jobs li { display: grid; grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.2fr) 11.5rem; align-items: center; gap: 0.4rem 1.75rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
   .logo { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding: 0.7rem; color: var(--accent); background: var(--surface); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line); }

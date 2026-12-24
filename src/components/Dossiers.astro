@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { CONFIDENTIAL } from '../site';
+---
+<div class="files night">
+  <div class="top">
+    <h3><Icon name="file-lock" size={26} />{CONFIDENTIAL.length} engagements I cannot name</h3>
+    <p>Client names stay confidential. Yours would be treated the same way.</p>
+  </div>
+  <ul>
+    {CONFIDENTIAL.map(({ icon, sector, region, work }, i) => (
+      <li class="rise" data-spot>
+        <Icon name={icon} size={24} />
+        <div>
+          <span class="name" style={`--w:${[7.5, 9.5, 6, 8.5, 10.5][i % 5]}rem; --d:${(i * 0.37) % 3}s`} role="img" aria-label="Name withheld"></span>
+          <p class="who"><strong>{sector}</strong>, {region}</p>
+          <p class="work">{work}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .files { margin-top: 1.25rem; color: var(--text); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 2rem; padding: 1.5rem 1.6rem; }
+  h3 { display: flex; align-items: center; gap: 0.7rem; font-size: 1.45rem; letter-spacing: -0.02em; }
+  h3 :global(.icon) { color: var(--accent); }
+  .top p { color: var(--muted); }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px 0 0; list-style: none; background: var(--line); }
+  li { display: flex; gap: 1.1rem; padding: 1.4rem 1.6rem 1.5rem; background-color: var(--surface); }
+  li > :global(.icon) { flex: none; margin-top: 0.1rem; color: var(--accent); }
+  /* The struck-out name, with a scan line that never quite reads it. */
+  .name { position: relative; display: block; width: var(--w); max-width: 100%; height: 1.25rem; margin-bottom: 0.7rem; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line); }
+  .name::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 2.4rem; background: linear-gradient(90deg, transparent, rgb(var(--glow) / 0.75)); transform: translateX(-3rem); animation: scan 4.5s var(--d) cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  @keyframes scan { 0% { transform: translateX(-3rem); } 45%, 100% { transform: translateX(12rem); } }
+  .who { line-height: 1.4; color: var(--muted); }
+  .who strong { font-weight: 600; color: var(--text); }
+  .work { margin-top: 0.2rem; font-size: 0.97rem; line-height: 1.45; color: var(--muted); }
+  @media (max-width: 64rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } li:last-child:nth-child(odd) { grid-column: span 2; } }
+  @media (max-width: 40rem) { ul { grid-template-columns: minmax(0, 1fr); } li:last-child:nth-child(odd) { grid-column: auto; } li, .top { padding-inline: 1.2rem; } }
+</style>
