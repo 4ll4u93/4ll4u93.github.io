@@ -1,0 +1,26 @@
+---
+interface Props {
+  words: string[];
+}
+const { words } = Astro.props;
+---
+<div class="ticker" aria-hidden="true">
+  {[0, 1].map(() => <p>{[...words, ...words].map((word) => <span>{word}</span>)}</p>)}
+</div>
+
+<style>
+  .ticker { display: grid; gap: 0.4rem; margin-inline: calc(50% - 50vw); margin-top: clamp(4rem, 8vw, 7rem); overflow: hidden; }
+  p { display: flex; gap: 3.5rem; width: max-content; font-size: clamp(3rem, 8.5vw, 8rem); font-weight: 640; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+  span { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 70%, var(--bg)); }
+  span:nth-child(3n + 1) { color: var(--accent); -webkit-text-stroke: 0; }
+  /* The rows slide against each other as the page scrolls. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      p { animation: slide linear both; animation-timeline: view(); }
+      p + p { animation-name: slide-back; }
+    }
+  }
+  p + p { margin-left: -22vw; }
+  @keyframes slide { from { transform: translateX(4vw); } to { transform: translateX(-34vw); } }
+  @keyframes slide-back { from { transform: translateX(-30vw); } to { transform: translateX(8vw); } }
+</style>

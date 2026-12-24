@@ -32,7 +32,7 @@ const HOLD = 6;
 const RESET = 1.2;
 
 const COLORS = {
-  accent: [0.13, 0.42, 1] as Vec3,
+  accent: [1, 0.07, 0.06] as Vec3,
   alert: [1, 0.2, 0.13] as Vec3,
   fog: [0.0125, 0.0175, 0.022] as Vec3,
 };
@@ -122,6 +122,8 @@ void main() {
   vec3 color = vec3(0.0055, 0.0075, 0.0095) * (0.6 + seed * 0.8);
   color += vec3(0.021, 0.033, 0.044) * (0.55 + seed * 0.9) * max(dot(n, normalize(vec3(-0.75, 0.5, -0.3))), 0.0);
   color *= mix(0.35, 1.0, clamp(vWorld.y * 0.7, 0.0, 1.0));
+  /* Behind the wave the city loses power. */
+  color *= 1.0 - 0.6 * alarm * (1.0 - owned);
 
   /* Rack units and status lights on the walls. */
   vec2 wall = abs(n.x) > 0.5 ? vLocal.zy : vLocal.xy;
@@ -134,6 +136,7 @@ void main() {
     color *= mix(0.86, mix(0.55, 1.0, slat), sharp);
     float pick = hash(cell + seed * 91.7 + n.xz * 13.0);
     float lit = step(0.8, pick) * step(0.25, seed);
+    lit *= 1.0 - alarm * (1.0 - owned) * step(pick, 0.965);
     float blink = 0.65 + 0.35 * step(0.0, sin(uTime * (1.0 + pick * 5.0) + pick * 80.0));
     float lamp = smoothstep(0.34 + blur, 0.2, abs(at.x)) * smoothstep(0.17 + blur, 0.07, abs(at.y));
     vec3 tint = mix(vec3(0.3, 0.46, 0.58), vec3(0.8, 0.6, 0.34), step(0.955, pick));

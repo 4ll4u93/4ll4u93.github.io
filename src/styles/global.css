@@ -2,26 +2,26 @@
    The accent marks links, actions and what the attacker holds in the 3D scene.
    Red is kept for full compromise and severity. */
 :root {
-  --d-bg: #070b14;
-  --d-surface: #0e1524;
-  --d-raised: #172138;
-  --d-text: #edf2fb;
-  --d-muted: #95a4be;
-  --d-line: #1f2b44;
-  --d-accent: #74abff;
-  --l-bg: #f5f7fb;
+  --d-bg: #070607;
+  --d-surface: #110e0f;
+  --d-raised: #1e1719;
+  --d-text: #f7f2f2;
+  --d-muted: #a89b9d;
+  --d-line: #2d2225;
+  --d-accent: #ff4a53;
+  --l-bg: #faf7f7;
   --l-surface: #ffffff;
-  --l-raised: #e7ecf6;
-  --l-text: #0e1626;
-  --l-muted: #4f5f7a;
-  --l-line: #d1d9e7;
-  --l-accent: #1c58d9;
-  --fill: #2a62f0;
+  --l-raised: #f3eaeb;
+  --l-text: #1c1214;
+  --l-muted: #6a595c;
+  --l-line: #e3d6d8;
+  --l-accent: #c21424;
+  --fill: #d81e2d;
   --on-fill: #ffffff;
-  --shade: 7 11 20;
-  --glow: 90 150 255;
+  --shade: 7 6 7;
+  --glow: 255 60 70;
   /* Light colour of the route in the 3D scene, as linear red, green and blue. */
-  --scene: 0.13 0.42 1;
+  --scene: 1 0.07 0.06;
 
   color-scheme: dark;
   --bg: light-dark(var(--l-bg), var(--d-bg));
@@ -101,7 +101,7 @@ main { flex: 1; }
   text-decoration: none;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 3px;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -125,10 +125,10 @@ main { flex: 1; }
 .prose :is(h2, h3) + * { margin-top: 0.75rem; }
 .prose :is(ul, ol) { padding-left: 1.4rem; margin-bottom: 0; }
 .prose li + li { margin-top: 0.4rem; }
-.prose blockquote { margin-inline: 0; padding: 0.9rem 1.2rem; background: var(--surface); border-radius: 6px; }
+.prose blockquote { margin-inline: 0; padding: 0.9rem 1.2rem; background: var(--surface); border-radius: 3px; }
 .prose blockquote > * + * { margin-top: 0.75rem; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5rem; }
-.prose img { border-radius: 6px; }
+.prose img { border-radius: 3px; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; }
 .prose :is(th, td) { min-width: 7.5rem; text-align: left; padding: 0.5rem 1.25rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none; }
@@ -140,7 +140,7 @@ code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none
   padding: 1rem 1.15rem;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 3px;
   background: light-dark(#fff, var(--d-surface));
   font-size: 0.95rem;
   line-height: 1.65;

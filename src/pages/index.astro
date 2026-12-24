@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
 import Clients from '../components/Clients.astro';
 import Contact from '../components/Contact.astro';
+import Demos from '../components/Demos.astro';
 import Hero from '../components/Hero.astro';
 import Honeycomb from '../components/Honeycomb.astro';
 import Icon from '../components/Icon.astro';
@@ -11,6 +12,7 @@ import Recognition from '../components/Recognition.astro';
 import Services from '../components/Services.astro';
 import Statement from '../components/Statement.astro';
 import Stats from '../components/Stats.astro';
+import Ticker from '../components/Ticker.astro';
 import { getPosts } from '../lib/posts';
 import { ADVISORIES, EXPERIENCE, SITE } from '../site';
 
@@ -21,6 +23,9 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
   <Hero slot="opening" />
 
   <Stats />
+
+  <Ticker words={['Red team', 'Exploit', 'Initial access', 'Pivot', 'Domain admin']} />
+  <Demos />
   <section class="section">
     <div class="section-head">
       <h2>What I can take care of for you</h2>
@@ -78,7 +83,7 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
 <style>
   .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .jobs li { display: grid; grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.2fr) 11.5rem; align-items: center; gap: 0.4rem 1.75rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
-  .logo { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding: 0.7rem; color: var(--accent); background: var(--surface); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+  .logo { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding: 0.7rem; color: var(--accent); background: var(--surface); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line); }
   .logo img { max-height: 2.8rem; }
   h3 { font-size: 1.3rem; letter-spacing: -0.02em; }
   .jobs h3 + p { color: var(--accent); font-weight: 500; }

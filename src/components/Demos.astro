@@ -1,0 +1,188 @@
+---
+import Icon from './Icon.astro';
+
+const tabs = [
+  { id: 'browser', icon: 'scan-search', name: 'Your browser' },
+  { id: 'memory', icon: 'binary', name: 'Memory exploit' },
+  { id: 'console', icon: 'crosshair', name: 'Red team console' },
+  { id: 'passwords', icon: 'key-round', name: 'Password cracking' },
+  { id: 'radar', icon: 'radar', name: 'Attack surface' },
+];
+const findings = ['Forgotten test site', 'VPN without MFA', 'Public storage bucket', 'Access key in a public repository', 'Admin panel open to the internet'];
+---
+<section class="section lab night" data-lab>
+  <div class="section-head">
+    <h2>See it the way an attacker does</h2>
+    <p>Simulations running in your browser. Nothing is sent anywhere.</p>
+  </div>
+
+  <div class="frame">
+    <div class="tabs" role="tablist" aria-label="Demonstrations">
+      {tabs.map(({ id, icon, name }, i) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={`demo-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <Icon name={icon} size={20} />{name}
+        </button>
+      ))}
+    </div>
+
+    <div class="stage">
+      <div role="tabpanel" id="demo-browser" aria-labelledby="tab-browser" class="split">
+        <div class="tell">
+          <h3>You opened one page. It already knows this.</h3>
+          <p>Your browser hands these details to every site you visit, before you click anything. Together they are often enough to recognise you again without a cookie.</p>
+          <p class="print"><span>Your fingerprint</span><code data-print></code></p>
+        </div>
+        <dl data-rows></dl>
+      </div>
+
+      <div role="tabpanel" id="demo-memory" aria-labelledby="tab-memory" class="split wide" hidden>
+        <canvas aria-label="Stack memory filling with attacker data until the exception handler is overwritten" role="img"></canvas>
+        <div class="tell">
+          <h3>From a text box to running code</h3>
+          <dl class="regs">
+            <div><dt>EIP</dt><dd data-reg></dd></div>
+            <div><dt>ESP</dt><dd data-reg></dd></div>
+            <div><dt>EAX</dt><dd data-reg></dd></div>
+          </dl>
+          <ol>
+            <li data-note>A long licence key is pasted in</li>
+            <li data-note>780 bytes in, it leaves the buffer</li>
+            <li data-note>The exception handler now points where I choose</li>
+            <li data-note>Execution jumps over the record</li>
+            <li data-note>The pasted text decodes itself</li>
+            <li data-note>My code runs</li>
+          </ol>
+          <a href="/blog/printable-shellcode-wmv-convertor/">Real offsets, from my CVE-2019-25362 <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="demo-console" aria-labelledby="tab-console" class="split wide" hidden>
+        <div class="shell" data-out></div>
+        <div class="tell">
+          <h3>One forgotten portal, one domain</h3>
+          <p>A condensed engagement against an invented company.</p>
+          <ul class="hosts" data-hosts></ul>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="demo-passwords" aria-labelledby="tab-passwords" class="split wide" hidden>
+        <ul class="accounts" data-accounts></ul>
+        <div class="tell">
+          <h3>Complex is not the same as strong</h3>
+          <p class="figure"><b data-count></b> accounts open</p>
+          <p class="figure small"><b data-tried></b> guesses, at the speed of one graphics card</p>
+          <p>Capital letter, year, exclamation mark: attackers try those patterns first. Length is what holds. The accounts here are invented.</p>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="demo-radar" aria-labelledby="tab-radar" class="split" hidden>
+        <canvas role="img" aria-label="Radar sweep discovering exposed systems"></canvas>
+        <div class="tell">
+          <h3>What you forgot is what I find</h3>
+          <p>The easiest way in is often a system nobody remembers is online.</p>
+          <ul class="found">{findings.map((item) => <li data-found><Icon name="file-warning" size={18} />{item}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startDemos } from '../scripts/demos';
+  startDemos(document.querySelector<HTMLElement>('[data-lab]')!);
+</script>
+
+<style>
+  .lab { color: var(--text); }
+  .section-head p { color: var(--muted); }
+  .frame { position: relative; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 0 90px -30px rgb(var(--glow) / 0.55); }
+  /* Corner marks, as on a gun sight. */
+  .frame::before, .frame::after { content: ''; position: absolute; width: 26px; height: 26px; border: 2px solid var(--accent); pointer-events: none; }
+  .frame::before { left: -7px; top: -7px; border-right: 0; border-bottom: 0; }
+  .frame::after { right: -7px; bottom: -7px; border-left: 0; border-top: 0; }
+
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .tabs button { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 1.15rem 0.75rem; font: 600 1rem/1.3 var(--sans); color: var(--muted); background: none; border: 0; cursor: pointer; transition: color 0.25s, background-color 0.25s; }
+  .tabs button + button { border-left: 1px solid var(--line); }
+  .tabs button:hover { color: var(--text); }
+  .tabs [aria-selected='true'] { color: var(--text); background: rgb(var(--glow) / 0.1); }
+  .tabs [aria-selected='true'] :global(.icon) { color: var(--accent); }
+  .tabs button::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .tabs [aria-selected='true']::after { transform: none; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .auto .tabs [aria-selected='true']::after { animation: turn 14s linear; }
+  @keyframes turn { from { transform: scaleX(0); } }
+
+  .stage { position: relative; min-height: 31rem; overflow: hidden; }
+  .stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(rgb(255 255 255 / 0.022) 0 1px, transparent 1px 4px); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.5rem; align-items: center; min-height: 31rem; padding: 2.25rem; animation: enter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .split.wide { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .split[hidden] { display: none; }
+  @keyframes enter { from { opacity: 0; transform: translateY(18px); } }
+  h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.12; letter-spacing: -0.03em; }
+  .tell p { margin-top: 0.9rem; color: var(--muted); }
+  canvas { display: block; width: 100%; height: 26.5rem; color: var(--text); outline: 0 solid var(--accent); }
+
+  dl { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
+  dl > :global(div) { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; min-height: 3.1rem; align-items: center; padding-block: 0.55rem; border-bottom: 1px solid var(--line); opacity: 0.25; transition: opacity 0.4s; }
+  dl > :global(div.on) { opacity: 1; }
+  dl :global(dt) { color: var(--muted); font-family: var(--sans); }
+  dl :global(dd) { margin: 0; overflow-wrap: anywhere; color: var(--text); }
+  .print { padding: 1rem 1.2rem; background: rgb(var(--glow) / 0.1); border-left: 2px solid var(--accent); }
+  .print span { display: block; }
+  .print code { font-size: clamp(0.85rem, 1.25vw, 1.1rem); font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+
+  .regs { margin-block: 1.25rem 1.5rem; }
+  .regs div { grid-template-columns: 4rem 1fr; min-height: 0; opacity: 1; padding-block: 0.4rem; }
+  .regs dd { transition: color 0.2s; }
+  .regs :global(dd.hit) { color: var(--accent); font-weight: 700; }
+  ol { margin: 0 0 1.4rem; padding: 0; list-style: none; counter-reset: s; }
+  ol li { display: flex; gap: 0.8rem; padding-block: 0.28rem; color: var(--muted); opacity: 0.4; transition: opacity 0.35s, color 0.35s, transform 0.35s; counter-increment: s; transform: translateX(-6px); }
+  ol li::before { content: counter(s); font-family: var(--mono); color: var(--accent); }
+  ol li:global(.on) { color: var(--text); opacity: 1; transform: none; }
+  .tell a { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+  .shell { height: 26.5rem; overflow: hidden; padding: 1.25rem 1.4rem; font: 500 1rem/1.75 var(--mono); font-variant-ligatures: none; background: #050405; box-shadow: inset 0 0 0 1px var(--line); }
+  .shell :global(p) { color: var(--muted); }
+  .shell :global(.say) { color: var(--text); }
+  .shell :global(.say::before) { content: '> '; color: var(--accent); }
+  .shell :global(.say:last-child::after) { content: ''; display: inline-block; width: 0.55em; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--accent); animation: blink 0.8s step-end infinite; }
+  .shell :global(.warn) { color: #ffb454; }
+  .shell :global(.hot) { color: var(--accent); }
+  .shell :global(.win) { margin-top: 0.5rem; padding: 0.35rem 0.7rem; font-weight: 700; color: var(--on-fill); background: var(--fill); animation: slam 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+  @keyframes slam { from { opacity: 0; transform: scale(1.15); } }
+  .hosts, .accounts, .found { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+  .hosts :global(li) { display: grid; grid-template-columns: auto 1fr; gap: 0 0.9rem; align-items: center; padding: 0.8rem 1rem; margin-top: 0.5rem; background: rgb(var(--glow) / 0.08); box-shadow: inset 2px 0 0 var(--accent); animation: enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .hosts :global(li.full) { background: var(--fill); color: var(--on-fill); }
+  .hosts :global(i) { grid-row: span 2; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: beacon 1.6s ease-out infinite; }
+  .hosts :global(li.full i) { background: #fff; }
+  @keyframes beacon { from { box-shadow: 0 0 0 0 rgb(var(--glow) / 0.8); } to { box-shadow: 0 0 0 14px rgb(var(--glow) / 0); } }
+  .hosts :global(strong) { font: 700 0.97rem/1.4 var(--mono); }
+  .hosts :global(span) { font-size: 0.93rem; opacity: 0.75; }
+
+  .accounts { margin: 0; font-family: var(--mono); font-size: 0.97rem; }
+  .accounts :global(li) { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 13rem); gap: 1rem; align-items: center; min-height: 3.55rem; padding-inline: 1rem; border-bottom: 1px solid var(--line); transition: background-color 0.4s; }
+  .accounts :global(code) { font-size: 0.82rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); opacity: 0.6; }
+  .accounts :global(strong) { font-weight: 600; }
+  .accounts :global(b) { font-weight: 500; color: var(--muted); }
+  .accounts :global(.done) { background: rgb(var(--glow) / 0.12); }
+  .accounts :global(.done b) { font-weight: 700; color: var(--accent); }
+  .accounts :global(.held b) { color: #62dba0; font-weight: 700; }
+  .tell .figure { color: var(--text); }
+  .figure b { display: block; font-size: 3.4rem; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+  .figure.small b { font: 600 1.2rem/1.4 var(--mono); letter-spacing: 0; color: var(--text); }
+
+  .found li { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); opacity: 0.18; transform: translateX(-8px); transition: opacity 0.5s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .found li:global(.on) { opacity: 1; transform: none; }
+  .found :global(.icon) { color: var(--accent); }
+
+  @media (max-width: 62rem) {
+    .tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+    .tabs button { flex: none; padding-inline: 1.1rem; }
+    .split, .split.wide { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1.4rem; }
+    canvas { height: 21rem; }
+    .shell { height: 23rem; font-size: 0.9rem; padding: 1rem; }
+    dl > :global(div) { grid-template-columns: 7rem minmax(0, 1fr); font-size: 0.88rem; }
+    .accounts :global(li) { grid-template-columns: 7rem minmax(0, 1fr); padding-inline: 0.5rem; font-size: 0.88rem; }
+    .accounts :global(code) { display: none; }
+  }
+</style>

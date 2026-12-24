@@ -51,7 +51,7 @@ const cards = await Promise.all(
 </script>
 
 <style>
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
   li { padding: 1.5rem; background-color: var(--bg); }
   .badge { width: 6.5rem; height: 6.5rem; margin-bottom: 1.25rem; }
   .featured { grid-column: span 2; display: flex; align-items: center; gap: 1.75rem; background-color: var(--surface); }
@@ -64,7 +64,7 @@ const cards = await Promise.all(
   .lapsed .badge { opacity: 0.45; filter: grayscale(0.7); animation: none; }
   .viewer { max-width: min(92vw, 70rem); padding: 0; background: none; border: 0; }
   .viewer::backdrop { background: rgb(4 6 8 / 0.88); }
-  .viewer img { display: block; max-width: 100%; max-height: 82vh; margin-inline: auto; border-radius: 8px; }
+  .viewer img { display: block; max-width: 100%; max-height: 82vh; margin-inline: auto; border-radius: 3px; }
   .viewer .button { display: block; margin: 1rem auto 0; }
   @media (max-width: 64rem) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 46rem) {

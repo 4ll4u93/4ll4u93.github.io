@@ -11,7 +11,7 @@ const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
       {hosts.map((host) => <span class="host" data-host><b>{host}</b></span>)}
     </div>
     <div class="wrap front" data-front>
-      <h1>{SITE.name.split(' ').map((word) => <Fragment><span class="word"><span>{word}</span></span>{' '}</Fragment>)}</h1>
+      <h1>{SITE.name.split(' ').map((word) => <Fragment><span class="word"><span data-text={word}>{word}</span></span>{' '}</Fragment>)}</h1>
       <div class="under">
         <p>{SITE.tagline}</p>
         <div class="buttons">
@@ -51,7 +51,7 @@ const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
 <style>
   .track { position: relative; background: var(--bg); color: var(--text); }
   .hero { --walk: 0; position: sticky; top: 0; display: flex; align-items: flex-end; height: max(100svh, 40rem); overflow: hidden; }
-  .scene { position: absolute; inset: 0; background: url('/city.webp') 60% 0 / cover; }
+  .scene { position: absolute; inset: 0; background: url('/city-red.webp') 60% 0 / cover; }
   .scene::after { content: ''; position: absolute; inset: 0; opacity: calc(1 - var(--walk)); background: linear-gradient(to top, var(--bg) 4%, rgb(var(--shade) / 0.86) 24%, rgb(var(--shade) / 0.3) 46%, transparent 62%), linear-gradient(to bottom, rgb(var(--shade) / 0.7), transparent 16%); pointer-events: none; }
   .scene::before { content: ''; position: absolute; z-index: 1; inset: 0; opacity: var(--walk); background: linear-gradient(90deg, rgb(var(--shade) / 0.88) 8%, rgb(var(--shade) / 0.45) 38%, transparent 62%), linear-gradient(to top, var(--bg), transparent 18%); pointer-events: none; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
@@ -61,7 +61,7 @@ const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
   .host.on { opacity: 1; }
   .host::before { content: ''; position: absolute; left: 0; bottom: 4px; width: 1px; height: 34px; background: var(--accent); transform-origin: bottom; }
   .host.on::before { animation: grow 0.35s ease-out; }
-  .host b { position: absolute; left: 0; bottom: 38px; padding: 0.2rem 0.55rem; font: 600 0.88rem/1.4 var(--sans); white-space: nowrap; color: #050b18; background: var(--accent); }
+  .host b { position: absolute; left: 0; bottom: 38px; padding: 0.2rem 0.55rem; font: 600 0.88rem/1.4 var(--sans); white-space: nowrap; color: #180203; background: var(--accent); }
   .host.seen::before, .host.seen b { background: #cfe8f5; }
   .host:last-of-type::before { height: 46px; background: var(--alert); }
   .host:last-of-type b { bottom: 50px; background: var(--alert); color: #1a0402; }
@@ -74,6 +74,27 @@ const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
   .word > span { display: inline-block; animation: lift 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
   .word:nth-child(2) > span { animation-delay: 0.34s; }
   .word:nth-child(3) > span { animation-delay: 0.43s; }
+  /* Every few seconds the name tears for a moment. The copies are decoration only. */
+  .word > span { position: relative; }
+  .word > span::before, .word > span::after { content: attr(data-text) / ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .word > span::before { color: var(--accent); animation: tear 7s 1.6s steps(1) infinite; }
+  .word > span::after { color: #6fe8ff; animation: tear-back 7s 1.6s steps(1) infinite; }
+  .word:nth-child(2) > span::before, .word:nth-child(2) > span::after { animation-delay: 1.68s; }
+  .word:nth-child(3) > span::before, .word:nth-child(3) > span::after { animation-delay: 1.74s; }
+  @keyframes tear {
+    0% { opacity: 0.9; transform: translate(-0.05em, 0.01em); clip-path: inset(12% 0 58% 0); }
+    1% { transform: translate(0.06em, -0.01em); clip-path: inset(62% 0 14% 0); }
+    2% { transform: translate(-0.08em, 0); clip-path: inset(34% 0 44% 0); }
+    3% { transform: translate(0.03em, 0); clip-path: inset(78% 0 6% 0); }
+    4%, 100% { opacity: 0; }
+  }
+  @keyframes tear-back {
+    0% { opacity: 0.7; transform: translate(0.05em, 0); clip-path: inset(48% 0 30% 0); }
+    1% { transform: translate(-0.06em, 0.01em); clip-path: inset(8% 0 74% 0); }
+    2% { transform: translate(0.07em, -0.01em); clip-path: inset(66% 0 18% 0); }
+    3% { transform: translate(-0.03em, 0); clip-path: inset(22% 0 60% 0); }
+    4%, 100% { opacity: 0; }
+  }
   @keyframes lift { from { transform: translateY(115%) rotate(4deg); } }
   .under { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-top: 1.6rem; animation: appear 1s 0.75s both; }
   .under p { max-width: 35rem; text-wrap: balance; font-size: 1.22rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 78%, var(--bg)); }
@@ -96,8 +117,8 @@ const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
   .card { max-width: 27rem; pointer-events: auto; }
   .card h2 { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.2rem); line-height: 1; }
   .card p { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 86%, var(--bg)); text-wrap: pretty; }
-  .card .stop { margin-top: 1.75rem; padding: 1.1rem 1.3rem; font-size: 1.05rem; color: var(--text); background: color-mix(in srgb, var(--raised) 86%, transparent); border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.08); }
-  .mark { display: grid; place-items: center; width: 3.8rem; height: 3.8rem; margin-bottom: 1.4rem; color: var(--on-fill); background: var(--fill); border-radius: 14px; }
+  .card .stop { margin-top: 1.75rem; padding: 1.1rem 1.3rem; font-size: 1.05rem; color: var(--text); background: color-mix(in srgb, var(--raised) 86%, transparent); border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.08); }
+  .mark { display: grid; place-items: center; width: 3.8rem; height: 3.8rem; margin-bottom: 1.4rem; color: var(--on-fill); background: var(--fill); border-radius: 3px; }
   .step:last-child .mark { color: #240501; background: var(--alert); }
   .stop strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; font-weight: 600; color: var(--accent); }
 
