@@ -1,0 +1,129 @@
+---
+// A small moving picture of what each service does. Decoration only: the card's text says it all.
+interface Props {
+  kind: string;
+}
+const { kind } = Astro.props;
+const radar = [[214, 44], [118, 58], [196, 104], [140, 112], [232, 82]];
+---
+<div class="art" aria-hidden="true">
+  {kind === 'crosshair' && (
+    <svg viewBox="0 0 420 170">
+      <g class="net"><path d="M40 118 110 60 190 92 268 46 372 74M110 60 150 138 190 92M150 138 262 132 268 46M262 132 372 74M40 118 150 138" /></g>
+      <path class="hot draw" pathLength="1" d="M40 118 110 60 190 92 262 132 372 74" />
+      {[[40, 118], [110, 60], [190, 92], [262, 132]].map(([x, y], i) => <g style={`--i:${i}`}><circle class="node" cx={x} cy={y} r="8" /><circle class="own" cx={x} cy={y} r="8" /></g>)}
+      <circle class="node" cx="150" cy="138" r="6" /><circle class="node" cx="268" cy="46" r="6" />
+      <g style="--i:4"><circle class="ping" cx="372" cy="74" r="14" /><rect class="own" x="358" y="60" width="28" height="28" /></g>
+    </svg>
+  )}
+  {kind === 'globe' && (
+    <svg viewBox="0 0 320 170">
+      <text class="dim" x="22" y="50">GET /invoices/1041</text><text class="ok" x="204" y="50">200 yours</text>
+      <g class="swap"><rect class="glow" x="8" y="69" width="304" height="32" /><text x="22" y="90">GET /invoices/</text><text class="hotText" x="140" y="90">1042</text><text class="hotText" x="204" y="90">200 not yours</text></g>
+      <text class="dim" x="22" y="130">DELETE /users/7</text><text class="ok" x="204" y="130">403 blocked</text>
+    </svg>
+  )}
+  {kind === 'smartphone' && (
+    <svg viewBox="0 0 320 170">
+      <rect class="body" x="118" y="12" width="84" height="150" rx="10" /><path class="faint" d="M150 22h20" />
+      {[44, 60, 76, 92, 108, 124].map((y, i) => <path class="faint" d={`M132 ${y}h${[56, 40, 50, 34, 56, 44][i]}`} />)}
+      <g class="found"><path class="hot" d="M132 92h34" /><path class="hot thin" d="M170 92h48" /><text class="hotText" x="224" y="96">secret key</text></g>
+      <g class="scan"><rect class="beam" x="106" y="8" width="108" height="26" /><path class="hot" d="M106 34h108" /></g>
+    </svg>
+  )}
+  {kind === 'server' && (
+    <svg viewBox="0 0 320 170">
+      {[18, 118, 218].map((x) => <g><rect class="body" x={x} y="30" width="84" height="110" /><g class="racks">{[48, 70, 92, 114].map((y) => <path class="faint" d={`M${x + 14} ${y}h56`} />)}</g></g>)}
+      <path class="hot draw" pathLength="1" d="M60 92H160V70H260V114" />
+      <circle class="mover" r="6" />
+    </svg>
+  )}
+  {kind === 'cloud' && (
+    <svg viewBox="0 0 320 170">
+      <path class="cloud" d="M92 132a34 34 0 0 1-4-67 50 50 0 0 1 95-14 38 38 0 0 1 48 38 24 24 0 0 1-8 43Z" />
+      {[['read', 104], ['role', 152], ['admin', 200]].map(([label, x], i) => <g class="chain" style={`--i:${i}`}><circle class="node" cx={x} cy="92" r="15" /><circle class="own" cx={x} cy="92" r="15" /><text class="tag" x={x} y="124" text-anchor="middle">{label}</text></g>)}
+      <path class="hot thin" d="M121 92h14M169 92h14" />
+    </svg>
+  )}
+  {kind === 'radar' && (
+    <svg viewBox="0 0 320 170">
+      {[24, 46, 68].map((r) => <circle class="ringline" cx="160" cy="85" r={r} />)}
+      <path class="faint" d="M88 85h144M160 13v144" />
+      <g class="spin"><path class="wedge" d="M160 85 228 85A68 68 0 0 0 208 37Z" /><path class="hot" d="M160 85h68" /></g>
+      {radar.map(([x, y], i) => <circle class="blip" style={`--i:${i}`} cx={x} cy={y} r="4.5" />)}
+    </svg>
+  )}
+  {kind === 'activity' && (
+    <svg viewBox="0 0 320 170">
+      <path class="limit" d="M16 58h288" />
+      <path class="wave" d="M16 116l18-8 16 12 18-16 16 10 18-6 16 12 16-10 18 4 14-90 14 104 16-22 18 10 16-12 18 14 16-8 16 6 20-10" />
+      <path class="hot draw" pathLength="1" d="M16 116l18-8 16 12 18-16 16 10 18-6 16 12 16-10 18 4 14-90 14 104 16-22 18 10 16-12 18 14 16-8 16 6 20-10" />
+      <g class="alarm"><rect x="186" y="18" width="58" height="24" /><text class="onHot" x="215" y="35" text-anchor="middle">Alert</text></g>
+    </svg>
+  )}
+  {kind === 'graduation-cap' && (
+    <svg viewBox="0 0 320 170">
+      {[0, 1, 2, 3, 4].map((i) => <g style={`--i:${i}`}><rect class="body" x={46 + i * 48} y={118 - i * 22} width="36" height={30 + i * 22} /><rect class="bar" x={46 + i * 48} y={118 - i * 22} width="36" height={30 + i * 22} /></g>)}
+      <path class="hot thin" d="M40 148h244" />
+      <path class="hot flag" d="M256 30v-18l18 7-18 7" />
+    </svg>
+  )}
+</div>
+
+<style>
+  .art { position: relative; overflow: hidden; height: 100%; background: radial-gradient(80% 120% at 70% 0, rgb(var(--glow) / 0.2), transparent 70%), repeating-linear-gradient(0deg, rgb(255 255 255 / 0.028) 0 1px, transparent 1px 20px), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.028) 0 1px, transparent 1px 20px), #0a0809; }
+  svg { display: block; width: 100%; height: 100%; }
+  svg * { vector-effect: non-scaling-stroke; }
+  path, circle, rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  text { font: 500 12.5px var(--mono); fill: #d9cccd; }
+  .net path, .faint, .ringline, .limit { stroke: rgb(255 255 255 / 0.17); stroke-width: 1.4; }
+  .limit { stroke-dasharray: 4 6; }
+  .body { stroke: rgb(255 255 255 / 0.3); stroke-width: 1.5; fill: rgb(255 255 255 / 0.025); }
+  .hot { stroke: var(--accent); stroke-width: 2.5; }
+  .thin { stroke-width: 1.6; }
+  .node { fill: #0a0809; stroke: rgb(255 255 255 / 0.38); stroke-width: 1.6; }
+  .own { fill: var(--accent); stroke: none; }
+  .hotText, .tag { fill: var(--accent); font-weight: 700; }
+  .tag { font-size: 11px; }
+  .dim { opacity: 0.5; }
+  .ok { opacity: 0.65; }
+  .glow { fill: rgb(var(--glow) / 0.16); stroke: var(--accent); stroke-width: 1.2; }
+  .onHot { fill: #fff; font-weight: 700; }
+  .alarm rect { fill: var(--fill); }
+  .beam { fill: rgb(var(--glow) / 0.14); }
+  .wedge { fill: rgb(var(--glow) / 0.24); }
+  .blip, .mover { fill: var(--accent); }
+  .cloud { stroke: rgb(255 255 255 / 0.3); stroke-width: 1.5; fill: rgb(255 255 255 / 0.025); }
+  .wave { stroke: rgb(255 255 255 / 0.2); stroke-width: 1.5; }
+  .bar { fill: rgb(var(--glow) / 0.75); }
+  .ping { stroke: var(--accent); stroke-width: 1.5; opacity: 0; }
+  .mover { transform: translate(260px, 114px); }
+
+  /* Everything above is the finished picture; motion plays it from the start and holds. */
+  @media (prefers-reduced-motion: no-preference) {
+    .draw { stroke-dasharray: 1; animation: art-draw 6s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+    .own { transform-box: fill-box; transform-origin: center; animation: art-own 6s calc(var(--i, 0) * 0.62s) infinite backwards; }
+    .ping { transform-box: fill-box; transform-origin: center; animation: art-ping 6s 2.7s infinite; }
+    .swap { animation: art-swap 5s infinite; }
+    .scan { animation: art-scan 5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    .found { animation: art-found 10s infinite; }
+    .mover { animation: art-hop 6s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+    .spin { transform-origin: 160px 85px; animation: art-spin 5s linear infinite; }
+    .blip { animation: art-blip 5s calc(var(--i) * 0.9s) infinite; }
+    .alarm { transform-box: fill-box; transform-origin: center; animation: art-alarm 6s infinite; }
+    .bar { transform-box: fill-box; transform-origin: bottom; animation: art-rise-up 6s calc(var(--i) * 0.35s) cubic-bezier(0.2, 0.8, 0.2, 1) infinite backwards; }
+    .flag { animation: art-flag 6s infinite; }
+  }
+  @keyframes art-draw { 0% { stroke-dashoffset: 1; } 48%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes art-own { 0% { transform: scale(0); } 6% { transform: scale(1.35); } 11%, 55% { transform: scale(1); opacity: 1; } 62%, 100% { transform: scale(1); opacity: 0; } }
+  @keyframes art-ping { 0% { opacity: 1; transform: scale(1); } 22%, 100% { opacity: 0; transform: scale(3.2); } }
+  @keyframes art-swap { 0%, 14% { opacity: 0; transform: translateX(-14px); } 24%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes art-scan { from { transform: translateY(0); } to { transform: translateY(124px); } }
+  @keyframes art-found { 0%, 22% { opacity: 0; } 27%, 88% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes art-hop { 0% { transform: translate(60px, 92px); } 16% { transform: translate(160px, 92px); } 22% { transform: translate(160px, 70px); } 38% { transform: translate(260px, 70px); } 48%, 100% { transform: translate(260px, 114px); } }
+  @keyframes art-spin { to { transform: rotate(-360deg); } }
+  @keyframes art-blip { 0% { opacity: 1; } 70%, 100% { opacity: 0.15; } }
+  @keyframes art-alarm { 0%, 24% { opacity: 0; transform: scale(0.6); } 29% { opacity: 1; transform: scale(1.15); } 33%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes art-rise-up { 0% { transform: scaleY(0); } 16%, 78% { transform: none; opacity: 1; } 88%, 100% { opacity: 0; } }
+  @keyframes art-flag { 0%, 34% { opacity: 0; } 40%, 80% { opacity: 1; } 88%, 100% { opacity: 0; } }
+</style>
