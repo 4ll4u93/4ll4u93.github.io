@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getPosts } from '../lib/posts';
+import { SITE } from '../site';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base>
+  <section class="intro">
+    <h1>{SITE.name}</h1>
+    <p class="role">{SITE.role}</p>
+    <p class="lede">{SITE.description}</p>
+    <ul class="links">
+      <li><a href="/about/">Giới thiệu</a></li>
+      <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
+      {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
+      {SITE.email && <li><a href={`mailto:${SITE.email}`}>Email</a></li>}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Bài viết mới</h2>
+      <a href="/blog/">Tất cả bài viết</a>
+    </div>
+    <PostList posts={posts} heading="h3" />
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Nghiên cứu và dự án</h2></div>
+    <ProjectList heading="h3" />
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 1.5rem; }
+  .role { font-size: 1.2rem; font-weight: 500; margin-top: 0.4rem; }
+  .intro .links { margin-top: 1.5rem; }
+</style>

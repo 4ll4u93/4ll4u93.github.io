@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { SITE } from '../site';
+---
+<Base title="Nghiên cứu và dự án" description={`Lỗ hổng đã công bố và dự án của ${SITE.name}.`}>
+  <h1>Nghiên cứu và dự án</h1>
+  <ProjectList />
+</Base>

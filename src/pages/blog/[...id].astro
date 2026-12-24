@@ -1,0 +1,107 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, readingMinutes, slugify, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+const { post, newer, older } = Astro.props;
+const { title, description, date, updated, tags, draft } = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<Base title={title} description={description} published={date} updated={updated} noindex={draft}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="meta">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        <span>{readingMinutes(post.body)} phút đọc</span>
+        {updated && <span>Cập nhật {formatDate(updated)}</span>}
+      </p>
+    </header>
+
+    <div class:list={['body', { 'has-toc': toc.length > 2 }]}>
+      {toc.length > 2 && (
+        <nav class="toc" aria-label="Mục lục">
+          <p>Trong bài này</p>
+          <ul>
+            {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+
+    <footer>
+      {tags.length > 0 && (
+        <ul class="links" aria-label="Chủ đề">
+          {tags.map((tag) => <li><a href={`/tags/${slugify(tag)}/`}>{tag}</a></li>)}
+        </ul>
+      )}
+      {(newer || older) && (
+        <nav class="siblings" aria-label="Bài khác">
+          {older && <a href={`/blog/${older.id}/`}><span>Bài cũ hơn</span>{older.data.title}</a>}
+          {newer && <a class="newer" href={`/blog/${newer.id}/`}><span>Bài mới hơn</span>{newer.data.title}</a>}
+        </nav>
+      )}
+    </footer>
+  </article>
+</Base>
+
+<script>
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    const box = document.createElement('div');
+    box.className = 'code';
+    pre.replaceWith(box);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.textContent = 'Sao chép';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        button.textContent = 'Đã chép';
+      } catch {
+        button.textContent = 'Không chép được';
+      }
+      setTimeout(() => (button.textContent = 'Sao chép'), 1500);
+    });
+    box.append(pre, button);
+  }
+</script>
+
+<style>
+  header { max-width: 48rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .body { margin-top: 2.5rem; }
+  .toc { font-size: 0.95rem; margin-bottom: 2.5rem; padding: 1rem 1.2rem; background: var(--surface); border-radius: 6px; max-width: var(--measure); }
+  .toc p { font-weight: 600; }
+  .toc ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+  .toc li { padding-block: 0.2rem; line-height: 1.5; }
+  .toc .d3 { padding-left: 1rem; }
+  .toc a { color: var(--muted); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  @media (min-width: 60rem) {
+    .has-toc { display: grid; grid-template-columns: minmax(0, var(--measure)) 14rem; justify-content: space-between; }
+    .toc { grid-column: 2; grid-row: 1; position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow-y: auto; margin: 0; padding: 0; background: none; }
+    .has-toc .prose { grid-column: 1; grid-row: 1; }
+  }
+  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: var(--measure); }
+  .siblings { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .siblings span { display: block; color: var(--muted); font-size: 0.95rem; }
+  .siblings a { text-decoration: none; }
+  .siblings a:hover { text-decoration: underline; }
+</style>

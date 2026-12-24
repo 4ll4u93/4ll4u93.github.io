@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fafbfb, #12181a);
+  --surface: light-dark(#eff3f2, #1a2224);
+  --text: light-dark(#17211f, #e3e9e7);
+  --muted: light-dark(#55635f, #9daba7);
+  --line: light-dark(#d8dfdd, #2c3739);
+  --accent: light-dark(#0a6358, #7fcbbb);
+  --sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --page: 62rem;
+  --measure: 42rem;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.7 var(--sans);
+}
+h1, h2, h3, h4 { line-height: 1.3; font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); letter-spacing: -0.015em; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; height: auto; }
+
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: 1.25rem; }
+main { flex: 1; padding-block: 2.5rem 5rem; }
+.muted { color: var(--muted); }
+.lede { color: var(--muted); max-width: var(--measure); margin-top: 0.75rem; }
+.section { margin-top: 4rem; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; margin: 0; list-style: none; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem 1rem; z-index: 1; }
+
+/* Nội dung bài viết */
+.prose { max-width: var(--measure); min-width: 0; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.25rem; }
+.prose > * + h2 { margin-top: 2.75rem; }
+.prose > * + h3 { margin-top: 2rem; }
+.prose :is(h2, h3) + * { margin-top: 0.75rem; }
+.prose :is(ul, ol) { padding-left: 1.4rem; margin-bottom: 0; }
+.prose li + li { margin-top: 0.4rem; }
+.prose blockquote { margin-inline: 0; padding: 0.9rem 1.2rem; background: var(--surface); border-radius: 6px; }
+.prose blockquote > * + * { margin-top: 0.75rem; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5rem; }
+.prose img { border-radius: 6px; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; }
+.prose :is(th, td) { min-width: 7.5rem; text-align: left; padding: 0.5rem 1.25rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none; }
+.prose :not(pre) > code { background: var(--surface); padding: 0.15em 0.35em; border-radius: 4px; }
+
+.code { position: relative; }
+.astro-code {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: light-dark(#fff, #161d1f);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.astro-code, .astro-code span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font: 500 0.8rem/1.4 var(--sans);
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.copy:hover { color: var(--text); border-color: var(--muted); }
+@media (hover: hover) {
+  .copy { opacity: 0; }
+  .code:hover .copy, .copy:focus-visible { opacity: 1; }
+}
+/* Màn hình cảm ứng: nút luôn hiện, nên chừa một hàng để không che code */
+@media (hover: none) {
+  .code .astro-code { padding-top: 3rem; }
+}

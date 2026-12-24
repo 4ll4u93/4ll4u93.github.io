@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, groupByTag } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return groupByTag(await getPosts()).map((tag) => ({ params: { tag: tag.slug }, props: tag }));
+}
+const { label, posts } = Astro.props;
+---
+<Base title={`Chủ đề ${label}`} description={`Các bài viết về ${label}.`}>
+  <h1>{label}</h1>
+  <p class="lede">{posts.length} bài viết. <a href="/blog/">Xem tất cả chủ đề</a></p>
+  <PostList posts={posts} />
+</Base>

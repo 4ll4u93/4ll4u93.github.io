@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base title="Giới thiệu" description={`${SITE.name}, ${SITE.role}`}>
+  <h1>Giới thiệu</h1>
+  <div class="prose body">
+    {SITE.about.map((paragraph) => <p>{paragraph}</p>)}
+
+    <h2>Kinh nghiệm</h2>
+    <dl>
+      {SITE.experience.map(({ period, role, company }) => (
+        <div><dt class="period">{period}</dt><dd><strong>{role}</strong><br />{company}</dd></div>
+      ))}
+    </dl>
+
+    <h2>Chứng chỉ</h2>
+    <dl>
+      {SITE.certificates.map(({ group, items }) => (
+        <div><dt>{group}</dt><dd>{items.join(', ')}</dd></div>
+      ))}
+    </dl>
+
+    <h2>Kỹ năng</h2>
+    <dl>
+      {SITE.skills.map(({ group, items }) => (
+        <div><dt>{group}</dt><dd>{items.join(', ')}</dd></div>
+      ))}
+    </dl>
+
+    <h2>Nghiên cứu và thành tích</h2>
+    <ul>
+      <li><a href="/projects/">Các CVE đã công bố</a></li>
+      {SITE.honors.map(({ text, url }) => <li>{url ? <a href={url}>{text}</a> : text}</li>)}
+    </ul>
+
+    <h2>Học vấn</h2>
+    <dl>
+      {SITE.education.map(({ period, school, major }) => (
+        <div><dt class="period">{period}</dt><dd><strong>{school}</strong><br />{major}</dd></div>
+      ))}
+    </dl>
+
+    <h2>Liên hệ</h2>
+    <ul class="links">
+      <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
+      {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
+      {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .body { margin-top: 1.5rem; }
+  dl { margin-bottom: 0; }
+  dl div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 1.5rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 500; }
+  .period { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  dd { margin: 0; color: var(--muted); }
+  dd strong { font-weight: 500; color: var(--text); }
+  .body .links { padding: 0; }
+  .body .links li { margin: 0; }
+  @media (max-width: 36rem) { dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

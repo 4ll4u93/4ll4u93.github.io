@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, groupByTag } from '../../lib/posts';
+
+const posts = await getPosts();
+const tags = groupByTag(posts);
+---
+<Base title="Bài viết" description="Tất cả bài viết, mới nhất ở trên cùng.">
+  <h1>Bài viết</h1>
+  {tags.length > 0 && (
+    <ul class="links tags" aria-label="Lọc theo chủ đề">
+      {tags.map((tag) => (
+        <li><a href={`/tags/${tag.slug}/`}>{tag.label}</a> <span class="muted">{tag.posts.length}</span></li>
+      ))}
+    </ul>
+  )}
+  <PostList posts={posts} />
+</Base>
+
+<style>
+  .tags { margin-top: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+</style>

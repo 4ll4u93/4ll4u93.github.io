@@ -1,0 +1,32 @@
+---
+import { PROJECTS } from '../site';
+
+interface Props {
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+---
+<ul class="projects">
+  {PROJECTS.map((project) => (
+    <li>
+      <Heading class="name">{project.name}</Heading>
+      <p>{project.description}</p>
+      <p class="tech">{project.tech.join(', ')}</p>
+      {(project.url || project.repo) && (
+        <div class="links">
+          {project.url && <a href={project.url}>Xem chi tiết</a>}
+          {project.repo && <a href={project.repo}>Mã nguồn</a>}
+        </div>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .projects { list-style: none; margin: 0; padding: 0; }
+  li { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .name { font-size: 1.2rem; }
+  p { max-width: var(--measure); margin-top: 0.35rem; }
+  .tech { color: var(--muted); font-size: 0.95rem; }
+  .links { margin-top: 0.6rem; }
+</style>

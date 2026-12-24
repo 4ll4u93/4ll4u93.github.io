@@ -1,0 +1,145 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/400-italic.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  published?: Date;
+  updated?: Date;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, published, updated, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}, ${SITE.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const nav = [
+  { href: '/blog/', label: 'Bài viết' },
+  { href: '/projects/', label: 'Dự án' },
+  { href: '/about/', label: 'Giới thiệu' },
+];
+
+const author = { '@type': 'Person', name: SITE.name, url: SITE.url };
+const jsonLd = published
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      datePublished: published.toISOString(),
+      dateModified: (updated ?? published).toISOString(),
+      url: canonical,
+      author,
+    }
+  : { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, author };
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:title" content={title ?? fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="vi_VN" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
+    <script is:inline>
+      // Chạy trước khi trang vẽ ra để không bị nháy màu.
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Đến nội dung chính</a>
+    <header class="wrap site-header">
+      <a class="brand" href="/">{SITE.name}</a>
+      <nav aria-label="Điều hướng chính">
+        {nav.map(({ href, label }) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'true' : undefined}>{label}</a>
+        ))}
+        <button id="theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap"><slot /></main>
+
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
+        <ul class="links">
+          <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
+          {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 2rem;
+    padding-block: 1.25rem;
+  }
+  .brand { font-weight: 600; color: var(--text); text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 1.4rem; }
+  nav a { color: var(--muted); text-decoration: none; padding-block: 0.4rem; white-space: nowrap; }
+  nav a:hover { color: var(--text); }
+  nav a[aria-current] { color: var(--text); font-weight: 500; }
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: -0.6rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  button:hover { color: var(--text); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; }
+  @media (max-width: 30rem) {
+    nav { width: 100%; }
+    button { margin-left: auto; }
+  }
+</style>
