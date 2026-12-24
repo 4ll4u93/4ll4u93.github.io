@@ -12,7 +12,7 @@ const total = CLIENTS.length + 1;
     {CLIENTS.map((client) => (
       <li data-spot>
         <div class="mark">
-          {client.logo ? <img src={`/logos/${client.logo}`} alt="" loading="lazy" /> : <span class="type">{client.name}</span>}
+          {client.logo ? <img src={`/logos/${client.logo}`} alt="" loading="lazy" /> : <span class="type" aria-hidden="true">{client.name}</span>}
         </div>
         <p><strong>{client.name}</strong>{client.work}</p>
       </li>

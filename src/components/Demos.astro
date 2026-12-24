@@ -10,13 +10,13 @@ const tabs = [
 ];
 const findings = ['Forgotten test site', 'VPN without MFA', 'Public storage bucket', 'Access key in a public repository', 'Admin panel open to the internet'];
 ---
-<section class="section lab night" data-lab>
+<section class="section" data-lab>
   <div class="section-head">
     <h2>See it the way an attacker does</h2>
     <p>Simulations running in your browser. Nothing is sent anywhere.</p>
   </div>
 
-  <div class="frame">
+  <div class="frame night">
     <div class="tabs" role="tablist" aria-label="Demonstrations">
       {tabs.map(({ id, icon, name }, i) => (
         <button type="button" role="tab" id={`tab-${id}`} aria-controls={`demo-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
@@ -93,9 +93,8 @@ const findings = ['Forgotten test site', 'VPN without MFA', 'Public storage buck
 </script>
 
 <style>
-  .lab { color: var(--text); }
   .section-head p { color: var(--muted); }
-  .frame { position: relative; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 0 90px -30px rgb(var(--glow) / 0.55); }
+  .frame { position: relative; color: var(--text); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 0 90px -30px rgb(var(--glow) / 0.55); }
   /* Corner marks, as on a gun sight. */
   .frame::before, .frame::after { content: ''; position: absolute; width: 26px; height: 26px; border: 2px solid var(--accent); pointer-events: none; }
   .frame::before { left: -7px; top: -7px; border-right: 0; border-bottom: 0; }
