@@ -27,7 +27,7 @@ const nav = [
   { href: '/contact/', label: 'Contact' },
 ];
 
-const author = { '@type': 'Person', name: SITE.name, url: SITE.url };
+const author = { '@type': 'Person', name: SITE.name, url: SITE.url, sameAs: [`https://github.com/${SITE.githubUsername}`, SITE.linkedin, SITE.exploitDb].filter(Boolean) };
 const jsonLd = published
   ? {
       '@context': 'https://schema.org',
@@ -100,7 +100,7 @@ const jsonLd = published
         <ul class="links">
           <li><a href={`https://github.com/${SITE.githubUsername}`}><Icon name="brand-github" size={17} />GitHub</a></li>
           {SITE.email && <li><a href={`mailto:${SITE.email}`}><Icon name="mail" size={17} />Email</a></li>}
-          {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
+          {SITE.linkedin && <li><a href={SITE.linkedin}><Icon name="brand-linkedin" size={17} />LinkedIn</a></li>}
           <li><a href="/rss.xml"><Icon name="brand-rss" size={15} />RSS</a></li>
         </ul>
       </div>

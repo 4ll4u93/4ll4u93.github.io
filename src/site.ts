@@ -37,7 +37,8 @@ export const SITE = {
   tagline: 'I break into enterprise networks, cloud and applications with permission, then help close the way in.',
   description:
     'I work in red teaming, penetration testing and attack surface management. This blog covers techniques, tooling and publicly disclosed vulnerabilities.',
-  linkedin: '', // e.g. https://www.linkedin.com/in/...  (hidden while empty)
+  linkedin: 'https://www.linkedin.com/in/nguyen-doan-975248105/',
+  phone: '+84 979 753 120', // public; leave empty to hide
   email: 'doannmbk@gmail.com', // public; leave empty to hide
 
   about: [
@@ -124,8 +125,8 @@ export interface Client {
   /** What the work was, or the relationship. */
   work: string;
   /** File in public/logos. Without one the name is set in type. */
+  /** File in public/logos. Without one the name is set in type. */
   logo?: string;
-  icon?: string;
   /** Shown on the first screen as well. */
   top?: boolean;
 }
@@ -134,7 +135,11 @@ export interface Client {
 export const CLIENTS: Client[] = [
   { name: 'National Australia Bank', work: 'Attack surface management', logo: 'nab.svg', top: true },
   { name: 'Agribank', work: 'Security training', logo: 'agribank.svg', top: true },
-  { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png', top: true },
+  { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png' },
+  { name: 'BIDV', work: 'Commercial bank', logo: 'bidv.svg', top: true },
+  { name: 'TCBS', work: 'Securities company', logo: 'tcbs.png' },
+  { name: 'VietBank', work: 'Commercial bank', logo: 'vietbank.png' },
+  { name: 'EVNHCMC', work: 'Electricity utility', logo: 'evnhcmc.svg' },
   { name: 'VietCredit', work: 'Security training', logo: 'vietcredit.png' },
   { name: 'Vietnam Customs', work: 'Security training', logo: 'vietnam-customs.png' },
   { name: 'Vietnam Tax Authority', work: 'Security training', logo: 'vietnam-tax.png' },
@@ -149,8 +154,8 @@ export const CLIENTS: Client[] = [
   { name: 'Sun Group', work: 'Penetration testing', logo: 'sungroup.png', top: true },
   { name: 'HABA', work: 'Penetration testing', logo: 'haba.svg' },
   { name: 'Proliance 360', work: 'Authentication security', logo: 'proliance.svg' },
-  { name: 'schedulR', work: 'Web and API testing', icon: 'calendar-clock' },
-  { name: 'Siam Cosmos', work: 'Penetration testing', icon: 'car' },
+  { name: 'schedulR', work: 'Web and API testing' },
+  { name: 'Siam Cosmos', work: 'Penetration testing' },
 ];
 
 export const SERVICES = [
@@ -201,6 +206,33 @@ export const SERVICES = [
     name: 'Security training',
     summary: 'Hands-on courses for security teams, developers and people preparing for certification.',
     includes: ['Penetration testing and red teaming', 'Secure coding for developers', 'Preparation for OffSec exams'],
+  },
+];
+
+export const CONSULTING = [
+  {
+    icon: 'drafting-compass',
+    name: 'Security architecture',
+    summary: 'Systems designed to be hard to break into, checked by someone who breaks into them.',
+    includes: ['Threat modelling before you build', 'Network, identity and cloud design', 'Segmentation and zero trust'],
+  },
+  {
+    icon: 'clipboard-check',
+    name: 'ISO 27001 and compliance',
+    summary: 'Practical help to get ready for certification and keep the evidence in order.',
+    includes: ['ISO 27001 gap assessment', 'Policies, risk register and controls', 'Mapping to NIST, GDPR and HIPAA'],
+  },
+  {
+    icon: 'gauge',
+    name: 'Risk and roadmap',
+    summary: 'What could hurt the business most, and what to fix first with the budget you have.',
+    includes: ['Risk assessment and audit', 'A prioritised plan with owners', 'Briefings for executives'],
+  },
+  {
+    icon: 'git-branch',
+    name: 'Secure development',
+    summary: 'Security built into the way your team ships software, not added at the end.',
+    includes: ['Secure coding standards', 'Checks in the build pipeline', 'DevSecOps and cloud advice'],
   },
 ];
 

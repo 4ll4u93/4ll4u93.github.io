@@ -7,7 +7,7 @@ const commands: Record<string, string[]> = {
   skills: SKILLS.map((s) => `${s.group}: ${s.items.slice(0, 4).join(', ')}`),
   experience: EXPERIENCE.map((job) => `${job.period}  ${job.role}, ${job.company}`),
   cves: ADVISORIES.map((a) => `${a.id}  ${a.product}, CVSS ${a.score}`),
-  contact: [SITE.email, `github.com/${SITE.githubUsername}`].filter(Boolean),
+  contact: [SITE.email, SITE.phone, SITE.linkedin.replace(/^https:\/\/(www\.)?|\/$/g, ''), `github.com/${SITE.githubUsername}`].filter(Boolean),
 };
 const intro = ['whoami', 'cves'];
 ---

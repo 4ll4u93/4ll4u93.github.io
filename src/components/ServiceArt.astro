@@ -68,6 +68,38 @@ const radar = [[214, 44], [118, 58], [196, 104], [140, 112], [232, 82]];
       <path class="hot flag" d="M256 30v-18l18 7-18 7" />
     </svg>
   )}
+  {kind === 'drafting-compass' && (
+    <svg viewBox="0 0 320 170">
+      <path class="faint" d="M56 85h62M150 63h40v22h48M150 107h40v-22" />
+      {[[16, 80, 'edge'], [106, 94, 'app'], [210, 94, 'data']].map(([x, w, label], i) => <g style={`--i:${i}`}><rect class="body" x={x} y="22" width={w} height="118" /><rect class="hot draw" pathLength="1" x={x} y="22" width={w} height="118" /><text class="tag" x={Number(x) + Number(w) / 2} y="159" text-anchor="middle">{label}</text></g>)}
+      <circle class="node" cx="56" cy="85" r="12" />
+      <rect class="node" x="136" y="50" width="34" height="26" /><rect class="node" x="136" y="94" width="34" height="26" />
+      <rect class="own" style="--i:3" x="240" y="69" width="34" height="32" />
+    </svg>
+  )}
+  {kind === 'clipboard-check' && (
+    <svg viewBox="0 0 320 170">
+      {[84, 66, 92, 74].map((w, i) => <g style={`--i:${i}`}><rect class="body" x="26" y={26 + i * 32} width="20" height="20" /><path class="faint" d={`M60 ${36 + i * 32}h${w}`} /><path class="hot draw" pathLength="1" d={`M30 ${36 + i * 32}l5 5 8-10`} /></g>)}
+      <circle class="ringline" cx="238" cy="85" r="50" />
+      <circle class="hot draw" pathLength="1" cx="238" cy="85" r="50" transform="rotate(-90 238 85)" />
+      <text x="238" y="80" text-anchor="middle">ISO</text><text class="hotText" x="238" y="99" text-anchor="middle">27001</text>
+    </svg>
+  )}
+  {kind === 'gauge' && (
+    <svg viewBox="0 0 320 170">
+      {[0, 1, 2, 3].flatMap((row) => [0, 1, 2, 3, 4].map((col) => <rect class="cell" style={`fill-opacity:${(0.06 + ((col + 3 - row) / 7) ** 2 * 0.72).toFixed(2)}`} x={62 + col * 40} y={14 + row * 33} width="37" height="30" />))}
+      <circle class="risk" cx="120" cy="128" r="7" /><circle class="risk late" cx="80" cy="95" r="7" />
+      <text class="axis" x="160" y="163" text-anchor="middle">impact</text>
+    </svg>
+  )}
+  {kind === 'git-branch' && (
+    <svg viewBox="0 0 320 170">
+      <path class="faint" d="M40 72h240" />
+      {[['code', 40], ['build', 120], ['check', 200], ['ship', 280]].map(([label, x], i) => <g><rect class={i === 2 ? 'gate' : 'body solid'} x={Number(x) - 21} y="51" width="42" height="42" /><text x={x} y="118" text-anchor="middle">{label}</text></g>)}
+      <circle class="commit good" cx="280" cy="72" r="7" />
+      <g class="stopped"><path class="hot" d="M193 65l14 14m0-14-14 14" /><text class="hotText" x="200" y="38" text-anchor="middle">secret found</text></g>
+    </svg>
+  )}
 </div>
 
 <style>
@@ -99,9 +131,16 @@ const radar = [[214, 44], [118, 58], [196, 104], [140, 112], [232, 82]];
   .ping { stroke: var(--accent); stroke-width: 1.5; opacity: 0; }
   .mover { transform: translate(260px, 114px); }
 
+  .cell { fill: var(--accent); }
+  .risk { fill: #fff; }
+  .axis { font-size: 11px; opacity: 0.6; }
+  .solid { fill: #0e0b0c; }
+  .gate { fill: #0e0b0c; stroke: var(--accent); stroke-width: 2; }
+  .good { fill: #fff; }
+
   /* Everything above is the finished picture; motion plays it from the start and holds. */
   @media (prefers-reduced-motion: no-preference) {
-    .draw { stroke-dasharray: 1; animation: art-draw 6s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+    .draw { stroke-dasharray: 1; animation: art-draw 6s calc(var(--i, 0) * 0.45s) cubic-bezier(0.45, 0, 0.3, 1) infinite backwards; }
     .own { transform-box: fill-box; transform-origin: center; animation: art-own 6s calc(var(--i, 0) * 0.62s) infinite backwards; }
     .ping { transform-box: fill-box; transform-origin: center; animation: art-ping 6s 2.7s infinite; }
     .swap { animation: art-swap 5s infinite; }
@@ -113,7 +152,15 @@ const radar = [[214, 44], [118, 58], [196, 104], [140, 112], [232, 82]];
     .alarm { transform-box: fill-box; transform-origin: center; animation: art-alarm 6s infinite; }
     .bar { transform-box: fill-box; transform-origin: bottom; animation: art-rise-up 6s calc(var(--i) * 0.35s) cubic-bezier(0.2, 0.8, 0.2, 1) infinite backwards; }
     .flag { animation: art-flag 6s infinite; }
+    .risk { animation: art-treat 6s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+    .late { animation-name: art-treat-late; }
+    .good { animation: art-ship 7s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+    .stopped { animation: art-stopped 7s infinite; }
   }
+  @keyframes art-treat { 0%, 18% { transform: translate(120px, -99px); } 48%, 100% { transform: none; } }
+  @keyframes art-treat-late { 0%, 38% { transform: translate(120px, -33px); } 68%, 100% { transform: none; } }
+  @keyframes art-ship { 0%, 50% { transform: translateX(-240px); opacity: 0; } 54% { transform: translateX(-240px); opacity: 1; } 84%, 97% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+  @keyframes art-stopped { 0%, 12% { opacity: 0; } 17%, 42% { opacity: 1; } 48%, 100% { opacity: 0; } }
   @keyframes art-draw { 0% { stroke-dashoffset: 1; } 48%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
   @keyframes art-own { 0% { transform: scale(0); } 6% { transform: scale(1.35); } 11%, 55% { transform: scale(1); opacity: 1; } 62%, 100% { transform: scale(1); opacity: 0; } }
   @keyframes art-ping { 0% { opacity: 1; transform: scale(1); } 22%, 100% { opacity: 0; transform: scale(3.2); } }
