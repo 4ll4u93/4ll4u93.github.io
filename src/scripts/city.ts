@@ -514,8 +514,10 @@ export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
   }
 
   function tick(now: number) {
-    // Trade sharpness for smoothness on slower graphics hardware.
-    slow = now - last > 30 ? slow + 1 : Math.max(0, slow - 1);
+    // Trade sharpness for smoothness on slower graphics hardware. Longer gaps mean the window
+    // was covered and the browser held frames back, which says nothing about the hardware.
+    const gap = now - last;
+    if (gap < 250) slow = gap > 30 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 25 && sharpness > 0.8) {
       sharpness = Math.max(0.8, Math.min(devicePixelRatio, sharpness) * 0.7);
       slow = 0;
