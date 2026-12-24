@@ -1,0 +1,133 @@
+---
+import { ADVISORIES, CERTIFICATES, EXPERIENCE, SITE, SKILLS } from '../site';
+
+const commands: Record<string, string[]> = {
+  whoami: [SITE.name, `${SITE.role}, ${SITE.location}`],
+  certs: [CERTIFICATES.map((c) => c.short).join('  ')],
+  skills: SKILLS.map((s) => `${s.group}: ${s.items.slice(0, 4).join(', ')}`),
+  experience: EXPERIENCE.map((job) => `${job.period}  ${job.role}, ${job.company}`),
+  cves: ADVISORIES.map((a) => `${a.id}  ${a.product}, CVSS ${a.score}`),
+  contact: [SITE.email, `github.com/${SITE.githubUsername}`].filter(Boolean),
+};
+const intro = ['whoami', 'cves'];
+---
+<section class="term" aria-label="Terminal" data-commands={JSON.stringify(commands)} data-intro={JSON.stringify(intro)}>
+  <p class="bar">guest@{SITE.githubUsername}</p>
+  <div class="screen">
+    <div class="out" role="log">
+      {intro.map((name) => (
+        <Fragment>
+          <p class="cmd">{name}</p>
+          {commands[name].map((line) => <p>{line}</p>)}
+        </Fragment>
+      ))}
+    </div>
+    <form>
+      <label for="cmd">$</label>
+      <input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help" aria-label="Command" />
+    </form>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.term')!;
+  const out = root.querySelector<HTMLElement>('.out')!;
+  const screen = root.querySelector<HTMLElement>('.screen')!;
+  const form = root.querySelector('form')!;
+  const input = root.querySelector('input')!;
+  const commands: Record<string, string[]> = JSON.parse(root.dataset.commands!);
+  const intro: string[] = JSON.parse(root.dataset.intro!);
+  const history: string[] = [];
+  let cursor = 0;
+  let playing = false;
+
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  function print(text: string, className = '') {
+    const line = document.createElement('p');
+    line.textContent = text;
+    line.className = className;
+    out.append(line);
+    screen.scrollTop = screen.scrollHeight;
+    return line;
+  }
+
+  function run(raw: string) {
+    const name = raw.trim().toLowerCase();
+    print(raw, 'cmd');
+    if (!name) return;
+    if (name === 'clear') out.replaceChildren();
+    else if (name === 'help') print(`${Object.keys(commands).join('  ')}  posts  profile  clear`);
+    else if (name === 'posts') location.href = '/blog/';
+    else if (name === 'profile') location.href = '/about/';
+    else if (name.startsWith('sudo')) print('guest is not in the sudoers file. This incident will be reported.', 'bad');
+    else if (Object.hasOwn(commands, name)) commands[name].forEach((line) => print(line));
+    else print(`${name}: command not found. Try help.`, 'bad');
+  }
+
+  async function play() {
+    playing = true;
+    out.style.minHeight = `${out.offsetHeight}px`;
+    out.replaceChildren();
+    for (const name of intro) {
+      const line = print('', 'cmd');
+      for (const char of name) {
+        if (!playing) break;
+        line.textContent += char;
+        await wait(70);
+      }
+      line.textContent = name;
+      if (playing) await wait(260);
+      for (const text of commands[name]) {
+        print(text);
+        if (playing) await wait(110);
+      }
+      if (playing) await wait(420);
+    }
+    playing = false;
+    out.style.minHeight = '';
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (playing) return;
+    if (input.value.trim()) history.push(input.value);
+    cursor = history.length;
+    run(input.value);
+    input.value = '';
+  });
+  input.addEventListener('focus', () => (playing = false));
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    cursor = Math.min(history.length, Math.max(0, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
+    input.value = history[cursor] ?? '';
+  });
+  screen.addEventListener('click', () => {
+    if (!getSelection()?.toString()) input.focus({ preventScroll: true });
+  });
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([entry], seen) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      play();
+    }, { threshold: 0.4 }).observe(root);
+  }
+</script>
+
+<style>
+  .term { min-width: 0; font: 400 0.92rem/1.65 var(--mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  .bar { padding: 0.6rem 1.25rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .screen { height: 20rem; padding: 1.1rem 1.25rem; overflow-y: auto; overflow-wrap: anywhere; cursor: text; }
+  .out :global(p) { white-space: pre-wrap; }
+  .out :global(.cmd) { color: var(--accent); }
+  .out :global(.cmd:not(:first-child)) { margin-top: 0.7rem; }
+  .out :global(.cmd::before) { content: '$ '; color: var(--muted); }
+  .out :global(.bad) { color: var(--alert); }
+  form { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
+  label { color: var(--muted); }
+  input { flex: 1; min-width: 0; padding: 0; font: inherit; color: var(--accent); caret-color: var(--accent); background: none; border: 0; outline: none; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  .term:focus-within { border-color: var(--accent); }
+  @media (max-width: 40rem) { input { font-size: 1rem; } }
+</style>

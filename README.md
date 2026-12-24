@@ -10,7 +10,8 @@ npm run build    # production build in dist/
 ```
 
 - Profile, experience, skills and certificates: `src/site.ts`
-- Certificate images: `src/assets/certificates/<id>.png` (or jpg, webp), using the `id` from `src/site.ts`
+- Badges: `public/badges`, named in `src/site.ts`. They are trademarks of their issuers.
+- Certificate scans: `src/assets/certificates/<id>.png` (or jpg, webp), using the `id` from `src/site.ts`
 - Posts: `src/content/blog/*.md`; the file name becomes the address
 - Colours and type: `src/styles/global.css`
 

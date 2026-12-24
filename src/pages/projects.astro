@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Advisories from '../components/Advisories.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { PROJECTS, RESEARCH, SITE } from '../site';
+import { PROJECTS, SITE } from '../site';
 ---
 <Base title="Research" description={`Published vulnerabilities and projects by ${SITE.name}.`}>
   <h1>Research</h1>
   <section class="section">
     <div class="section-head"><h2>Published vulnerabilities</h2></div>
-    <ProjectList projects={RESEARCH} />
+    <Advisories />
   </section>
   <section class="section">
     <div class="section-head"><h2>Projects</h2></div>
@@ -16,5 +17,5 @@ import { PROJECTS, RESEARCH, SITE } from '../site';
 </Base>
 
 <style>
-  h1 + .section { margin-top: 2.5rem; }
+  h1 + .section { margin-top: 3rem; }
 </style>

@@ -17,7 +17,7 @@ GitHub Pages hosts this kind of site for free from a public repository. If the r
 
 GitHub Pages supports Jekyll out of the box, but Jekyll needs Ruby. On a machine that already has Node.js, Astro means one less toolchain to install. Two other things suit a technical blog:
 
-- Pages ship no JavaScript by default. This site has only a few small scripts, for the theme switch and the copy button.
+- Pages ship no JavaScript by default. The scripts here are small and written by hand, for things like the terminal on the home page and the copy button.
 - Code is highlighted at build time, so readers do not download a highlighting library.
 
 ## Checking posts at build time

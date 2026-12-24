@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Advisories from '../components/Advisories.astro';
 import CertificateGrid from '../components/CertificateGrid.astro';
-import ProjectList from '../components/ProjectList.astro';
-import { EDUCATION, EXPERIENCE, HONORS, RESEARCH, SITE, SKILLS } from '../site';
+import { EDUCATION, EXPERIENCE, HONORS, SITE, SKILLS } from '../site';
 
 const sections = [
   ['experience', 'Experience'],
@@ -14,100 +14,160 @@ const sections = [
 ---
 <Base title="Profile" description={`${SITE.name}, ${SITE.role}. Experience, certifications, skills and published research.`}>
   <header class="top">
-    <h1>{SITE.name}</h1>
-    <p class="role">{SITE.role}, {SITE.location}</p>
-    <div class="about">
-      {SITE.about.map((paragraph) => <p>{paragraph}</p>)}
+    <div>
+      <h1>{SITE.name}</h1>
+      <p class="role">{SITE.role}</p>
+      <div class="about">
+        {SITE.about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
     </div>
-    <ul class="links">
-      <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
-      {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
-      {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
-    </ul>
+    <div>
+      <dl>
+        <div><dt>Location</dt><dd>{SITE.location}</dd></div>
+        <div><dt>Leads</dt><dd>About 20 specialists</dd></div>
+        <div><dt>Credentials</dt><dd>OSCE³, CISSP, CREST CRT</dd></div>
+        {SITE.email && <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>}
+        <div><dt>GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
+        {SITE.linkedin && <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin}>Profile</a></dd></div>}
+      </dl>
+      <button type="button" class="button no-print" id="print">Print or save as PDF</button>
+    </div>
   </header>
 
-  <nav aria-label="On this page">
-    <ul class="links">
-      {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
-    </ul>
-  </nav>
+  <div class="layout">
+    <nav class="side no-print" aria-label="On this page">
+      <ul>
+        {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <ol class="rows">
-      {EXPERIENCE.map((job) => (
-        <li>
-          <p class="period">{job.period}</p>
-          <div>
-            <h3>{job.role}</h3>
-            <p class="company">{job.company}</p>
-            <ul class="points">{job.points.map((point) => <li>{point}</li>)}</ul>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
+    <div class="content">
+      <section id="experience">
+        <h2>Experience</h2>
+        <ol class="rows">
+          {EXPERIENCE.map((job) => (
+            <li class="rise">
+              <p class="period">{job.period}</p>
+              <div>
+                <h3>{job.role}</h3>
+                <p class="company">{job.company}</p>
+                <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-  <section id="certifications">
-    <h2>Certifications</h2>
-    <CertificateGrid />
-  </section>
+      <section id="certifications">
+        <h2>Certifications</h2>
+        <CertificateGrid />
+      </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      {SKILLS.map(({ group, summary, items }) => (
-        <div>
-          <h3>{group}</h3>
-          <p>{summary}</p>
-          <ul>{items.map((item) => <li>{item}</li>)}</ul>
-        </div>
-      ))}
+      <section id="skills">
+        <h2>Skills</h2>
+        <ul class="rows">
+          {SKILLS.map(({ group, summary, items }) => (
+            <li class="rise">
+              <div>
+                <h3>{group}</h3>
+              </div>
+              <div>
+                <p class="muted">{summary}</p>
+                <ul class="items">{items.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="research">
+        <h2>Research and recognition</h2>
+        <Advisories />
+        <ul class="honors">
+          {HONORS.map(({ title, url }) => <li>{url ? <a href={url}>{title}</a> : title}</li>)}
+        </ul>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <ol class="rows">
+          {EDUCATION.map(({ period, school, major }) => (
+            <li>
+              <p class="period">{period}</p>
+              <div><h3>{school}</h3><p class="company">{major}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
-  </section>
-
-  <section id="research">
-    <h2>Research and recognition</h2>
-    <ProjectList projects={RESEARCH} />
-    <ul class="honors">
-      {HONORS.map(({ title, url }) => <li>{url ? <a href={url}>{title}</a> : title}</li>)}
-    </ul>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-    <ol class="rows">
-      {EDUCATION.map(({ period, school, major }) => (
-        <li>
-          <p class="period">{period}</p>
-          <div><h3>{school}</h3><p class="company">{major}</p></div>
-        </li>
-      ))}
-    </ol>
-  </section>
+  </div>
 </Base>
 
+<script>
+  document.getElementById('print')?.addEventListener('click', () => print());
+
+  // Mark the section being read in the side list.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.side a')].map((a) => [a.hash.slice(1), a]));
+  const reading = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(target.id)?.setAttribute('aria-current', 'true');
+      }
+    },
+    { rootMargin: '-25% 0px -70%' },
+  );
+  document.querySelectorAll('.content > section').forEach((section) => reading.observe(section));
+</script>
+
 <style>
-  .top { padding-top: 1rem; }
-  .role { font-size: 1.2rem; font-weight: 500; margin-top: 0.4rem; }
-  .about { max-width: var(--measure); margin-top: 1.25rem; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2.5rem 5rem; align-items: start; padding-top: 2rem; }
+  .role { margin-top: 0.6rem; font-size: 1.25rem; color: var(--accent); }
+  .about { max-width: var(--measure); margin-top: 1.75rem; }
   .about p + p { margin-top: 1rem; }
-  .top .links { margin-top: 1.5rem; }
-  nav { margin-top: 2.5rem; padding-block: 0.8rem; border-block: 1px solid var(--line); }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--accent); text-decoration: underline; }
-  section { margin-top: 4rem; }
-  .rows { list-style: none; margin: 0.75rem 0 0; padding: 0; }
-  .rows > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
-  .period { color: var(--muted); font-size: 0.95rem; padding-top: 0.1rem; font-variant-numeric: tabular-nums; }
-  .company { color: var(--accent); font-weight: 500; }
-  .points { list-style: disc; margin: 0.6rem 0 0; padding-left: 1.2rem; max-width: var(--measure); }
-  .points li + li { margin-top: 0.25rem; }
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.25rem 2.5rem; margin-top: 1.5rem; }
-  .skills p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin-top: 0.25rem; }
-  .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.9rem 0 0; padding: 0; }
-  .skills li { font-size: 0.92rem; line-height: 1.4; padding: 0.25rem 0.6rem; background: var(--surface); border-radius: 4px; }
-  .honors { margin: 1.5rem 0 0; padding-left: 1.2rem; }
+  dl { margin: 0.6rem 0 1.5rem; border-top: 1px solid var(--line); }
+  dl div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); padding-block: 0.7rem; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+
+  .layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; margin-top: 5rem; }
+  .side ul { position: sticky; top: 2rem; margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+  .side a { display: block; margin-left: -1px; padding: 0.35rem 0 0.35rem 1rem; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .side a:hover, .side a[aria-current] { color: var(--text); }
+  .side a[aria-current] { border-color: var(--accent); }
+
+  section + section { margin-top: 5.5rem; }
+  h2 { margin-bottom: 1.75rem; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rows > li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.4rem 2rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
+  .period { color: var(--muted); }
+  .company { margin-top: 0.1rem; color: var(--accent); font-weight: 500; }
+  .rows ul { list-style: disc; margin: 0.8rem 0 0; padding-left: 1.1rem; max-width: var(--measure); }
+  .rows ul li + li { margin-top: 0.3rem; }
+  .rows ul li::marker { color: var(--muted); }
+  .rows .items { display: flex; flex-wrap: wrap; gap: 0.25rem 1.6rem; padding: 0; list-style: none; font-weight: 500; }
+  .rows .items li + li { margin: 0; }
+  .honors { margin: 2rem 0 0; padding-left: 1.1rem; }
   .honors li + li { margin-top: 0.4rem; }
-  @media (max-width: 40rem) { .rows > li { grid-template-columns: minmax(0, 1fr); } }
+
+  @media (max-width: 62rem) {
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; margin-top: 3.5rem; }
+    .side { position: sticky; top: 0; z-index: 1; margin-inline: -1.5rem; background: var(--bg); border-block: 1px solid var(--line); }
+    .side ul { position: static; display: flex; gap: 1.5rem; padding-inline: 1.5rem; border: 0; overflow-x: auto; scrollbar-width: none; }
+    .side a { margin: 0; padding: 0.8rem 0; white-space: nowrap; border-left: 0; }
+    .side a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
+    section { scroll-margin-top: 4.5rem; }
+  }
+  @media (max-width: 42rem) { .rows > li { grid-template-columns: minmax(0, 1fr); } }
+  @media print {
+    .top { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; padding: 0; }
+    .layout { display: block; margin-top: 1.5rem; }
+    section + section { margin-top: 2rem; }
+    h2 { margin-bottom: 1rem; }
+    .rows > li { padding-block: 1rem; }
+    .rows > li { break-inside: avoid; }
+    #research { break-before: page; }
+  }
 </style>

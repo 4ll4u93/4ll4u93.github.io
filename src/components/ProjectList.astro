@@ -9,13 +9,13 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
 ---
 <ul class="projects">
   {projects.map((project) => (
-    <li>
+    <li class="rise">
       <Heading class="name">{project.name}</Heading>
       <p>{project.description}</p>
       <p class="tech">{project.tech.join(', ')}</p>
       {(project.url || project.repo) && (
         <div class="links">
-          {project.url && <a href={project.url}>View CVE record</a>}
+          {project.url && <a href={project.url}>Open</a>}
           {project.repo && <a href={project.repo}>Source code</a>}
         </div>
       )}
@@ -24,10 +24,9 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
 </ul>
 
 <style>
-  .projects { list-style: none; margin: 0; padding: 0; }
-  li { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
-  .name { font-size: 1.2rem; }
-  p { max-width: var(--measure); margin-top: 0.35rem; }
-  .tech { color: var(--muted); font-size: 0.95rem; }
-  .links { margin-top: 0.6rem; }
+  .projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
+  .name { font-size: 1.35rem; }
+  p { max-width: var(--measure); margin-top: 0.4rem; color: var(--muted); }
+  .links { margin-top: 0.7rem; }
 </style>

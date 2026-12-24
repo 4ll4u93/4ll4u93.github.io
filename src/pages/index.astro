@@ -1,48 +1,89 @@
 ---
 import Base from '../layouts/Base.astro';
+import Advisories from '../components/Advisories.astro';
+import Badge from '../components/Badge.astro';
+import Hero from '../components/Hero.astro';
 import PostList from '../components/PostList.astro';
-import ProjectList from '../components/ProjectList.astro';
+import Terminal from '../components/Terminal.astro';
 import { getPosts } from '../lib/posts';
-import { CERTIFICATES, RESEARCH, SITE } from '../site';
+import { CERTIFICATES, EXPERIENCE, SITE } from '../site';
 
-const posts = (await getPosts()).slice(0, 5);
+const posts = (await getPosts()).slice(0, 4);
 ---
 <Base>
-  <section class="intro">
-    <h1>{SITE.name}</h1>
-    <p class="role">{SITE.role}</p>
-    <p class="lede">{SITE.description}</p>
-    <ul class="links">
-      <li><a href="/about/">Full profile</a></li>
-      <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
-      {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
-      {SITE.email && <li><a href={`mailto:${SITE.email}`}>Email</a></li>}
-    </ul>
-  </section>
+  <Hero />
 
-  <section class="certs" aria-label="Certifications">
-    <ul>{CERTIFICATES.map((cert) => <li title={cert.name}>{cert.short}</li>)}</ul>
-    <a href="/about/#certifications">All certifications</a>
+  <section class="section">
+    <div class="section-head">
+      <h2>Certified across offence, cloud and governance</h2>
+      <a href="/about/#certifications">See all {CERTIFICATES.length}</a>
+    </div>
+    <ul class="badges">
+      {CERTIFICATES.map((cert) => <li class="develop" title={cert.name}><Badge cert={cert} /></li>)}
+    </ul>
   </section>
 
   <section class="section">
     <div class="section-head">
-      <h2>Latest posts</h2>
+      <h2>Offensive security since 2017</h2>
+      <a href="/about/#experience">Full experience</a>
+    </div>
+    <ol class="jobs">
+      {EXPERIENCE.map((job) => (
+        <li class="rise">
+          <h3>{job.role}</h3>
+          <p>{job.company}</p>
+          <p class="period">{job.period}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Published vulnerabilities</h2>
+      <a href="/projects/">All research</a>
+    </div>
+    <Advisories />
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Writing</h2>
       <a href="/blog/">All posts</a>
     </div>
     <PostList posts={posts} heading="h3" />
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Published vulnerabilities</h2></div>
-    <ProjectList projects={RESEARCH} />
+  <section class="section contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="lede">Write to me about research, a finding or a role. Or ask the terminal.</p>
+      <div class="buttons">
+        {SITE.email && <a class="button primary" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+        <a class="button" href={`https://github.com/${SITE.githubUsername}`}>GitHub</a>
+        {SITE.linkedin && <a class="button" href={SITE.linkedin}>LinkedIn</a>}
+      </div>
+    </div>
+    <Terminal />
   </section>
 </Base>
 
 <style>
-  .intro { padding-top: 1.5rem; }
-  .role { font-size: 1.2rem; font-weight: 500; margin-top: 0.4rem; }
-  .intro .links { margin-top: 1.5rem; }
-  .certs { display: grid; gap: 0.6rem; margin-top: 3rem; padding: 1.1rem 1.25rem; background: var(--surface); border-radius: 6px; }
-  .certs ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.15rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+  .badges { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+  .badges li { aspect-ratio: 1; }
+  .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .jobs li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 12rem; align-items: baseline; gap: 0.1rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .jobs .period { color: var(--muted); text-align: right; }
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 3rem 4rem; }
+  .contact .buttons { margin-top: 2rem; }
+  @media (max-width: 56rem) {
+    .badges { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .contact { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 45rem) {
+    .badges { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .jobs li { grid-template-columns: minmax(0, 1fr); }
+    .jobs .period { text-align: left; }
+  }
 </style>

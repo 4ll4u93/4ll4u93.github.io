@@ -14,6 +14,10 @@ export interface Certificate {
   short: string;
   name: string;
   issuer: string;
+  /** Official badge in public/badges. Without one the card shows lettering. */
+  badge?: string;
+  /** Set for badges drawn in dark ink, which need a light backing. */
+  plate?: boolean;
   /** Public verification page, such as a Credly badge. */
   verify?: string;
   featured?: boolean;
@@ -34,10 +38,11 @@ export const SITE = {
   name: 'Nguyen Manh Doan',
   role: 'Offensive Security Consultant',
   location: 'Hanoi, Vietnam',
+  tagline: 'Offensive security consultant. I break into enterprise networks, cloud and applications with permission, then help close the way in.',
   description:
     'I work in red teaming, penetration testing and attack surface management. This blog covers techniques, tooling and publicly disclosed vulnerabilities.',
   linkedin: '', // e.g. https://www.linkedin.com/in/...  (hidden while empty)
-  email: '', // hidden while empty; an address here becomes public
+  email: 'doannmbk@gmail.com', // public; leave empty to hide
 
   about: [
     'I have worked in offensive security since 2017, starting in penetration testing and moving into red teaming, cloud security and attack surface management. I currently consult on attack surface management at National Australia Bank and am a Senior Consultant at Veilron Technologies.',
@@ -98,16 +103,16 @@ export const EXPERIENCE: Job[] = [
 ];
 
 export const CERTIFICATES: Certificate[] = [
-  { id: 'osce3', short: 'OSCE³', name: 'OffSec Certified Expert³ (OSEP, OSWE and OSED)', issuer: 'OffSec', featured: true },
-  { id: 'osep', short: 'OSEP', name: 'OffSec Experienced Penetration Tester', issuer: 'OffSec' },
-  { id: 'oswe', short: 'OSWE', name: 'OffSec Web Expert', issuer: 'OffSec' },
-  { id: 'osed', short: 'OSED', name: 'OffSec Exploit Developer', issuer: 'OffSec' },
+  { id: 'osce3', short: 'OSCE³', name: 'OffSec Certified Expert³ (OSEP, OSWE and OSED)', issuer: 'OffSec', badge: 'osce3.svg', featured: true },
+  { id: 'osep', short: 'OSEP', name: 'OffSec Experienced Penetration Tester', issuer: 'OffSec', badge: 'osep.svg' },
+  { id: 'oswe', short: 'OSWE', name: 'OffSec Web Expert', issuer: 'OffSec', badge: 'oswe.svg' },
+  { id: 'osed', short: 'OSED', name: 'OffSec Exploit Developer', issuer: 'OffSec', badge: 'osed.svg' },
   { id: 'osce', short: 'OSCE', name: 'Offensive Security Certified Expert', issuer: 'OffSec' },
   { id: 'oscp', short: 'OSCP', name: 'Offensive Security Certified Professional', issuer: 'OffSec' },
-  { id: 'crest-crt', short: 'CREST CRT', name: 'CREST Registered Penetration Tester', issuer: 'CREST' },
-  { id: 'cissp', short: 'CISSP', name: 'Certified Information Systems Security Professional', issuer: 'ISC2' },
-  { id: 'aws-security', short: 'AWS Security', name: 'AWS Certified Security, Specialty', issuer: 'Amazon Web Services' },
-  { id: 'az-500', short: 'AZ-500', name: 'Azure Security Engineer Associate', issuer: 'Microsoft' },
+  { id: 'crest-crt', short: 'CREST CRT', name: 'CREST Registered Penetration Tester', issuer: 'CREST', badge: 'crest-crt.webp' },
+  { id: 'cissp', short: 'CISSP', name: 'Certified Information Systems Security Professional', issuer: 'ISC2', badge: 'cissp.webp', plate: true },
+  { id: 'aws-security', short: 'AWS Security', name: 'AWS Certified Security, Specialty', issuer: 'Amazon Web Services', badge: 'aws-security.webp' },
+  { id: 'az-500', short: 'AZ-500', name: 'Azure Security Engineer Associate', issuer: 'Microsoft', badge: 'az-500.svg' },
   { id: 'ceh', short: 'CEH', name: 'Certified Ethical Hacker v9', issuer: 'EC-Council' },
 ];
 
@@ -155,25 +160,33 @@ export const EDUCATION = [
   { period: '2014 – 2017', school: 'Aprotrain Aptech', major: 'Information Technology' },
 ];
 
-export const RESEARCH: Project[] = [
+/** Scores and weakness classes are those listed in the US National Vulnerability Database. */
+export const ADVISORIES = [
   {
-    name: 'CVE-2021-20030, SonicWall GMS',
-    description:
-      'File path manipulation that lets an unauthenticated attacker reach web directories holding application binaries and configuration files. Affects versions before 9.3.2.',
-    tech: ['Path manipulation', 'Unauthenticated'],
+    id: 'CVE-2021-20030',
+    product: 'SonicWall GMS',
+    description: 'File path manipulation that lets an unauthenticated attacker reach web directories holding application binaries and configuration files.',
+    score: 7.5,
+    severity: 'High',
+    weakness: 'Path traversal, CWE-22',
+    affected: 'Before 9.3.2',
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-20030',
   },
   {
-    name: 'CVE-2021-42776, CloverDX Server',
-    description: 'XML external entity injection during configuration import. Affects versions before 5.11.2, and 5.12.x before 5.12.1.',
-    tech: ['XXE'],
+    id: 'CVE-2021-42776',
+    product: 'CloverDX Server',
+    description: 'XML external entity injection during configuration import, which discloses data to an attacker with a low-privileged account.',
+    score: 7.7,
+    severity: 'High',
+    weakness: 'XXE, CWE-611',
+    affected: 'Before 5.11.2, and 5.12.x before 5.12.1',
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-42776',
   },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    name: 'This blog',
+    name: 'This site',
     description: 'A static site written in Markdown, with tags, RSS and a dark theme. Every push to main is built and published by GitHub Actions.',
     tech: ['Astro', 'TypeScript', 'GitHub Actions'],
     repo: `https://github.com/${githubUsername}/${githubUsername}.github.io`,

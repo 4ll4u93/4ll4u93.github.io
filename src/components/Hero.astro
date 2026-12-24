@@ -1,0 +1,95 @@
+---
+import { SITE } from '../site';
+
+const stages = [
+  ['Reconnaissance', 'External surface mapped'],
+  ['Initial access', 'Foothold on web-01'],
+  ['Credential access', 'Service account from app-02'],
+  ['Lateral movement', 'Pivot to fs-01'],
+  ['Domain admin', 'Full control of dc-01'],
+];
+const [first, ...rest] = SITE.name.split(' ');
+---
+<section class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 aria-label={SITE.name}>
+      <span class="line"><span>{first}</span></span>
+      <span class="line"><span>{rest.join(' ')}</span></span>
+    </h1>
+    <p>{SITE.tagline}</p>
+    <div class="buttons">
+      <a class="button primary" href="/about/">View profile</a>
+      {SITE.email && <a class="button" href={`mailto:${SITE.email}`}>Email me</a>}
+    </div>
+  </div>
+  <div class="rail">
+    <ol>
+      {stages.map(([name, detail]) => (
+        <li class="done" data-stage>
+          <strong>{name}</strong>
+          <span>{detail}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="note">Simulated network. <button type="button" data-pause hidden>Pause</button></p>
+  </div>
+</section>
+
+<script>
+  import { startNetwork } from '../scripts/network';
+  startNetwork(document.querySelector<HTMLElement>('.hero')!);
+</script>
+
+<style>
+  .hero { position: relative; display: flex; flex-direction: column; min-height: min(calc(100svh - 7.5rem), 48rem); }
+  canvas {
+    position: absolute;
+    z-index: -1;
+    top: -5.5rem;
+    left: 50%;
+    width: 100vw;
+    height: calc(100% - 1.5rem);
+    transform: translateX(-50%);
+    /* The script reads these three colours to draw with. */
+    color: var(--text);
+    outline-color: var(--accent);
+    column-rule-color: var(--alert);
+    mask-image: linear-gradient(90deg, transparent 36%, #000 60%);
+  }
+  .intro { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: start; padding-block: 2rem 3.5rem; pointer-events: none; }
+  .intro > * { pointer-events: auto; }
+  h1 { font-size: clamp(3.1rem, 1.2rem + 6.6vw, 6.4rem); line-height: 0.98; letter-spacing: -0.035em; }
+  .line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .line > span { display: block; animation: lift 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .line + .line > span { animation-delay: 0.09s; }
+  @keyframes lift { from { transform: translateY(110%); } }
+  .intro p { max-width: 27rem; margin-top: 1.6rem; font-size: 1.2rem; line-height: 1.55; color: var(--muted); }
+  .buttons { margin-top: 2rem; }
+  ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  li { position: relative; padding-top: 0.9rem; font-size: 0.95rem; line-height: 1.45; color: var(--muted); }
+  li::before, li::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--line); }
+  li::after { background: var(--accent); transform: scaleX(var(--part, 1)); transform-origin: left; }
+  li:last-child::after { background: var(--alert); }
+  strong { display: block; font-weight: 600; transition: color 0.3s; }
+  li span { display: block; opacity: 0; transition: opacity 0.4s; }
+  li.now strong, li.done strong { color: var(--text); }
+  li.done span { opacity: 1; }
+  .note { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+  .note button { padding: 0.2rem 0; font: inherit; color: var(--text); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  @media (max-width: 45rem) {
+    .hero { min-height: 0; }
+    canvas { position: relative; order: -1; top: 0; height: 19rem; margin-top: -1.5rem; mask-image: none; }
+    .intro { padding-block: 0.5rem 2.5rem; }
+    ol { gap: 0.4rem; }
+    li { position: static; padding: 0; font-size: 1rem; }
+    ol { position: relative; padding-top: 1rem; min-height: 4.2rem; }
+    li::before, li::after { position: absolute; inset: 0 auto auto calc(var(--i) * 20%); width: calc(20% - 0.3rem); }
+    li:nth-child(1) { --i: 0; } li:nth-child(2) { --i: 1; } li:nth-child(3) { --i: 2; } li:nth-child(4) { --i: 3; } li:nth-child(5) { --i: 4; }
+    /* Only the latest stage keeps its text. */
+    strong, li span, li.done span { position: absolute; left: 0; right: 0; opacity: 0; transition: none; }
+    strong { top: 1rem; }
+    li span { top: 2.5rem; }
+    li.done:not(:has(+ .done)) strong, li.done:not(:has(+ .done)) span { opacity: 1; }
+  }
+</style>

@@ -11,5 +11,9 @@ const { label, posts } = Astro.props;
 <Base title={`Posts about ${label}`} description={`All posts about ${label}.`}>
   <h1>{label}</h1>
   <p class="lede">{posts.length} {posts.length === 1 ? 'post' : 'posts'}. <a href="/blog/">See all topics</a></p>
-  <PostList posts={posts} />
+  <div class="list"><PostList posts={posts} /></div>
 </Base>
+
+<style>
+  .list { margin-top: 2.5rem; }
+</style>
