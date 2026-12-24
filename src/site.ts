@@ -44,6 +44,8 @@ export const SITE = {
   linkedin: '', // e.g. https://www.linkedin.com/in/...  (hidden while empty)
   email: 'doannmbk@gmail.com', // public; leave empty to hide
 
+  statement: 'I find the path an attacker would take through an enterprise, prove that it works, and help the people who own it shut it down.',
+
   about: [
     'I have worked in offensive security since 2017, starting in penetration testing and moving into red teaming, cloud security and attack surface management. I currently consult on attack surface management at National Australia Bank and am a Senior Consultant at Veilron Technologies.',
     'Most of my work is finding attack paths through enterprise environments, from Active Directory, AWS and Azure to web and mobile applications, and turning the results into fixes that engineers can carry out and executives can act on.',
@@ -164,21 +166,25 @@ export const EDUCATION = [
 export const ADVISORIES = [
   {
     id: 'CVE-2021-20030',
+    motif: '../',
     product: 'SonicWall GMS',
     description: 'File path manipulation that lets an unauthenticated attacker reach web directories holding application binaries and configuration files.',
     score: 7.5,
     severity: 'High',
-    weakness: 'Path traversal, CWE-22',
+    weakness: 'Path traversal',
+    cwe: 'CWE-22',
     affected: 'Before 9.3.2',
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-20030',
   },
   {
     id: 'CVE-2021-42776',
+    motif: '<!ENTITY> &ext; ',
     product: 'CloverDX Server',
     description: 'XML external entity injection during configuration import, which discloses data to an attacker with a low-privileged account.',
     score: 7.7,
     severity: 'High',
-    weakness: 'XXE, CWE-611',
+    weakness: 'XXE',
+    cwe: 'CWE-611',
     affected: 'Before 5.11.2, and 5.12.x before 5.12.1',
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-42776',
   },

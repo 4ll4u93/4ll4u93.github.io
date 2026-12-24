@@ -1,39 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
-import Badge from '../components/Badge.astro';
 import Hero from '../components/Hero.astro';
+import Honeycomb from '../components/Honeycomb.astro';
 import PostList from '../components/PostList.astro';
+import Statement from '../components/Statement.astro';
 import Terminal from '../components/Terminal.astro';
 import { getPosts } from '../lib/posts';
-import { CERTIFICATES, EXPERIENCE, SITE } from '../site';
+import { EXPERIENCE, SITE } from '../site';
 
 const posts = (await getPosts()).slice(0, 4);
+const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((company) => ({
+  company,
+  jobs: EXPERIENCE.filter((job) => job.company === company),
+}));
 ---
 <Base>
-  <Hero />
+  <Hero slot="opening" />
 
-  <section class="section">
-    <div class="section-head">
-      <h2>Certified across offence, cloud and governance</h2>
-      <a href="/about/#certifications">See all {CERTIFICATES.length}</a>
-    </div>
-    <ul class="badges">
-      {CERTIFICATES.map((cert) => <li class="develop" title={cert.name}><Badge cert={cert} /></li>)}
-    </ul>
-  </section>
+  <div class="lead"><Statement text={SITE.statement} /></div>
+
+  <Honeycomb />
 
   <section class="section">
     <div class="section-head">
       <h2>Offensive security since 2017</h2>
       <a href="/about/#experience">Full experience</a>
     </div>
-    <ol class="jobs">
-      {EXPERIENCE.map((job) => (
-        <li class="rise">
-          <h3>{job.role}</h3>
-          <p>{job.company}</p>
-          <p class="period">{job.period}</p>
+    <ol class="companies">
+      {companies.map(({ company, jobs }) => (
+        <li>
+          <h3 class="ink">{company}</h3>
+          <ul>
+            {jobs.map((job) => <li><span>{job.role}</span><span class="muted">{job.period}</span></li>)}
+          </ul>
         </li>
       ))}
     </ol>
@@ -70,20 +70,15 @@ const posts = (await getPosts()).slice(0, 4);
 </Base>
 
 <style>
-  .badges { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
-  .badges li { aspect-ratio: 1; }
-  .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .jobs li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 12rem; align-items: baseline; gap: 0.1rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
-  .jobs .period { color: var(--muted); text-align: right; }
+  .lead { padding-top: clamp(4rem, 10vw, 9rem); }
+  .companies { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .companies > li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 0.75rem 3rem; padding-block: clamp(1.5rem, 3vw, 2.4rem); border-bottom: 1px solid var(--line); }
+  .companies h3 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem); font-weight: 540; line-height: 1.04; letter-spacing: -0.045em; }
+  .companies ul { margin: 0; padding: 0; list-style: none; }
+  .companies ul li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.25rem; }
   .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 3rem 4rem; }
   .contact .buttons { margin-top: 2rem; }
   @media (max-width: 56rem) {
-    .badges { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .contact { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 45rem) {
-    .badges { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-    .jobs li { grid-template-columns: minmax(0, 1fr); }
-    .jobs .period { text-align: left; }
+    .contact, .companies > li { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -13,24 +13,24 @@ const sections = [
 ];
 ---
 <Base title="Profile" description={`${SITE.name}, ${SITE.role}. Experience, certifications, skills and published research.`}>
-  <header class="top">
-    <div>
+  <header slot="opening" class="top night">
+    <div class="wrap">
       <h1>{SITE.name}</h1>
       <p class="role">{SITE.role}</p>
-      <div class="about">
-        {SITE.about.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="split">
+        <div class="about">{SITE.about.map((paragraph) => <p>{paragraph}</p>)}</div>
+        <div>
+          <dl>
+            <div><dt>Location</dt><dd>{SITE.location}</dd></div>
+            <div><dt>Leads</dt><dd>About 20 specialists</dd></div>
+            <div><dt>Credentials</dt><dd>OSCE³, CISSP, CREST CRT</dd></div>
+            {SITE.email && <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>}
+            <div><dt>GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
+            {SITE.linkedin && <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin}>Profile</a></dd></div>}
+          </dl>
+          <button type="button" class="button no-print" id="print">Print or save as PDF</button>
+        </div>
       </div>
-    </div>
-    <div>
-      <dl>
-        <div><dt>Location</dt><dd>{SITE.location}</dd></div>
-        <div><dt>Leads</dt><dd>About 20 specialists</dd></div>
-        <div><dt>Credentials</dt><dd>OSCE³, CISSP, CREST CRT</dd></div>
-        {SITE.email && <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>}
-        <div><dt>GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
-        {SITE.linkedin && <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin}>Profile</a></dd></div>}
-      </dl>
-      <button type="button" class="button no-print" id="print">Print or save as PDF</button>
     </div>
   </header>
 
@@ -122,22 +122,24 @@ const sections = [
 </script>
 
 <style>
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2.5rem 5rem; align-items: start; padding-top: 2rem; }
-  .role { margin-top: 0.6rem; font-size: 1.25rem; color: var(--accent); }
-  .about { max-width: var(--measure); margin-top: 1.75rem; }
+  .top { position: relative; padding-block: clamp(11rem, 24vw, 19rem) 4.5rem; background: linear-gradient(to top, var(--bg) 26%, rgb(8 11 14 / 0.72) 58%, rgb(8 11 14 / 0.35)), url('/city.webp') 50% 22% / cover var(--bg); color: var(--text); }
+  h1 { font-size: clamp(2.9rem, 7.4vw, 7.2rem); font-weight: 560; letter-spacing: -0.05em; margin-left: -0.04em; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2.5rem 6rem; align-items: start; margin-top: 2.75rem; }
+  .role { margin-top: 0.9rem; font-size: 1.35rem; color: var(--accent); }
+  .about { max-width: var(--measure); font-size: 1.12rem; }
   .about p + p { margin-top: 1rem; }
-  dl { margin: 0.6rem 0 1.5rem; border-top: 1px solid var(--line); }
+  dl { margin: 0 0 1.5rem; border-top: 1px solid var(--line); }
   dl div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); padding-block: 0.7rem; border-bottom: 1px solid var(--line); }
   dt { color: var(--muted); }
   dd { margin: 0; overflow-wrap: anywhere; }
 
-  .layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; margin-top: 5rem; }
+  .layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; margin-top: 3rem; }
   .side ul { position: sticky; top: 2rem; margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
   .side a { display: block; margin-left: -1px; padding: 0.35rem 0 0.35rem 1rem; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
   .side a:hover, .side a[aria-current] { color: var(--text); }
   .side a[aria-current] { border-color: var(--accent); }
 
-  section + section { margin-top: 5.5rem; }
+  section + section { margin-top: 7rem; }
   h2 { margin-bottom: 1.75rem; }
   .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .rows > li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.4rem 2rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
@@ -152,17 +154,23 @@ const sections = [
   .honors li + li { margin-top: 0.4rem; }
 
   @media (max-width: 62rem) {
-    .top { grid-template-columns: minmax(0, 1fr); }
-    .layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; margin-top: 3.5rem; }
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; margin-top: 0; }
     .side { position: sticky; top: 0; z-index: 1; margin-inline: -1.5rem; background: var(--bg); border-block: 1px solid var(--line); }
     .side ul { position: static; display: flex; gap: 1.5rem; padding-inline: 1.5rem; border: 0; overflow-x: auto; scrollbar-width: none; }
     .side a { margin: 0; padding: 0.8rem 0; white-space: nowrap; border-left: 0; }
     .side a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
     section { scroll-margin-top: 4.5rem; }
   }
+  @media (max-width: 42rem) {
+    .top { padding-top: 13rem; background: linear-gradient(to top, var(--bg) 6%, rgb(8 11 14 / 0.25) 60%, rgb(8 11 14 / 0.45)) 0 0 / 100% 21rem no-repeat, url('/city.webp') 62% 0 / auto 21rem no-repeat var(--bg); }
+  }
   @media (max-width: 42rem) { .rows > li { grid-template-columns: minmax(0, 1fr); } }
   @media print {
-    .top { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; padding: 0; }
+    .top { padding: 0; background: none; --text: #11171a; --muted: #55626a; --line: #d5dadc; --accent: #08704a; }
+    h1 { font-size: 3rem; }
+    .split { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; margin-top: 1.25rem; }
+    .about { font-size: 1rem; }
     .layout { display: block; margin-top: 1.5rem; }
     section + section { margin-top: 2rem; }
     h2 { margin-bottom: 1rem; }

@@ -1,0 +1,19 @@
+---
+interface Props {
+  text: string;
+}
+const words = Astro.props.text.split(' ');
+---
+<p class="statement">
+  {words.map((word, i) => <span style={`--i:${i / words.length}`}>{word}{' '}</span>)}
+</p>
+
+<style>
+  .statement { max-width: 19em; font-size: clamp(2rem, 1.2rem + 3.9vw, 4.6rem); font-weight: 520; line-height: 1.08; letter-spacing: -0.04em; word-spacing: 0.07em; text-wrap: pretty; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .statement { view-timeline: --statement block; }
+      span { animation: ink linear both; animation-timeline: --statement; animation-range: cover calc(18% + var(--i) * 34%) cover calc(26% + var(--i) * 34%); }
+    }
+  }
+</style>

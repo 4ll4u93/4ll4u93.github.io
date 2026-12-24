@@ -1,0 +1,74 @@
+---
+import Badge from './Badge.astro';
+import { CERTIFICATES } from '../site';
+
+const order = [['osep', 'oswe', 'osed', 'oscp'], ['cissp', 'osce3', 'crest-crt'], ['osce', 'aws-security', 'az-500', 'ceh']];
+const rows = order.map((ids) => ids.map((id) => CERTIFICATES.find((cert) => cert.id === id)!));
+const lead = CERTIFICATES.find((cert) => cert.featured)!;
+---
+<section class="section comb">
+  <div class="text">
+    <h2>{CERTIFICATES.length} certifications, led by {lead.short}</h2>
+    <p class="lede">Exploit development, evasion and web attacks at expert level, with cloud and governance to match.</p>
+    <div class="detail" aria-hidden="true">
+      <strong>{lead.name}</strong>
+      <span>{lead.issuer}</span>
+    </div>
+    <a class="button" href="/about/#certifications">See all certifications</a>
+  </div>
+  <div class="rows">
+    {rows.map((row) => (
+      <ul>
+        {row.map((cert) => (
+          <li class="pop">
+            <button type="button" class:list={{ on: cert === lead }} aria-label={`${cert.name}, ${cert.issuer}`} data-name={cert.name} data-issuer={cert.issuer}>
+              <span class="cell"><span class:list={['badge', { wide: cert === lead }]}><Badge cert={cert} bare /></span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<script>
+  const comb = document.querySelector<HTMLElement>('.comb')!;
+  const [name, issuer] = [comb.querySelector('.detail strong')!, comb.querySelector('.detail span')!];
+  const cells = comb.querySelectorAll<HTMLButtonElement>('button');
+  cells.forEach((cell) => {
+    const show = () => {
+      cells.forEach((other) => other.classList.toggle('on', other === cell));
+      name.textContent = cell.dataset.name!;
+      issuer.textContent = cell.dataset.issuer!;
+    };
+    for (const event of ['pointerenter', 'focus', 'click']) cell.addEventListener(event, show);
+  });
+</script>
+
+<style>
+  .comb { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem 4rem; }
+  .detail { margin-block: 2.5rem 1.75rem; padding-left: 1.25rem; border-left: 2px solid var(--accent); min-height: 4.6rem; }
+  .detail strong { display: block; font-size: 1.3rem; font-weight: 580; line-height: 1.3; letter-spacing: -0.02em; }
+  .detail span { color: var(--muted); }
+
+  .rows { --w: clamp(4.7rem, 10.4vw, 9.4rem); --gap: clamp(0.3rem, 0.7vw, 0.6rem); }
+  ul { display: flex; justify-content: center; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+  ul + ul { margin-top: calc(var(--w) * -0.2887 + var(--gap) * 0.866); }
+  button, .cell { display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  button { width: var(--w); height: calc(var(--w) * 1.1547); padding: 0; border: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--muted) 55%, var(--line)), var(--line) 45%); cursor: pointer; transition: background 0.2s; }
+  .cell { width: calc(100% - 3px); height: calc(100% - 3px); background: linear-gradient(165deg, var(--raised), var(--bg) 85%); transition: background 0.25s; }
+  .badge { width: 62%; aspect-ratio: 1; transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .badge.wide { width: 84%; }
+  button.on { background: var(--accent); }
+  button.on .cell { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 24%, var(--raised)), var(--bg)); }
+  button.on .badge { transform: scale(1.1); }
+  button:focus-visible { outline: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pop { animation: pop linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    }
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(5rem) scale(0.7); } }
+  @media (max-width: 60rem) { .comb { grid-template-columns: minmax(0, 1fr); } .rows { --w: min(21.5vw, 9rem); } }
+</style>

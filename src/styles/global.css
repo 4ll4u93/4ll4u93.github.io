@@ -2,20 +2,33 @@
    Green marks links and what the simulated attacker holds; red is kept for full compromise and severity. */
 :root {
   color-scheme: dark;
-  --bg: light-dark(#fafaf8, #0c0e0f);
-  --surface: light-dark(#efefeb, #15181a);
-  --text: light-dark(#16191a, #eceeed);
-  --muted: light-dark(#565d5f, #99a1a2);
-  --line: light-dark(#d9dad5, #282d2f);
-  --accent: light-dark(#0a7048, #62dba0);
-  --alert: light-dark(#c2362b, #ff7363);
-  --spot: light-dark(rgb(10 112 72 / 0.07), rgb(98 219 160 / 0.09));
+  --bg: light-dark(#f6f7f7, #080b0e);
+  --surface: light-dark(#ffffff, #0f1418);
+  --raised: light-dark(#eceeef, #171d22);
+  --text: light-dark(#11171a, #edf2f4);
+  --muted: light-dark(#55626a, #8d9aa1);
+  --line: light-dark(#d5dadc, #1f272d);
+  --accent: light-dark(#08704a, #57e0a0);
+  --alert: light-dark(#c42f22, #ff6250);
+  --spot: light-dark(rgb(8 112 74 / 0.07), rgb(87 224 160 / 0.1));
   --sans: 'Archivo Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --page: 74rem;
+  --page: 80rem;
   --measure: 42rem;
 }
 :root[data-theme='light'] { color-scheme: light; }
+/* Areas that stay dark in both themes. */
+.night {
+  color-scheme: dark;
+  --bg: #080b0e;
+  --surface: #0f1418;
+  --raised: #171d22;
+  --text: #edf2f4;
+  --muted: #93a0a7;
+  --line: #1f272d;
+  --accent: #57e0a0;
+  --alert: #ff6250;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -34,10 +47,11 @@ body {
   color: var(--text);
   font: 400 1.0625rem/1.65 var(--sans);
 }
-h1, h2, h3, h4 { font-stretch: 112%; line-height: 1.2; font-weight: 600; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; }
-h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); letter-spacing: -0.02em; }
-h3 { font-size: 1.15rem; line-height: 1.35; letter-spacing: -0.01em; font-stretch: 106%; }
+h1, h2 { word-spacing: 0.07em; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 580; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5rem); line-height: 1; letter-spacing: -0.045em; }
+h2 { font-size: clamp(2rem, 1.4rem + 2.3vw, 3.4rem); line-height: 1.05; letter-spacing: -0.04em; }
+h3 { font-size: 1.2rem; line-height: 1.35; letter-spacing: -0.015em; }
 p { margin: 0; }
 a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -46,11 +60,12 @@ a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; height: auto; }
 
 .wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: 1.5rem; }
-main { flex: 1; padding-block: 2.5rem 6rem; }
+main { flex: 1; }
+.page { padding-block: 2.5rem 7rem; }
 .muted { color: var(--muted); }
 .lede { color: var(--muted); max-width: var(--measure); margin-top: 0.9rem; font-size: 1.15rem; line-height: 1.55; }
-.section { margin-top: clamp(5rem, 9vw, 8rem); }
-.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: 1.75rem; }
+.section { margin-top: clamp(6rem, 12vw, 11rem); }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 1.5rem; margin-bottom: 2.5rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; margin: 0; list-style: none; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem 1rem; z-index: 3; }
@@ -79,6 +94,8 @@ main { flex: 1; padding-block: 2.5rem 6rem; }
 
 /* Post content */
 .prose { max-width: var(--measure); min-width: 0; overflow-wrap: break-word; }
+.prose h2 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.03em; }
+.prose h3 { font-size: 1.25rem; }
 .prose > * + * { margin-top: 1.25rem; }
 .prose > * + h2 { margin-top: 2.75rem; }
 .prose > * + h3 { margin-top: 2rem; }
@@ -128,6 +145,14 @@ code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none
   .code .astro-code { padding-top: 3rem; }
 }
 
+/* Text that inks in as it moves up the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ink { animation: ink linear both; animation-timeline: view(); animation-range: cover 12% cover 38%; }
+  }
+}
+@keyframes ink { from { color: color-mix(in srgb, var(--text) 16%, var(--bg)); } }
+
 /* Rows rise into place as they scroll in. Browsers without scroll timelines show them at once. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -148,6 +173,6 @@ code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none
   .wrap { padding: 0; }
   h2, h3 { break-after: avoid; }
   body > header, body > footer, .buttons, .no-print { display: none !important; }
-  main { padding: 0; }
+  .page { padding: 0; }
   .rise, .develop { animation: none !important; }
 }
