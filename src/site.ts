@@ -126,18 +126,31 @@ export interface Client {
   /** File in public/logos. Without one the name is set in type. */
   logo?: string;
   icon?: string;
+  /** Shown on the first screen as well. */
+  top?: boolean;
 }
 
-/** Only organisations that may be named in public. Others belong in private/clients.json. */
+/** Only organisations that agreed to be named. */
 export const CLIENTS: Client[] = [
-  { name: 'National Australia Bank', work: 'Attack surface management', logo: 'nab.svg' },
-  { name: 'Agribank', work: 'Security training', logo: 'agribank.svg' },
-  { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png' },
+  { name: 'National Australia Bank', work: 'Attack surface management', logo: 'nab.svg', top: true },
+  { name: 'Agribank', work: 'Security training', logo: 'agribank.svg', top: true },
+  { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png', top: true },
   { name: 'VietCredit', work: 'Security training', logo: 'vietcredit.png' },
   { name: 'Vietnam Customs', work: 'Security training', logo: 'vietnam-customs.png' },
   { name: 'Vietnam Tax Authority', work: 'Security training', logo: 'vietnam-tax.png' },
   { name: 'CMC Cyber Security', work: 'Penetration testing lead', logo: 'cmc.svg' },
   { name: 'Veilron Technologies', work: 'Red team consulting', logo: 'veilron.png' },
+  { name: 'Singapore Airlines', work: 'Mobile application security', logo: 'singaporeairlines.svg', top: true },
+  { name: 'Toyota Boshoku Asia', work: 'System hardening review', logo: 'toyota-boshoku.png', top: true },
+  { name: 'Canadia Bank', work: 'Red team and penetration testing', logo: 'canadia.png', top: true },
+  { name: 'Wing Bank', work: 'Red team', logo: 'wing.svg', top: true },
+  { name: 'J Trust Royal Bank', work: 'Red team exercise', logo: 'jtrust.svg' },
+  { name: 'MERQURI', work: 'Red team', logo: 'merquri.png' },
+  { name: 'Sun Group', work: 'Penetration testing', logo: 'sungroup.png', top: true },
+  { name: 'HABA', work: 'Penetration testing', logo: 'haba.svg' },
+  { name: 'Proliance 360', work: 'Authentication security', logo: 'proliance.svg' },
+  { name: 'schedulR', work: 'Web and API testing', icon: 'calendar-clock' },
+  { name: 'Siam Cosmos', work: 'Penetration testing', icon: 'car' },
 ];
 
 export const SERVICES = [
@@ -201,19 +214,8 @@ export const PROCESS = [
 /** Engagements under confidentiality: the sector and the work, never the name.
     The contracts require consent in writing before a client may be named. */
 export const CONFIDENTIAL = [
-  { icon: 'landmark', sector: 'Commercial bank', region: 'Southeast Asia', work: 'Red team, social engineering, web and mobile testing, architecture review' },
-  { icon: 'landmark', sector: 'Commercial bank', region: 'Southeast Asia', work: 'Red team exercise with the defending team' },
-  { icon: 'credit-card', sector: 'Digital bank', region: 'Southeast Asia', work: 'Red team and security posture assessment' },
-  { icon: 'smartphone', sector: 'Fintech company', region: 'Southeast Asia', work: 'External and internal red team' },
-  { icon: 'car', sector: 'Insurance services group', region: 'Southeast Asia', work: 'Web, network and wireless penetration tests' },
-  { icon: 'network', sector: 'Enterprise group', region: 'Asia', work: 'Firewall and VPN hardening review with retest' },
-  { icon: 'fingerprint', sector: 'Large enterprise', region: 'Asia', work: 'Application protection assessment, three rounds' },
   { icon: 'house', sector: 'Smart home platform', region: 'Asia', work: 'Mobile security assessment, Android and iOS' },
-  { icon: 'factory', sector: 'Manufacturer', region: 'Europe', work: 'Web application penetration test with retest' },
-  { icon: 'calendar-clock', sector: 'Scheduling software', region: 'Europe', work: 'Web application and API penetration test' },
-  { icon: 'lock', sector: 'Business software', region: 'Europe', work: 'Authentication security assessment' },
   { icon: 'siren', sector: 'Security operations', region: 'Europe', work: 'Incident response investigation and playbooks' },
-  { icon: 'users-round', sector: 'Enterprise HR platform', region: 'Vietnam', work: 'Penetration test and architecture review' },
   { icon: 'graduation-cap', sector: 'Education platform', region: 'Vietnam', work: 'API penetration test' },
   { icon: 'building-2', sector: 'Provincial government', region: 'Vietnam', work: 'Information security review' },
 ];

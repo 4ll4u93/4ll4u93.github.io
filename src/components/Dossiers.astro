@@ -1,14 +1,19 @@
 ---
 import Icon from './Icon.astro';
-import { CONFIDENTIAL } from '../site';
+import type { CONFIDENTIAL } from '../site';
+
+interface Props {
+  items: typeof CONFIDENTIAL;
+}
+const { items } = Astro.props;
 ---
 <div class="files night">
   <div class="top">
-    <h3><Icon name="file-lock" size={26} />{CONFIDENTIAL.length} engagements I cannot name</h3>
-    <p>Client names stay confidential. Yours would be treated the same way.</p>
+    <h3><Icon name="file-lock" size={26} />{items.length} engagements I cannot name</h3>
+    <p>I name a client only when they agree. Yours would be treated the same way.</p>
   </div>
-  <ul>
-    {CONFIDENTIAL.map(({ icon, sector, region, work }, i) => (
+  <ul style={`--across:${items.length % 3 === 0 ? 3 : 2}`}>
+    {items.map(({ icon, sector, region, work }, i) => (
       <li class="rise" data-spot>
         <Icon name={icon} size={24} />
         <div>
@@ -27,7 +32,7 @@ import { CONFIDENTIAL } from '../site';
   h3 { display: flex; align-items: center; gap: 0.7rem; font-size: 1.45rem; letter-spacing: -0.02em; }
   h3 :global(.icon) { color: var(--accent); }
   .top p { color: var(--muted); }
-  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px 0 0; list-style: none; background: var(--line); }
+  ul { display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px 0 0; list-style: none; background: var(--line); }
   li { display: flex; gap: 1.1rem; padding: 1.4rem 1.6rem 1.5rem; background-color: var(--surface); }
   li > :global(.icon) { flex: none; margin-top: 0.1rem; color: var(--accent); }
   /* The struck-out name, with a scan line that never quite reads it. */

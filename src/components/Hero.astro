@@ -4,7 +4,8 @@ import Icon from './Icon.astro';
 import { CERTIFICATES, CLIENTS, CONFIDENTIAL, SITE, STATS } from '../site';
 
 const badges = CERTIFICATES.filter((cert) => !cert.expired);
-const logos = CLIENTS.filter((client) => client.logo);
+const logos = CLIENTS.filter((client) => client.top);
+const rest = CLIENTS.length - logos.length + CONFIDENTIAL.length;
 ---
 <section class="hero night">
   <div class="scene" aria-hidden="true"><canvas></canvas></div>
@@ -30,7 +31,7 @@ const logos = CLIENTS.filter((client) => client.logo);
     </div>
     <div class="strip">
       <a href="#organisations" class="label">Worked with</a>
-      <ul class="logos">{logos.map((client) => <li><img src={`/logos/${client.logo}`} alt={client.name} title={client.name} /></li>)}<li><a class="more" href="#organisations"><Icon name="lock" size={16} />{CONFIDENTIAL.length} more, confidential</a></li></ul>
+      <ul class="logos">{logos.map((client) => <li><img src={`/logos/${client.logo}`} alt={client.name} title={client.name} /></li>)}<li><a class="more" href="#organisations"><Icon name="lock" size={16} />{rest} more</a></li></ul>
     </div>
     <button type="button" class="pause" data-pause hidden>Pause</button>
   </div>

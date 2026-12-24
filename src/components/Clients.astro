@@ -1,11 +1,15 @@
 ---
 import Icon from './Icon.astro';
 import Dossiers from './Dossiers.astro';
-import { CLIENTS } from '../site';
+import { CLIENTS, CONFIDENTIAL } from '../site';
+
+// Five across when that fills the rows better.
+const total = CLIENTS.length + 1;
+const across = CLIENTS.length > 8 ? 5 : 4;
 ---
 <section class="section" id="organisations">
   <div class="section-head"><h2>Organisations I have worked with</h2></div>
-  <ul class="wall night">
+  <ul class="wall night" style={`--across:${across}`}>
     {CLIENTS.map((client) => (
       <li data-spot>
         <div class="mark">
@@ -14,12 +18,15 @@ import { CLIENTS } from '../site';
         <p><strong>{client.name}</strong>{client.work}</p>
       </li>
     ))}
+    {total % across === 0 && (
+      <li data-spot><div class="mark"><Icon name="lock" size={40} /></div><p><strong>{CONFIDENTIAL.length} more</strong>Confidential</p></li>
+    )}
   </ul>
-  <Dossiers />
+  <Dossiers items={CONFIDENTIAL} />
 </section>
 
 <style>
-  .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: 3px; background-color: var(--line); box-shadow: 0 0 0 1px var(--line); color: var(--text); }
+  .wall { display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: 3px; background-color: var(--line); box-shadow: 0 0 0 1px var(--line); color: var(--text); }
   .wall li { display: flex; flex-direction: column; background-color: var(--surface); }
   .mark { display: grid; place-items: center; height: 8.5rem; padding: 1.5rem 1.75rem 0.5rem; }
   img { width: 10.5rem; height: 3.7rem; object-fit: contain; }
