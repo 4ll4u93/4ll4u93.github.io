@@ -11,4 +11,4 @@ if (!source) throw new Error(`No icon called "${name}" in src/assets/icons`);
 const paint = name.startsWith('brand-') ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 const inner = source.replace(/<!--.*?-->/gs, '').replace(/<title>.*?<\/title>/s, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 ---
-<Fragment set:html={`<svg class="icon" viewBox="0 0 24 24" width="${size}" height="${size}" ${paint} aria-hidden="true">${inner}</svg>`} />
+<Fragment set:html={`<svg class="icon" viewBox="0 0 24 24" width="${size / 16}rem" height="${size / 16}rem" ${paint} aria-hidden="true">${inner}</svg>`} />

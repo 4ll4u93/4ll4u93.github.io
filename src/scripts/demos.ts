@@ -38,6 +38,9 @@ function reveal(text: string, progress: number, noise = '01<>/\\[]{}#$%&*+=?') {
   return [...text].map((c, i) => (i < shown || c === ' ' ? c : noise[Math.floor(Math.random() * noise.length)])).join('');
 }
 
+/** How far the page is scaled up on a large screen; 1 on most. */
+const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+
 function surface(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!;
   const fit = () => {
@@ -128,9 +131,9 @@ function memoryDemo(root: HTMLElement): Demo {
     const { w, h, ink, hot } = fit();
     const cols = w < 560 ? 16 : 24;
     const rows = Math.ceil(COUNT / cols);
-    const left = w < 560 ? 0 : 58;
+    const left = w < 560 ? 0 : 58 * rem;
     const [cw, ch] = [(w - left) / cols, h / rows];
-    ctx.font = `500 ${Math.min(15, cw * 0.62, ch * 0.72)}px 'JetBrains Mono Variable', monospace`;
+    ctx.font = `500 ${Math.min(15 * rem, cw * 0.62, ch * 0.72)}px 'JetBrains Mono Variable', monospace`;
     ctx.textBaseline = 'middle';
     const filled = smooth(clamp((time - 0.7) / 4.6)) * COUNT;
     const jump = clamp((time - 6.4) / 0.5);
@@ -333,13 +336,13 @@ function radarDemo(root: HTMLElement): Demo {
       ctx.fillStyle = risk >= 0 ? hot : ink;
       ctx.globalAlpha = risk >= 0 ? 0.65 + glow * 0.35 : 0.14 + glow * 0.7;
       ctx.beginPath();
-      ctx.arc(x, y, risk >= 0 ? 4.5 : 2.2, 0, Math.PI * 2);
+      ctx.arc(x, y, (risk >= 0 ? 4.5 : 2.2) * rem, 0, Math.PI * 2);
       ctx.fill();
       if (risk >= 0) {
         const wave = (time * 0.7 + risk * 0.21) % 1;
         ctx.globalAlpha = (1 - wave) * 0.8;
         ctx.beginPath();
-        ctx.arc(x, y, 6 + wave * 26, 0, Math.PI * 2);
+        ctx.arc(x, y, (6 + wave * 26) * rem, 0, Math.PI * 2);
         ctx.stroke();
         found[risk]?.classList.add('on');
       }
