@@ -8,7 +8,8 @@ export default defineConfig({
   compressHTML: true,
   integrations: [sitemap()],
   redirects: {
-    '/blog/dung-blog-bang-astro-va-github-pages/': '/blog/building-a-technical-blog-with-astro/',
+    '/blog/dung-blog-bang-astro-va-github-pages/': '/blog/',
+    '/blog/building-a-technical-blog-with-astro/': '/blog/',
   },
   markdown: {
     shikiConfig: {

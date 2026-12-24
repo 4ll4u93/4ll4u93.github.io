@@ -1,18 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
-import ProjectList from '../components/ProjectList.astro';
-import { PROJECTS, SITE } from '../site';
+import Recognition from '../components/Recognition.astro';
+import { SITE } from '../site';
 ---
-<Base title="Research" description={`Published vulnerabilities and projects by ${SITE.name}.`}>
+<Base title="Research" description={`Published vulnerabilities and recognition of ${SITE.name}.`}>
   <h1>Research</h1>
   <section class="section">
     <div class="section-head"><h2>Published vulnerabilities</h2></div>
     <Advisories />
   </section>
   <section class="section">
-    <div class="section-head"><h2>Projects</h2></div>
-    <ProjectList projects={PROJECTS} />
+    <div class="section-head"><h2>Recognition</h2></div>
+    <Recognition />
   </section>
 </Base>
 

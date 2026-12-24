@@ -1,6 +1,8 @@
 // The hero scene: an enterprise network drawn as a server city at night (plain WebGL 2, no library).
 // One attack path runs through the streets, lighting what it passes. When it reaches the domain
 // controller, the alarm spreads outwards over every block.
+// At the top of the page the attack plays by itself. Scrolling through the steps takes over: the
+// camera comes down to the street and follows the attack at the reader's pace.
 
 type Vec3 = [number, number, number];
 type Host = { name: string; x: number; z: number; size: number; height: number };
@@ -41,6 +43,7 @@ uniform vec3 uEye, uFog, uAccent, uAlert, uHead;
 uniform vec4 uSegments[${ROUTE.length - 1}];
 uniform vec2 uTarget;
 uniform float uTime, uWave, uAlarm, uTrail;
+uniform vec2 uScan; /* radius and strength of the reconnaissance sweep */
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -65,6 +68,11 @@ float ring(vec2 p) {
 }
 float inside(vec2 p) {
   return smoothstep(uWave + 0.5, uWave - 2.5, distance(p, uTarget)) * uAlarm;
+}
+const vec3 SCAN = vec3(0.5, 0.82, 1.0);
+float sweep(vec2 p) {
+  float r = distance(p, vec2(26.0, -5.0)) - uScan.x;
+  return (exp(-r * r * 0.8) + 0.16 * smoothstep(-9.0, 0.0, r) * step(r, 0.0)) * uScan.y;
 }
 vec4 finish(vec3 color, vec3 world, vec2 pixel) {
   float far = distance(world, uEye);
@@ -99,7 +107,7 @@ const BOX_FRAGMENT = `${SHARED}
 in vec3 vWorld, vNormal, vLocal;
 flat in vec3 vSize;
 flat in vec2 vInfo;
-uniform float uOwned;
+uniform float uOwned, uFound;
 out vec4 outColor;
 void main() {
   vec3 n = normalize(vNormal);
@@ -154,6 +162,11 @@ void main() {
   d2 = dot(to, to);
   color += mix(uAccent, vec3(1.0), 0.25) * uTrail * (0.1 + max(dot(n, to / sqrt(d2)), 0.0)) * 1.5 / (0.5 + d2);
 
+  float scan = sweep(vWorld.xz);
+  color += SCAN * scan * (0.05 + line * 0.55 + (top ? 0.07 : 0.0));
+  /* The first host on the route is the one the sweep finds exposed. */
+  float found = abs(vInfo.y) < 0.5 ? (1.0 - owned) * uFound : 0.0;
+  color += SCAN * found * (line * 1.3 + (top ? 0.16 : 0.05));
   color += uAlert * ring(vWorld.xz) * (0.1 + line * 0.9 + (top ? 0.12 : 0.0));
   outColor = finish(color, vWorld, gl_FragCoord.xy);
 }`;
@@ -186,6 +199,7 @@ void main() {
   color += uTrail * mix(uAccent, vec3(1.0), 0.6) * exp(-h * 5.0) * 3.0;
   color += uTrail * uAccent * exp(-h * 1.1) * 0.5;
 
+  color += SCAN * sweep(p) * 0.16;
   color += uAlert * (ring(p) * 0.55 + inside(p) * 0.012);
   outColor = finish(color, vWorld, gl_FragCoord.xy);
 }`;
@@ -306,7 +320,11 @@ function schedule() {
   return { legs, arrivals, breach: arrivals[arrivals.length - 1] };
 }
 
-export function startCity(hero: HTMLElement) {
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const clamp = (t: number) => Math.min(1, Math.max(0, t));
+const ease = (t: number) => t * t * (3 - 2 * t);
+
+export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
   const canvas = hero.querySelector('canvas')!;
   const context = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!context) return;
@@ -314,6 +332,7 @@ export function startCity(hero: HTMLElement) {
   const stages = [...hero.querySelectorAll<HTMLElement>('[data-stage]')];
   const tags = [...hero.querySelectorAll<HTMLElement>('[data-host]')];
   const pause = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
+  const front = hero.querySelector<HTMLElement>('[data-front]') ?? document.createElement('div');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { legs, arrivals, breach } = schedule();
   const cycle = breach + HOLD + RESET;
@@ -369,8 +388,25 @@ export function startCity(hero: HTMLElement) {
   let paused = false;
   let sharpness = 1.75;
   let slow = 0;
+  // 0 while the attack plays by itself, 1 once the reader is scrolling through it.
+  let walk = 0;
+  let focus = { x: 6, z: -5 };
   let lean = [0, 0];
   const pointer = [0, 0];
+
+  const marks = [0, RECON, ...arrivals];
+  /** Position in the story: 0 to 1 is the first step, 1 to 2 the second, and so on. */
+  function chapter() {
+    if (!steps.length) return 0;
+    const first = steps[0].getBoundingClientRect();
+    return (innerHeight * 0.68 - first.top) / first.height;
+  }
+  function storyTime(at: number) {
+    const i = Math.min(marks.length - 2, Math.max(0, Math.floor(at)));
+    const part = Math.max(0, at - i);
+    const time = mix(marks[i], marks[i + 1], ease(clamp(part / 0.55)));
+    return i === marks.length - 2 && part > 0.55 ? breach + Math.min(HOLD - 0.5, (part - 0.55) * 5) : time;
+  }
 
   function resize() {
     const ratio = Math.min(devicePixelRatio, sharpness);
@@ -379,20 +415,33 @@ export function startCity(hero: HTMLElement) {
     draw();
   }
 
+  function headAt(moment: number) {
+    let head = { x: legs[0].from.x, z: legs[0].from.z };
+    for (const { from, to, start, end } of legs) {
+      const part = clamp((moment - start) / (end - start));
+      if (part > 0) head = { x: mix(from.x, to.x, part), z: mix(from.z, to.z, part) };
+    }
+    return head;
+  }
+
   function draw() {
     const [width, height] = [canvas.width, canvas.height];
     if (!width || !height) return;
     const aspect = width / height;
     const narrow = aspect < 0.9;
-    const scroll = still ? 0 : Math.min(1, Math.max(0, scrollY / innerHeight));
     const arrive = 1 - (1 - Math.min(1, clock / 2.6)) ** 3;
 
-    const turn = 0.5 + Math.sin(clock * 0.06) * 0.1 + lean[0] * 0.05 - (1 - arrive) * 0.35;
-    const tilt = 0.56 + Math.sin(clock * 0.045) * 0.02 - lean[1] * 0.03 + scroll * 0.35 + (1 - arrive) * 0.25;
-    const away = (narrow ? 66 : 47) + (1 - arrive) * 14 - scroll * 6;
-    const at: Vec3 = narrow ? [1, 0, -6] : [3, 0, -4];
-    const eye: Vec3 = [at[0] + Math.sin(turn) * Math.cos(tilt) * away, Math.sin(tilt) * away, at[2] + Math.cos(turn) * Math.cos(tilt) * away];
-    const matrix = camera(eye, at, narrow ? 0.62 : 0.56, aspect, narrow ? [0.04, 0.5] : [0.1, 0.2]);
+    const turn = 0.5 + Math.sin(clock * 0.06) * 0.1 + lean[0] * 0.05 - (1 - arrive) * 0.35 + walk * 0.12;
+    const tilt = 0.56 + Math.sin(clock * 0.045) * 0.02 - lean[1] * 0.03 + (1 - arrive) * 0.25 + walk * 0.02;
+    const away = (narrow ? 66 : 47) + (1 - arrive) * 14;
+    const finale = ease(clamp((time - breach) / 1.6)) * walk;
+    const recon = 1 - ease(clamp((time - RECON) / 1.3));
+    const near = mix(mix(narrow ? 30 : 21, narrow ? 44 : 34, recon), narrow ? 48 : 36, finale);
+    const wide: Vec3 = narrow ? [1, 0, -6] : [3, 0, -4];
+    const at: Vec3 = [mix(wide[0], focus.x, walk), mix(0, 1.2, walk), mix(wide[2], focus.z, walk)];
+    const reach = mix(away, near, walk);
+    const eye: Vec3 = [at[0] + Math.sin(turn) * Math.cos(tilt) * reach, at[1] + Math.sin(tilt) * reach, at[2] + Math.cos(turn) * Math.cos(tilt) * reach];
+    const matrix = camera(eye, at, narrow ? 0.62 : 0.56, aspect, narrow ? [mix(0.04, 0, walk), mix(0.5, 0.42, walk)] : [mix(0.1, 0.34, walk), mix(0.2, 0, walk)]);
 
     const live = Math.max(0, time);
     const segments = new Float32Array(legs.length * 4);
@@ -410,6 +459,11 @@ export function startCity(hero: HTMLElement) {
     const since = live - breach;
     const alarm = since > 0 ? Math.min(1, since * 4) * fade : 0;
 
+    // Sweeps repeat for as long as reconnaissance lasts.
+    const beat = (clock * 0.42) % 1;
+    const scanning = still || clock < 1.6 ? 0 : clamp((RECON + 0.5 - time) * 3);
+    const found = still ? 0 : clamp((time - RECON * 0.55) * 3) * clamp((arrivals[0] + 0.4 - time) * 3);
+
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     for (const { made, at: spot } of [boxes, ground]) {
@@ -423,6 +477,7 @@ export function startCity(hero: HTMLElement) {
       gl.uniform4fv(spot('uSegments'), segments);
       gl.uniform2f(spot('uTarget'), HOSTS[HOSTS.length - 1].x, HOSTS[HOSTS.length - 1].z);
       gl.uniform1f(spot('uTime'), clock);
+      gl.uniform2f(spot('uScan'), beat * 52, scanning * (1 - beat ** 3));
       gl.uniform1f(spot('uWave'), Math.max(0, since) * 13);
       gl.uniform1f(spot('uAlarm'), alarm);
       gl.uniform1f(spot('uTrail'), fade * Math.min(1, Math.max(0, live - RECON) * 3));
@@ -430,6 +485,7 @@ export function startCity(hero: HTMLElement) {
     gl.useProgram(boxes.made);
     gl.uniform1f(boxes.at('uRise'), still ? 9 : clock * 0.55);
     gl.uniform1f(boxes.at('uOwned'), owned);
+    gl.uniform1f(boxes.at('uFound'), found);
     gl.bindVertexArray(boxShape);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, city.length / 7);
     gl.useProgram(ground.made);
@@ -443,9 +499,9 @@ export function startCity(hero: HTMLElement) {
       const p = [host.x, host.height, host.z, 1];
       const [x, y, , w] = [0, 1, 2, 3].map((r) => p.reduce((sum, v, c) => sum + v * matrix[c * 4 + r], 0));
       tag.style.transform = `translate(${((x / w) * 0.5 + 0.5) * canvas.clientWidth}px, ${(0.5 - (y / w) * 0.5) * canvas.clientHeight}px)`;
-      tag.classList.toggle('on', i < owned && scroll < 0.6);
+      tag.classList.toggle('on', i < owned || (i === 0 && found > 0.5));
+      tag.classList.toggle('seen', i === 0 && !owned);
     });
-    const marks = [0, RECON, ...arrivals];
     stages.forEach((stage, i) => {
       const part = Math.max(0, Math.min(1, (live - marks[i]) / (marks[i + 1] - marks[i])));
       stage.style.setProperty('--part', String(part));
@@ -464,16 +520,26 @@ export function startCity(hero: HTMLElement) {
     }
     const delta = Math.min(0.05, (now - last) / 1000);
     last = now;
-    clock += delta;
-    time += delta;
+    const at = chapter();
+    const reading = steps.length > 0 && scrollY > 8;
+    walk = reading ? ease(clamp((at + 0.75) / 0.6)) : walk * 0.9;
+    hero.style.setProperty('--walk', walk.toFixed(3));
+    front.inert = walk > 0.5;
+    if (reading && walk > 0.02) time = Math.abs(storyTime(at) - time) > 0.01 ? mix(time, storyTime(at), 0.12) : storyTime(at);
+    else if (!paused) time += delta;
     if (time > cycle) time = 0;
+    if (!paused) clock += delta;
+    // The camera trails the head of the route, then settles on the domain controller.
+    const goal = HOSTS[HOSTS.length - 1];
+    const wanted = time > breach ? goal : time < RECON + 0.2 ? { x: 9, z: -6 } : headAt(time);
+    focus = { x: mix(focus.x, wanted.x, 0.07), z: mix(focus.z, wanted.z, 0.07) };
     lean = lean.map((v, i) => v + (pointer[i] - v) * 0.04);
     draw();
     frame = requestAnimationFrame(tick);
   }
   function update() {
     cancelAnimationFrame(frame);
-    if (still || paused || !visible) return;
+    if (still || !visible) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
@@ -486,7 +552,6 @@ export function startCity(hero: HTMLElement) {
   pause.addEventListener('click', () => {
     paused = !paused;
     pause.textContent = paused ? 'Resume' : 'Pause';
-    update();
   });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

@@ -1,0 +1,53 @@
+---
+import Terminal from './Terminal.astro';
+import { SITE } from '../site';
+
+interface Props {
+  heading?: 'h1' | 'h2';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+---
+<section class:list={['contact', { section: Heading === 'h2' }]}>
+  <Heading>{Heading === 'h1' ? 'Contact' : 'Get in touch'}</Heading>
+  <p class="lede">Write to me about research, a finding, a role or training for your team.</p>
+  <p class="address"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  <button type="button" class="button" data-copy={SITE.email}>Copy address</button>
+
+  <div class="more">
+    <dl>
+      <div><dt>GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
+      <div><dt>Exploit-DB</dt><dd><a href={SITE.exploitDb}>4ll4u</a></dd></div>
+      {SITE.linkedin && <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin}>{SITE.name}</a></dd></div>}
+      <div><dt>Location</dt><dd>{SITE.location}, UTC+7</dd></div>
+      <div><dt>New posts</dt><dd><a href="/rss.xml">RSS feed</a></dd></div>
+    </dl>
+    <Terminal />
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.textContent = 'Address copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      setTimeout(() => (button.textContent = label), 1800);
+    });
+  });
+</script>
+
+<style>
+  .address { margin-block: clamp(1.75rem, 4vw, 3rem) 1.5rem; font-size: clamp(1.75rem, 7.3vw, 6.6rem); font-weight: 540; line-height: 1.05; letter-spacing: -0.05em; }
+  .address a { color: var(--text); text-decoration: none; background: linear-gradient(var(--accent) 0 0) 0 100% / 0 0.05em no-repeat; transition: background-size 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .address a:is(:hover, :focus-visible) { background-size: 100% 0.05em; }
+  .more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem 4rem; align-items: start; margin-top: clamp(3rem, 6vw, 5rem); }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  dl div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); padding-block: 0.95rem; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  @media (max-width: 56rem) { .more { grid-template-columns: minmax(0, 1fr); } }
+</style>

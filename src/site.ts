@@ -1,13 +1,5 @@
 // All personal details shown on the site live here. Everything in this file is public.
 
-export interface Project {
-  name: string;
-  description: string;
-  tech: string[];
-  url?: string;
-  repo?: string;
-}
-
 export interface Certificate {
   /** Name of the image in src/assets/certificates, without its extension. */
   id: string;
@@ -38,6 +30,7 @@ export const SITE = {
   name: 'Nguyen Manh Doan',
   role: 'Offensive Security Consultant',
   location: 'Hanoi, Vietnam',
+  exploitDb: 'https://www.exploit-db.com/?author=10220',
   tagline: 'Offensive security consultant. I break into enterprise networks, cloud and applications with permission, then help close the way in.',
   description:
     'I work in red teaming, penetration testing and attack surface management. This blog covers techniques, tooling and publicly disclosed vulnerabilities.',
@@ -118,6 +111,40 @@ export const CERTIFICATES: Certificate[] = [
   { id: 'ceh', short: 'CEH', name: 'Certified Ethical Hacker v9', issuer: 'EC-Council' },
 ];
 
+/** The five steps told alongside the 3D scene. */
+export const WALKTHROUGH = [
+  {
+    stage: 'Reconnaissance',
+    detail: 'External surface mapped',
+    attack: 'I start where an attacker would: domains, cloud assets, forgotten hosts and credentials that have already leaked.',
+    defence: 'Keep a current inventory of everything reachable from the internet, with an owner for each entry.',
+  },
+  {
+    stage: 'Initial access',
+    detail: 'Foothold on web-01',
+    attack: 'One unpatched or misconfigured service is enough for a foothold. It rarely needs to be an important one.',
+    defence: 'Patch what faces the internet first, and require phishing-resistant MFA on every remote login.',
+  },
+  {
+    stage: 'Credential access',
+    detail: 'Service account from app-02',
+    attack: 'Every server knows something: service accounts, tokens, keys left in configuration files.',
+    defence: 'Use managed service accounts and short-lived secrets, and never reuse a local administrator password.',
+  },
+  {
+    stage: 'Lateral movement',
+    detail: 'Pivot to fs-01',
+    attack: 'With valid credentials, moving between hosts looks like ordinary administration.',
+    defence: 'Segment the network, restrict admin protocols, and alert when an account appears on a host it never uses.',
+  },
+  {
+    stage: 'Domain admin',
+    detail: 'Full control of dc-01',
+    attack: 'A weak certificate template or a delegated right closes the last gap. My report then shows each step and the cheapest place to break the chain.',
+    defence: 'Tier administrative accounts, and review certificate templates, access rights and delegation regularly.',
+  },
+];
+
 export const SKILLS = [
   {
     group: 'Offensive security',
@@ -163,7 +190,22 @@ export const EDUCATION = [
 ];
 
 /** Scores and weakness classes are those listed in the US National Vulnerability Database. */
-export const ADVISORIES = [
+export interface Advisory {
+  id: string;
+  /** Repeated as the panel's background texture. */
+  motif: string;
+  product: string;
+  description: string;
+  score: number;
+  severity: string;
+  weakness: string;
+  cwe: string;
+  affected: string;
+  url: string;
+  links?: { label: string; url: string }[];
+}
+
+export const ADVISORIES: Advisory[] = [
   {
     id: 'CVE-2021-20030',
     motif: '../',
@@ -187,14 +229,40 @@ export const ADVISORIES = [
     cwe: 'CWE-611',
     affected: 'Before 5.11.2, and 5.12.x before 5.12.1',
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-42776',
+    links: [{ label: 'Credited by the vendor', url: 'https://support1.cloverdx.com/hc/en-us/articles/4411125429010' }],
   },
-];
-
-export const PROJECTS: Project[] = [
   {
-    name: 'This site',
-    description: 'A static site written in Markdown, with tags, RSS and a dark theme. Every push to main is built and published by GitHub Actions.',
-    tech: ['Astro', 'TypeScript', 'GitHub Actions'],
-    repo: `https://github.com/${githubUsername}/${githubUsername}.github.io`,
+    id: 'CVE-2019-25362',
+    motif: '\\x41\\x41 ',
+    product: 'Alloksoft WMV to AVI MPEG DVD WMV Convertor',
+    description: 'Stack buffer overflow in the licence name and code fields that overwrites the exception handler and runs attacker code.',
+    score: 9.8,
+    severity: 'Critical',
+    weakness: 'Buffer overflow (SEH)',
+    cwe: 'CWE-787',
+    affected: '4.6.1217',
+    url: 'https://nvd.nist.gov/vuln/detail/CVE-2019-25362',
+    links: [
+      { label: 'Write-up', url: '/blog/printable-shellcode-wmv-convertor/' },
+      { label: 'Exploit', url: 'https://www.exploit-db.com/exploits/47568' },
+      { label: 'Credited as 4ll4u', url: 'https://www.vulncheck.com/advisories/wmv-to-avi-mpeg-dvd-wmv-convertor-buffer-overflow' },
+    ],
+  },
+  {
+    id: 'CVE-2019-25286',
+    motif: 'C:\\Program Files\\ ',
+    product: 'GCafé 3.0',
+    description: 'Unquoted service path in internet café management software, which lets a local user run code as LocalSystem.',
+    score: 7.8,
+    severity: 'High',
+    weakness: 'Unquoted path',
+    cwe: 'CWE-428',
+    affected: '3.0',
+    url: 'https://nvd.nist.gov/vuln/detail/CVE-2019-25286',
+    links: [
+      { label: 'Write-up', url: '/blog/gcafe-unquoted-service-path/' },
+      { label: 'Exploit', url: 'https://www.exploit-db.com/exploits/47604' },
+      { label: 'Credited as 4ll4u', url: 'https://www.vulncheck.com/advisories/gcafe-gbclienservice-unquoted-service-path' },
+    ],
   },
 ];

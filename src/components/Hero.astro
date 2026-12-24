@@ -1,60 +1,71 @@
 ---
-import { SITE } from '../site';
+import { SITE, WALKTHROUGH } from '../site';
 
-const stages = [
-  ['Reconnaissance', 'External surface mapped'],
-  ['Initial access', 'Foothold on web-01'],
-  ['Credential access', 'Service account from app-02'],
-  ['Lateral movement', 'Pivot to fs-01'],
-  ['Domain admin', 'Full control of dc-01'],
-];
 const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
 ---
-<section class="hero night">
-  <div class="scene" aria-hidden="true">
-    <canvas></canvas>
-    {hosts.map((host) => <span class="host" data-host><b>{host}</b></span>)}
-  </div>
-  <div class="wrap front">
-    <h1>{SITE.name.split(' ').map((word) => <Fragment><span class="word"><span>{word}</span></span>{' '}</Fragment>)}</h1>
-    <div class="under">
-      <p>{SITE.tagline}</p>
-      <div class="buttons">
-        <a class="button primary" href="/about/">View profile</a>
-        {SITE.email && <a class="button" href={`mailto:${SITE.email}`}>Email me</a>}
-      </div>
+<div class="track night">
+  <section class="hero">
+    <div class="scene" aria-hidden="true">
+      <canvas></canvas>
+      {hosts.map((host) => <span class="host" data-host><b>{host}</b></span>)}
     </div>
-    <ol>
-      {stages.map(([name, detail]) => (
-        <li class="done" data-stage><strong>{name}</strong><span>{detail}</span></li>
-      ))}
-    </ol>
-    <p class="note">Simulated network. <button type="button" data-pause hidden>Pause</button></p>
+    <div class="wrap front" data-front>
+      <h1>{SITE.name.split(' ').map((word) => <Fragment><span class="word"><span>{word}</span></span>{' '}</Fragment>)}</h1>
+      <div class="under">
+        <p>{SITE.tagline}</p>
+        <div class="buttons">
+          <a class="button primary" href="/about/">View profile</a>
+          {SITE.email && <a class="button" href={`mailto:${SITE.email}`}>Email me</a>}
+        </div>
+      </div>
+      <ol>
+        {WALKTHROUGH.map(({ stage, detail }) => (
+          <li class="done" data-stage><strong>{stage}</strong><span>{detail}</span></li>
+        ))}
+      </ol>
+      <p class="note">Simulated network. Scroll to follow the attack, or <a href="#after">skip ahead</a>. <button type="button" data-pause hidden>Pause</button></p>
+    </div>
+  </section>
+
+  <div class="steps wrap">
+    {WALKTHROUGH.map(({ stage, attack, defence }) => (
+      <section class="step" data-step>
+        <div class="card">
+          <h2>{stage}</h2>
+          <p>{attack}</p>
+          <p class="stop"><strong>What stops it</strong>{defence}</p>
+        </div>
+      </section>
+    ))}
   </div>
-</section>
+</div>
+<div id="after"></div>
 
 <script>
   import { startCity } from '../scripts/city';
-  startCity(document.querySelector<HTMLElement>('.hero')!);
+  startCity(document.querySelector<HTMLElement>('.hero')!, [...document.querySelectorAll<HTMLElement>('[data-step]')]);
 </script>
 
 <style>
-  .hero { position: relative; display: flex; align-items: flex-end; min-height: max(100svh, 40rem); background: var(--bg); color: var(--text); overflow: hidden; }
+  .track { position: relative; background: var(--bg); color: var(--text); }
+  .hero { --walk: 0; position: sticky; top: 0; display: flex; align-items: flex-end; height: max(100svh, 40rem); overflow: hidden; }
   .scene { position: absolute; inset: 0; background: url('/city.webp') 60% 0 / cover; }
-  .scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 4%, rgb(8 11 14 / 0.86) 24%, rgb(8 11 14 / 0.3) 46%, transparent 62%), linear-gradient(to bottom, rgb(8 11 14 / 0.7), transparent 16%); pointer-events: none; }
+  .scene::after { content: ''; position: absolute; inset: 0; opacity: calc(1 - var(--walk)); background: linear-gradient(to top, var(--bg) 4%, rgb(8 11 14 / 0.86) 24%, rgb(8 11 14 / 0.3) 46%, transparent 62%), linear-gradient(to bottom, rgb(8 11 14 / 0.7), transparent 16%); pointer-events: none; }
+  .scene::before { content: ''; position: absolute; z-index: 1; inset: 0; opacity: var(--walk); background: linear-gradient(90deg, rgb(8 11 14 / 0.88) 8%, rgb(8 11 14 / 0.45) 38%, transparent 62%), linear-gradient(to top, var(--bg), transparent 18%); pointer-events: none; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .live canvas { opacity: 1; transition: opacity 0.9s; }
 
-  .host { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.35s; }
+  .host { position: absolute; z-index: 1; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 0.35s; }
   .host.on { opacity: 1; }
   .host::before { content: ''; position: absolute; left: 0; bottom: 4px; width: 1px; height: 34px; background: var(--accent); transform-origin: bottom; }
   .host.on::before { animation: grow 0.35s ease-out; }
   .host b { position: absolute; left: 0; bottom: 38px; padding: 0.2rem 0.55rem; font: 600 0.82rem/1.4 var(--mono); white-space: nowrap; color: #04140c; background: var(--accent); }
+  .host.seen::before, .host.seen b { background: #cfe8f5; }
   .host:last-of-type::before { height: 46px; background: var(--alert); }
   .host:last-of-type b { bottom: 50px; background: var(--alert); color: #1a0402; }
   @keyframes grow { from { transform: scaleY(0); } }
 
-  .front { position: relative; z-index: 1; padding-block: 8rem 1.75rem; pointer-events: none; }
+  .front { position: relative; z-index: 2; padding-block: 8rem 1.75rem; pointer-events: none; opacity: calc(1 - var(--walk) * 1.8); transform: translateY(calc(var(--walk) * -5rem)); }
   .front :is(a, button, h1, p) { pointer-events: auto; }
   h1 { font-size: clamp(3.3rem, 9.4vw, 9.6rem); font-weight: 560; font-stretch: 100%; line-height: 0.92; letter-spacing: -0.052em; margin-left: -0.045em; text-wrap: wrap; }
   .word { display: inline-block; overflow: hidden; padding: 0.06em 0.06em 0.2em 0; margin: -0.06em -0.05em -0.2em 0; }
@@ -71,12 +82,20 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
   li::before, li::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: rgb(255 255 255 / 0.14); }
   li::after { background: var(--accent); transform: scaleX(var(--part, 1)); transform-origin: left; }
   li:last-child::after { background: var(--alert); }
-  strong { display: block; font-weight: 600; transition: color 0.3s; }
+  li strong { display: block; font-weight: 600; transition: color 0.3s; }
   li span { display: block; opacity: 0; transition: opacity 0.4s; }
   li.now strong, li.done strong { color: var(--text); }
   li.done span { opacity: 1; }
   .note { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); }
-  .note button { padding: 0.2rem 0; font: inherit; color: var(--text); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .note :is(button, a) { padding: 0.2rem 0; font: inherit; color: var(--text); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+  .steps { position: relative; z-index: 1; pointer-events: none; padding-bottom: 12svh; }
+  .step { display: flex; align-items: center; min-height: 105svh; }
+  .card { max-width: 27rem; pointer-events: auto; }
+  .card h2 { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.2rem); line-height: 1; }
+  .card p { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; color: #c8d2d6; text-wrap: pretty; }
+  .card .stop { margin-top: 1.75rem; padding: 1.1rem 1.3rem; font-size: 1.05rem; color: var(--text); background: rgb(23 29 34 / 0.82); border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.08); }
+  .stop strong { display: block; font-weight: 600; color: var(--accent); }
 
   @media (max-width: 45rem) {
     .front { padding-bottom: 1.25rem; }
@@ -89,9 +108,15 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
     li::before, li::after { inset: 0 auto auto calc(var(--i) * 20%); width: calc(20% - 0.3rem); }
     li:nth-child(1) { --i: 0; } li:nth-child(2) { --i: 1; } li:nth-child(3) { --i: 2; } li:nth-child(4) { --i: 3; } li:nth-child(5) { --i: 4; }
     /* Only the latest stage keeps its text. */
-    strong, li span, li.done span { position: absolute; left: 0; right: 0; opacity: 0; transition: none; }
-    strong { top: 0.9rem; }
+    li strong, li span, li.done span { position: absolute; left: 0; right: 0; opacity: 0; transition: none; }
+    li strong { top: 0.9rem; }
     li span, li.done span { top: 2.4rem; }
     li.done:not(:has(+ .done)) strong, li.done:not(:has(+ .done)) span { opacity: 1; }
+
+    .scene::before { background: linear-gradient(to top, var(--bg) 20%, rgb(8 11 14 / 0.7) 48%, transparent 66%); }
+    .step { align-items: flex-end; padding-bottom: 9svh; }
+    .card p { margin-top: 0.8rem; font-size: 1.05rem; }
+    .card .stop { margin-top: 1rem; padding: 0.9rem 1rem; font-size: 1rem; }
   }
+  @media print { .track { display: none; } }
 </style>

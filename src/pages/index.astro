@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
+import Contact from '../components/Contact.astro';
 import Hero from '../components/Hero.astro';
 import Honeycomb from '../components/Honeycomb.astro';
 import PostList from '../components/PostList.astro';
+import Recognition from '../components/Recognition.astro';
 import Statement from '../components/Statement.astro';
-import Terminal from '../components/Terminal.astro';
 import { getPosts } from '../lib/posts';
-import { EXPERIENCE, SITE } from '../site';
+import { ADVISORIES, EXPERIENCE, SITE, SKILLS } from '../site';
 
 const posts = (await getPosts()).slice(0, 4);
 const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((company) => ({
@@ -19,6 +20,22 @@ const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((compan
   <Hero slot="opening" />
 
   <div class="lead"><Statement text={SITE.statement} /></div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>What I do</h2>
+      <a href="/about/#skills">All skills</a>
+    </div>
+    <div class="work">
+      {SKILLS.map(({ group, summary, items }) => (
+        <div class="rise">
+          <h3>{group}</h3>
+          <p>{summary}</p>
+          <p class="muted">{items.join(', ')}</p>
+        </div>
+      ))}
+    </div>
+  </section>
 
   <Honeycomb />
 
@@ -41,10 +58,11 @@ const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((compan
 
   <section class="section">
     <div class="section-head">
-      <h2>Published vulnerabilities</h2>
+      <h2>{ADVISORIES.length} published CVEs</h2>
       <a href="/projects/">All research</a>
     </div>
     <Advisories />
+    <Recognition />
   </section>
 
   <section class="section">
@@ -55,18 +73,7 @@ const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((compan
     <PostList posts={posts} heading="h3" />
   </section>
 
-  <section class="section contact">
-    <div>
-      <h2>Get in touch</h2>
-      <p class="lede">Write to me about research, a finding or a role. Or ask the terminal.</p>
-      <div class="buttons">
-        {SITE.email && <a class="button primary" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
-        <a class="button" href={`https://github.com/${SITE.githubUsername}`}>GitHub</a>
-        {SITE.linkedin && <a class="button" href={SITE.linkedin}>LinkedIn</a>}
-      </div>
-    </div>
-    <Terminal />
-  </section>
+  <Contact />
 </Base>
 
 <style>
@@ -76,9 +83,12 @@ const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((compan
   .companies h3 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem); font-weight: 540; line-height: 1.04; letter-spacing: -0.045em; }
   .companies ul { margin: 0; padding: 0; list-style: none; }
   .companies ul li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.25rem; }
-  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 3rem 4rem; }
-  .contact .buttons { margin-top: 2rem; }
+  .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 3rem 3.5rem; }
+  .work > div { padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .work h3 { font-size: 1.55rem; letter-spacing: -0.03em; }
+  .work p { margin-top: 0.6rem; }
+  .work .muted { font-size: 0.97rem; }
   @media (max-width: 56rem) {
-    .contact, .companies > li { grid-template-columns: minmax(0, 1fr); }
+    .companies > li { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
