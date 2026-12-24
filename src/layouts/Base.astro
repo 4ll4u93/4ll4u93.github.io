@@ -100,6 +100,7 @@ const jsonLd = published
         <ul class="links">
           <li><a href={`https://github.com/${SITE.githubUsername}`}><Icon name="brand-github" size={17} />GitHub</a></li>
           {SITE.email && <li><a href={`mailto:${SITE.email}`}><Icon name="mail" size={17} />Email</a></li>}
+          {SITE.telegram && <li><a href={`https://t.me/${SITE.telegram}`}><Icon name="brand-telegram" size={17} />Telegram</a></li>}
           {SITE.linkedin && <li><a href={SITE.linkedin}><Icon name="brand-linkedin" size={17} />LinkedIn</a></li>}
           <li><a href="/rss.xml"><Icon name="brand-rss" size={15} />RSS</a></li>
         </ul>

@@ -39,11 +39,13 @@ export const SITE = {
     'I work in red teaming, penetration testing and attack surface management. This blog covers techniques, tooling and publicly disclosed vulnerabilities.',
   linkedin: 'https://www.linkedin.com/in/nguyen-doan-975248105/',
   phone: '+84 979 753 120', // public; leave empty to hide
+  zalo: 'https://zalo.me/84979753120',
+  telegram: 'AllForYou27', // user name, without the @
   email: 'doannmbk@gmail.com', // public; leave empty to hide
 
   about: [
     'I have worked in offensive security since 2017, starting in penetration testing and moving into red teaming, cloud security and attack surface management. I currently consult on attack surface management at National Australia Bank and am a Senior Consultant at Veilron Technologies.',
-    'Most of my work is finding attack paths through enterprise environments, from Active Directory, AWS and Azure to web and mobile applications, and turning the results into fixes that engineers can carry out and executives can act on.',
+    'Most of my work is finding attack paths through enterprise environments, from Active Directory, AWS, Azure and Google Cloud to web and mobile applications, and turning the results into fixes that engineers can carry out and executives can act on.',
   ],
 };
 
@@ -136,10 +138,10 @@ export const CLIENTS: Client[] = [
   { name: 'National Australia Bank', work: 'Attack surface management', logo: 'nab.svg', top: true },
   { name: 'Agribank', work: 'Security training', logo: 'agribank.svg', top: true },
   { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png' },
-  { name: 'BIDV', work: 'Commercial bank', logo: 'bidv.svg', top: true },
-  { name: 'TCBS', work: 'Securities company', logo: 'tcbs.png' },
-  { name: 'VietBank', work: 'Commercial bank', logo: 'vietbank.png' },
-  { name: 'EVNHCMC', work: 'Electricity utility', logo: 'evnhcmc.svg' },
+  { name: 'BIDV', work: 'Cloud penetration testing and audit', logo: 'bidv.svg', top: true },
+  { name: 'TCBS', work: 'Penetration testing and audit', logo: 'tcbs.png' },
+  { name: 'VietBank', work: 'Penetration testing and audit', logo: 'vietbank.png' },
+  { name: 'EVNHCMC', work: 'Penetration testing and audit', logo: 'evnhcmc.svg' },
   { name: 'VietCredit', work: 'Security training', logo: 'vietcredit.png' },
   { name: 'Vietnam Customs', work: 'Security training', logo: 'vietnam-customs.png' },
   { name: 'Vietnam Tax Authority', work: 'Security training', logo: 'vietnam-tax.png' },
@@ -186,7 +188,7 @@ export const SERVICES = [
   {
     icon: 'cloud',
     name: 'Cloud security review',
-    summary: 'AWS and Azure environments reviewed for the settings and permissions that lead to a breach.',
+    summary: 'AWS, Azure and Google Cloud environments reviewed for the settings and permissions that lead to a breach.',
     includes: ['Identity and privilege paths', 'Exposed storage, keys and services', 'Logging and guardrails'],
   },
   {
@@ -302,7 +304,7 @@ export const SKILLS = [
     group: 'Cloud security',
     icon: 'cloud',
     summary: 'Assessment, secure architecture and migration.',
-    items: ['AWS', 'Microsoft Azure', 'DevSecOps', 'Secure coding'],
+    items: ['AWS', 'Microsoft Azure', 'Google Cloud', 'DevSecOps', 'Secure coding'],
   },
   {
     group: 'Attack surface and vulnerabilities',
@@ -342,6 +344,7 @@ export const TOOL_ICONS: Record<string, string> = {
   'Web3 security': 'blocks',
   AWS: 'brand-aws',
   'Microsoft Azure': 'brand-azure',
+  'Google Cloud': 'brand-googlecloud',
   DevSecOps: 'git-branch',
   'Secure coding': 'code',
   'Attack surface management': 'radar',
