@@ -1,9 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { SITE } from '../site';
+import { PROJECTS, RESEARCH, SITE } from '../site';
 ---
-<Base title="Nghiên cứu và dự án" description={`Lỗ hổng đã công bố và dự án của ${SITE.name}.`}>
-  <h1>Nghiên cứu và dự án</h1>
-  <ProjectList />
+<Base title="Research" description={`Published vulnerabilities and projects by ${SITE.name}.`}>
+  <h1>Research</h1>
+  <section class="section">
+    <div class="section-head"><h2>Published vulnerabilities</h2></div>
+    <ProjectList projects={RESEARCH} />
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>Projects</h2></div>
+    <ProjectList projects={PROJECTS} />
+  </section>
 </Base>
+
+<style>
+  h1 + .section { margin-top: 2.5rem; }
+</style>

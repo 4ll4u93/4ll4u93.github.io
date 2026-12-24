@@ -1,30 +1,19 @@
-# Blog
+# 4ll4u93.github.io
 
-Blog kỹ thuật viết bằng [Astro](https://astro.build), chạy trên GitHub Pages.
+Personal site and technical blog, built with [Astro](https://astro.build) and hosted on GitHub Pages: <https://4ll4u93.github.io>
 
 ```sh
 npm install
-npm run dev      # xem thử tại http://localhost:4321, có cả bài nháp
-npm run check    # kiểm tra kiểu
-npm run build    # tạo bản chính thức trong dist/
+npm run dev      # preview at http://localhost:4321, drafts included
+npm run check    # type check
+npm run build    # production build in dist/
 ```
 
-- Thông tin cá nhân và dự án: `src/site.ts`
-- Bài viết: `src/content/blog/*.md`, tên file là địa chỉ của bài
-- Màu sắc, kiểu chữ: `src/styles/global.css`
+- Profile, experience, skills and certificates: `src/site.ts`
+- Certificate images: `src/assets/certificates/<id>.png` (or jpg, webp), using the `id` from `src/site.ts`
+- Posts: `src/content/blog/*.md`; the file name becomes the address
+- Colours and type: `src/styles/global.css`
 
-Đầu mỗi bài:
+Pushing to `main` deploys the site.
 
-```yaml
----
-title: Tiêu đề
-description: Một câu tóm tắt, hiện ở danh sách bài và kết quả tìm kiếm
-date: 2026-01-31
-tags: [Docker, Linux]
-draft: true # bỏ dòng này khi muốn đăng
----
-```
-
-Push lên nhánh `main` là tự deploy. Lần đầu, vào **Settings → Pages → Source** của repo và chọn **GitHub Actions**.
-
-> Repo này công khai: `draft: true` chỉ ẩn bài khỏi trang web, ai cũng đọc được file nháp trong repo. Bài chưa được phép công khai thì đừng commit.
+> This repository is public. `draft: true` hides a post from the site, but the file can still be read here.

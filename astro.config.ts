@@ -1,16 +1,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { SITE, hasPlaceholders } from './src/site';
-
-if (process.env.CI && hasPlaceholders()) {
-  throw new Error('src/site.ts vẫn còn thông tin mẫu trong ngoặc vuông hoặc "your-username". Điền xong rồi deploy lại.');
-}
+import { SITE } from './src/site';
 
 export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
   compressHTML: true,
   integrations: [sitemap()],
+  redirects: {
+    '/blog/dung-blog-bang-astro-va-github-pages/': '/blog/building-a-technical-blog-with-astro/',
+  },
   markdown: {
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },

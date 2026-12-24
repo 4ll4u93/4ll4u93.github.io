@@ -20,9 +20,9 @@ const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}, ${SITE.role
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 const nav = [
-  { href: '/blog/', label: 'Bài viết' },
-  { href: '/projects/', label: 'Dự án' },
-  { href: '/about/', label: 'Giới thiệu' },
+  { href: '/blog/', label: 'Posts' },
+  { href: '/projects/', label: 'Research' },
+  { href: '/about/', label: 'Profile' },
 ];
 
 const author = { '@type': 'Person', name: SITE.name, url: SITE.url };
@@ -40,7 +40,7 @@ const jsonLd = published
   : { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, author };
 ---
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,12 +54,12 @@ const jsonLd = published
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:locale" content="en_US" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
     <script is:inline>
-      // Chạy trước khi trang vẽ ra để không bị nháy màu.
+      // Runs before first paint so the theme does not flash.
       try {
         const saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
@@ -67,14 +67,14 @@ const jsonLd = published
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Đến nội dung chính</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="wrap site-header">
       <a class="brand" href="/">{SITE.name}</a>
-      <nav aria-label="Điều hướng chính">
+      <nav aria-label="Main">
         {nav.map(({ href, label }) => (
           <a href={href} aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'true' : undefined}>{label}</a>
         ))}
-        <button id="theme" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+        <button id="theme" type="button" aria-label="Switch between light and dark theme" title="Switch between light and dark theme">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
             <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>

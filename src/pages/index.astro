@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { getPosts } from '../lib/posts';
-import { SITE } from '../site';
+import { CERTIFICATES, RESEARCH, SITE } from '../site';
 
 const posts = (await getPosts()).slice(0, 5);
 ---
@@ -13,24 +13,29 @@ const posts = (await getPosts()).slice(0, 5);
     <p class="role">{SITE.role}</p>
     <p class="lede">{SITE.description}</p>
     <ul class="links">
-      <li><a href="/about/">Giới thiệu</a></li>
+      <li><a href="/about/">Full profile</a></li>
       <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
       {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
       {SITE.email && <li><a href={`mailto:${SITE.email}`}>Email</a></li>}
     </ul>
   </section>
 
+  <section class="certs" aria-label="Certifications">
+    <ul>{CERTIFICATES.map((cert) => <li title={cert.name}>{cert.short}</li>)}</ul>
+    <a href="/about/#certifications">All certifications</a>
+  </section>
+
   <section class="section">
     <div class="section-head">
-      <h2>Bài viết mới</h2>
-      <a href="/blog/">Tất cả bài viết</a>
+      <h2>Latest posts</h2>
+      <a href="/blog/">All posts</a>
     </div>
     <PostList posts={posts} heading="h3" />
   </section>
 
   <section class="section">
-    <div class="section-head"><h2>Nghiên cứu và dự án</h2></div>
-    <ProjectList heading="h3" />
+    <div class="section-head"><h2>Published vulnerabilities</h2></div>
+    <ProjectList projects={RESEARCH} />
   </section>
 </Base>
 
@@ -38,4 +43,6 @@ const posts = (await getPosts()).slice(0, 5);
   .intro { padding-top: 1.5rem; }
   .role { font-size: 1.2rem; font-weight: 500; margin-top: 0.4rem; }
   .intro .links { margin-top: 1.5rem; }
+  .certs { display: grid; gap: 0.6rem; margin-top: 3rem; padding: 1.1rem 1.25rem; background: var(--surface); border-radius: 6px; }
+  .certs ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.15rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
 </style>

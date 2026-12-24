@@ -1,5 +1,4 @@
-// Mọi thông tin cá nhân của blog nằm ở file này, và tất cả đều công khai khi deploy.
-// Chỗ nào còn "your-username" hoặc chữ trong ngoặc vuông [ ] là chưa điền; build khi deploy sẽ báo lỗi nếu còn sót.
+// All personal details shown on the site live here. Everything in this file is public.
 
 export interface Project {
   name: string;
@@ -9,6 +8,24 @@ export interface Project {
   repo?: string;
 }
 
+export interface Certificate {
+  /** Name of the image in src/assets/certificates, without its extension. */
+  id: string;
+  short: string;
+  name: string;
+  issuer: string;
+  /** Public verification page, such as a Credly badge. */
+  verify?: string;
+  featured?: boolean;
+}
+
+export interface Job {
+  period: string;
+  role: string;
+  company: string;
+  points: string[];
+}
+
 const githubUsername: string = '4ll4u93';
 
 export const SITE = {
@@ -16,67 +33,149 @@ export const SITE = {
   url: `https://${githubUsername}.github.io`,
   name: 'Nguyen Manh Doan',
   role: 'Offensive Security Consultant',
+  location: 'Hanoi, Vietnam',
   description:
-    'Tôi làm red team, kiểm thử xâm nhập và quản lý bề mặt tấn công. Blog này ghi lại kỹ thuật, công cụ và những lỗ hổng đã được công bố.',
-  linkedin: '', // ví dụ: https://www.linkedin.com/in/...  (để trống thì không hiện)
-  email: '', // để trống thì không hiện; email ở đây sẽ công khai trên mạng
+    'I work in red teaming, penetration testing and attack surface management. This blog covers techniques, tooling and publicly disclosed vulnerabilities.',
+  linkedin: '', // e.g. https://www.linkedin.com/in/...  (hidden while empty)
+  email: '', // hidden while empty; an address here becomes public
 
   about: [
-    'Tôi làm an ninh tấn công từ năm 2017, bắt đầu với kiểm thử xâm nhập rồi mở rộng sang red team, bảo mật đám mây và quản lý bề mặt tấn công. Hiện tôi là tư vấn về Attack Surface Management tại National Australia Bank và Senior Consultant tại Veilron Technologies.',
-    'Phần lớn công việc của tôi là tìm đường tấn công trong hệ thống doanh nghiệp, từ Active Directory, AWS và Azure đến ứng dụng web và di động, rồi diễn giải kết quả thành những việc cần sửa cho cả đội kỹ thuật lẫn ban lãnh đạo. Tôi cũng đào tạo về bảo mật cho các tổ chức nhà nước và tài chính.',
-  ],
-  experience: [
-    { period: '07/2025 – nay', role: 'Consultant, Attack Surface Management', company: 'National Australia Bank' },
-    { period: '07/2023 – nay', role: 'Senior Consultant', company: 'Veilron Technologies' },
-    { period: '03/2021 – 07/2025', role: 'Senior Offensive Security Engineer', company: 'National Australia Bank' },
-    { period: '03/2017 – 03/2021', role: 'Senior Pentester, Team Lead', company: 'CMC Cyber Security' },
-  ],
-  skills: [
-    { group: 'Tấn công', items: ['Red team', 'Active Directory', 'Kiểm thử web và di động', 'Phát triển exploit', 'Dịch ngược'] },
-    { group: 'Đám mây', items: ['AWS', 'Microsoft Azure'] },
-    { group: 'Phát hiện và phòng thủ', items: ['Splunk Enterprise Security', 'MITRE ATT&CK', 'CrowdStrike', 'SentinelOne', 'Cortex XSOAR'] },
-    { group: 'Quản lý lỗ hổng', items: ['Attack Surface Management', 'Nessus', 'Qualys'] },
-    { group: 'Tiêu chuẩn', items: ['ISO 27001', 'NIST', 'GDPR', 'HIPAA'] },
-  ],
-  certificates: [
-    { group: 'OffSec', items: ['OSCE3 (OSED, OSEP, OSWE)', 'OSCE', 'OSCP'] },
-    { group: 'Đám mây', items: ['Azure AZ-500', 'AWS Security Specialty'] },
-    { group: 'Khác', items: ['CISSP', 'CREST CRT', 'CEH v9'] },
-  ],
-  honors: [
-    { text: 'Hạng 22, Hack The Box Business CTF', url: '' },
-    { text: 'Các exploit đã đăng trên Exploit-DB', url: 'https://www.exploit-db.com/?author=10220' },
-  ],
-  education: [
-    { period: '2011 – 2017', school: 'Đại học Bách khoa Hà Nội', major: 'Điện tử viễn thông' },
-    { period: '2014 – 2017', school: 'Aprotrain Aptech', major: 'Công nghệ thông tin' },
+    'I have worked in offensive security since 2017, starting in penetration testing and moving into red teaming, cloud security and attack surface management. I currently consult on attack surface management at National Australia Bank and am a Senior Consultant at Veilron Technologies.',
+    'Most of my work is finding attack paths through enterprise environments, from Active Directory, AWS and Azure to web and mobile applications, and turning the results into fixes that engineers can carry out and executives can act on.',
   ],
 };
 
-export const PROJECTS: Project[] = [
+export const EXPERIENCE: Job[] = [
+  {
+    period: 'Jul 2025 – present',
+    role: 'Consultant, Attack Surface Management',
+    company: 'National Australia Bank',
+    points: [
+      'Advise on and implement attack surface management.',
+      'Run vulnerability assessments and give teams specific steps to fix what they find.',
+      'Design continuous monitoring to catch emerging threats early.',
+    ],
+  },
+  {
+    period: 'Dec 2023 – present',
+    role: 'Team Manager, Offensive Security',
+    company: 'Outsourced engagements',
+    points: [
+      'Lead about 20 specialists across red team, web, mobile and infrastructure engagements in several industries.',
+      'Standardised the testing methods and frameworks the team works from.',
+      'Mentor testers and present technical findings to client executives.',
+    ],
+  },
+  {
+    period: 'Jul 2023 – present',
+    role: 'Senior Consultant',
+    company: 'Veilron Technologies',
+    points: [
+      'Design and lead red team operations against on-premise Active Directory and cloud environments.',
+      'Direct web and mobile penetration tests using dynamic analysis and reverse engineering.',
+      'Build methods and automation for infrastructure auditing and threat monitoring.',
+    ],
+  },
+  {
+    period: 'Mar 2021 – Jul 2025',
+    role: 'Senior Offensive Security Engineer',
+    company: 'National Australia Bank',
+    points: [
+      'Led red teaming, penetration testing and threat modelling.',
+      'Assessed cloud security and improved the vulnerability management programme.',
+      'Worked with incident response on detection and threat hunting in Splunk.',
+    ],
+  },
+  {
+    period: 'Mar 2017 – Mar 2021',
+    role: 'Senior Pentester, Team Lead',
+    company: 'CMC Cyber Security',
+    points: [
+      'Carried out risk assessments, compliance audits and security framework implementations.',
+      'Advised on cloud security, DevSecOps and secure coding.',
+    ],
+  },
+];
+
+export const CERTIFICATES: Certificate[] = [
+  { id: 'osce3', short: 'OSCE³', name: 'OffSec Certified Expert³ (OSEP, OSWE and OSED)', issuer: 'OffSec', featured: true },
+  { id: 'osep', short: 'OSEP', name: 'OffSec Experienced Penetration Tester', issuer: 'OffSec' },
+  { id: 'oswe', short: 'OSWE', name: 'OffSec Web Expert', issuer: 'OffSec' },
+  { id: 'osed', short: 'OSED', name: 'OffSec Exploit Developer', issuer: 'OffSec' },
+  { id: 'osce', short: 'OSCE', name: 'Offensive Security Certified Expert', issuer: 'OffSec' },
+  { id: 'oscp', short: 'OSCP', name: 'Offensive Security Certified Professional', issuer: 'OffSec' },
+  { id: 'crest-crt', short: 'CREST CRT', name: 'CREST Registered Penetration Tester', issuer: 'CREST' },
+  { id: 'cissp', short: 'CISSP', name: 'Certified Information Systems Security Professional', issuer: 'ISC2' },
+  { id: 'aws-security', short: 'AWS Security', name: 'AWS Certified Security, Specialty', issuer: 'Amazon Web Services' },
+  { id: 'az-500', short: 'AZ-500', name: 'Azure Security Engineer Associate', issuer: 'Microsoft' },
+  { id: 'ceh', short: 'CEH', name: 'Certified Ethical Hacker v9', issuer: 'EC-Council' },
+];
+
+export const SKILLS = [
+  {
+    group: 'Offensive security',
+    summary: 'Full-scope engagements, from first access to the report.',
+    items: ['Red teaming', 'Active Directory', 'Web and mobile testing', 'Infrastructure testing', 'Exploit development', 'Reverse engineering', 'Threat modelling', 'Web3 security'],
+  },
+  {
+    group: 'Cloud security',
+    summary: 'Assessment, secure architecture and migration.',
+    items: ['AWS', 'Microsoft Azure', 'DevSecOps', 'Secure coding'],
+  },
+  {
+    group: 'Attack surface and vulnerabilities',
+    summary: 'Continuous discovery and programmes that get issues fixed.',
+    items: ['Attack surface management', 'Vulnerability management', 'Nessus', 'Qualys', 'OWASP Top 10', 'CWE/SANS Top 25'],
+  },
+  {
+    group: 'Detection and response',
+    summary: 'Detection engineering and SOC work mapped to MITRE ATT&CK.',
+    items: ['Splunk Enterprise Security', 'CrowdStrike', 'SentinelOne', 'Cortex XSOAR', 'Splunk SOAR', 'Palo Alto', 'Suricata'],
+  },
+  {
+    group: 'Governance',
+    summary: 'Audits and controls against recognised frameworks.',
+    items: ['ISO 27001', 'NIST', 'GDPR', 'HIPAA'],
+  },
+  {
+    group: 'Leadership and training',
+    summary: 'Security training for government bodies, banks and certification candidates.',
+    items: ['Team leadership', 'Mentoring', 'Executive reporting', 'Corporate training'],
+  },
+];
+
+export const HONORS = [
+  { title: '22nd place, Hack The Box Business CTF' },
+  { title: 'Published exploits on Exploit-DB', url: 'https://www.exploit-db.com/?author=10220' },
+  { title: 'Bug bounty research on Synack and Bugcrowd' },
+];
+
+export const EDUCATION = [
+  { period: '2011 – 2017', school: 'Hanoi University of Science and Technology', major: 'Electronics and Telecommunications' },
+  { period: '2014 – 2017', school: 'Aprotrain Aptech', major: 'Information Technology' },
+];
+
+export const RESEARCH: Project[] = [
   {
     name: 'CVE-2021-20030, SonicWall GMS',
     description:
-      'Lỗi xử lý đường dẫn file cho phép người chưa đăng nhập truy cập thư mục web chứa file chương trình và cấu hình. Ảnh hưởng các bản trước 9.3.2.',
-    tech: ['Path manipulation', 'Không cần xác thực'],
+      'File path manipulation that lets an unauthenticated attacker reach web directories holding application binaries and configuration files. Affects versions before 9.3.2.',
+    tech: ['Path manipulation', 'Unauthenticated'],
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-20030',
   },
   {
     name: 'CVE-2021-42776, CloverDX Server',
-    description:
-      'Lỗ hổng XXE khi nhập file cấu hình. Ảnh hưởng các bản trước 5.11.2 và nhánh 5.12 trước 5.12.1.',
+    description: 'XML external entity injection during configuration import. Affects versions before 5.11.2, and 5.12.x before 5.12.1.',
     tech: ['XXE'],
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-42776',
   },
+];
+
+export const PROJECTS: Project[] = [
   {
-    name: 'Blog kỹ thuật này',
-    description:
-      'Trang tĩnh viết bằng Markdown, có tag, RSS và chế độ tối. Mỗi lần push lên nhánh main, GitHub Actions tự build và đưa lên GitHub Pages.',
+    name: 'This blog',
+    description: 'A static site written in Markdown, with tags, RSS and a dark theme. Every push to main is built and published by GitHub Actions.',
     tech: ['Astro', 'TypeScript', 'GitHub Actions'],
     repo: `https://github.com/${githubUsername}/${githubUsername}.github.io`,
   },
 ];
-
-export function hasPlaceholders(): boolean {
-  return githubUsername === 'your-username' || /"\[/.test(JSON.stringify(SITE));
-}

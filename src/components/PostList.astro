@@ -12,11 +12,11 @@ const { posts, heading: Heading = 'h2' } = Astro.props;
     <li>
       <div class="meta">
         <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
-        <span>{readingMinutes(post.body)} phút đọc</span>
+        <span>{readingMinutes(post.body)} min read</span>
       </div>
       <div>
         <Heading class="title"><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
-        {post.data.draft && <span class="draft">Bản nháp, chỉ thấy trên máy bạn</span>}
+        {post.data.draft && <span class="draft">Draft, visible only on your machine</span>}
         <p>{post.data.description}</p>
       </div>
     </li>

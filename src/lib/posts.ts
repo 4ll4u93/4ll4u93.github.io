@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
-/** Bài nháp chỉ hiện khi chạy `npm run dev`. Mới nhất đứng trước. */
+/** Newest first. Drafts appear only under `npm run dev`. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -18,7 +18,7 @@ export function slugify(text: string): string {
     .replace(/^-|-$/g, '');
 }
 
-/** Gom bài theo tag; các cách viết hoa/thường khác nhau của một tag được gộp chung. */
+/** Groups posts by tag, merging tags that differ only in case. */
 export function groupByTag(posts: Post[]) {
   const tags = new Map<string, { slug: string; label: string; posts: Post[] }>();
   for (const post of posts) {
@@ -29,7 +29,7 @@ export function groupByTag(posts: Post[]) {
       tags.set(slug, tag);
     }
   }
-  return [...tags.values()].sort((a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label, 'vi'));
+  return [...tags.values()].sort((a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label, 'en'));
 }
 
 export function readingMinutes(body = ''): number {
@@ -37,9 +37,9 @@ export function readingMinutes(body = ''): number {
 }
 
 export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('vi-VN', {
+  return new Intl.DateTimeFormat('en-GB', {
     day: '2-digit',
-    month: '2-digit',
+    month: 'short',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(date);

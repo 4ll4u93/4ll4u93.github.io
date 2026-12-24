@@ -6,6 +6,8 @@
   --muted: light-dark(#55635f, #9daba7);
   --line: light-dark(#d8dfdd, #2c3739);
   --accent: light-dark(#0a6358, #7fcbbb);
+  --accent-fill: light-dark(#0a6358, #14564c);
+  --on-accent: #fff;
   --sans: 'Be Vietnam Pro', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --page: 62rem;
@@ -52,7 +54,7 @@ main { flex: 1; padding-block: 2.5rem 5rem; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem 1rem; z-index: 1; }
 
-/* Nội dung bài viết */
+/* Post content */
 .prose { max-width: var(--measure); min-width: 0; overflow-wrap: break-word; }
 .prose > * + * { margin-top: 1.25rem; }
 .prose > * + h2 { margin-top: 2.75rem; }
@@ -98,7 +100,7 @@ code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none
   .copy { opacity: 0; }
   .code:hover .copy, .copy:focus-visible { opacity: 1; }
 }
-/* Màn hình cảm ứng: nút luôn hiện, nên chừa một hàng để không che code */
+/* On touch screens the button is always visible, so give it its own row */
 @media (hover: none) {
   .code .astro-code { padding-top: 3rem; }
 }

@@ -28,15 +28,15 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       <p class="lede">{description}</p>
       <p class="meta">
         <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-        <span>{readingMinutes(post.body)} phút đọc</span>
-        {updated && <span>Cập nhật {formatDate(updated)}</span>}
+        <span>{readingMinutes(post.body)} min read</span>
+        {updated && <span>Updated {formatDate(updated)}</span>}
       </p>
     </header>
 
     <div class:list={['body', { 'has-toc': toc.length > 2 }]}>
       {toc.length > 2 && (
-        <nav class="toc" aria-label="Mục lục">
-          <p>Trong bài này</p>
+        <nav class="toc" aria-label="Table of contents">
+          <p>In this post</p>
           <ul>
             {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
           </ul>
@@ -47,14 +47,14 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
     <footer>
       {tags.length > 0 && (
-        <ul class="links" aria-label="Chủ đề">
+        <ul class="links" aria-label="Topics">
           {tags.map((tag) => <li><a href={`/tags/${slugify(tag)}/`}>{tag}</a></li>)}
         </ul>
       )}
       {(newer || older) && (
-        <nav class="siblings" aria-label="Bài khác">
-          {older && <a href={`/blog/${older.id}/`}><span>Bài cũ hơn</span>{older.data.title}</a>}
-          {newer && <a class="newer" href={`/blog/${newer.id}/`}><span>Bài mới hơn</span>{newer.data.title}</a>}
+        <nav class="siblings" aria-label="Other posts">
+          {older && <a href={`/blog/${older.id}/`}><span>Older</span>{older.data.title}</a>}
+          {newer && <a class="newer" href={`/blog/${newer.id}/`}><span>Newer</span>{newer.data.title}</a>}
         </nav>
       )}
     </footer>
@@ -69,15 +69,15 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy';
-    button.textContent = 'Sao chép';
+    button.textContent = 'Copy';
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        button.textContent = 'Đã chép';
+        button.textContent = 'Copied';
       } catch {
-        button.textContent = 'Không chép được';
+        button.textContent = 'Copy failed';
       }
-      setTimeout(() => (button.textContent = 'Sao chép'), 1500);
+      setTimeout(() => (button.textContent = 'Copy'), 1500);
     });
     box.append(pre, button);
   }

@@ -1,21 +1,22 @@
 ---
-import { PROJECTS } from '../site';
+import type { Project } from '../site';
 
 interface Props {
+  projects: Project[];
   heading?: 'h2' | 'h3';
 }
-const { heading: Heading = 'h2' } = Astro.props;
+const { projects, heading: Heading = 'h3' } = Astro.props;
 ---
 <ul class="projects">
-  {PROJECTS.map((project) => (
+  {projects.map((project) => (
     <li>
       <Heading class="name">{project.name}</Heading>
       <p>{project.description}</p>
       <p class="tech">{project.tech.join(', ')}</p>
       {(project.url || project.repo) && (
         <div class="links">
-          {project.url && <a href={project.url}>Xem chi tiết</a>}
-          {project.repo && <a href={project.repo}>Mã nguồn</a>}
+          {project.url && <a href={project.url}>View CVE record</a>}
+          {project.repo && <a href={project.repo}>Source code</a>}
         </div>
       )}
     </li>

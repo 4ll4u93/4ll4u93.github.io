@@ -1,64 +1,113 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
+import CertificateGrid from '../components/CertificateGrid.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { EDUCATION, EXPERIENCE, HONORS, RESEARCH, SITE, SKILLS } from '../site';
+
+const sections = [
+  ['experience', 'Experience'],
+  ['certifications', 'Certifications'],
+  ['skills', 'Skills'],
+  ['research', 'Research'],
+  ['education', 'Education'],
+];
 ---
-<Base title="Giới thiệu" description={`${SITE.name}, ${SITE.role}`}>
-  <h1>Giới thiệu</h1>
-  <div class="prose body">
-    {SITE.about.map((paragraph) => <p>{paragraph}</p>)}
-
-    <h2>Kinh nghiệm</h2>
-    <dl>
-      {SITE.experience.map(({ period, role, company }) => (
-        <div><dt class="period">{period}</dt><dd><strong>{role}</strong><br />{company}</dd></div>
-      ))}
-    </dl>
-
-    <h2>Chứng chỉ</h2>
-    <dl>
-      {SITE.certificates.map(({ group, items }) => (
-        <div><dt>{group}</dt><dd>{items.join(', ')}</dd></div>
-      ))}
-    </dl>
-
-    <h2>Kỹ năng</h2>
-    <dl>
-      {SITE.skills.map(({ group, items }) => (
-        <div><dt>{group}</dt><dd>{items.join(', ')}</dd></div>
-      ))}
-    </dl>
-
-    <h2>Nghiên cứu và thành tích</h2>
-    <ul>
-      <li><a href="/projects/">Các CVE đã công bố</a></li>
-      {SITE.honors.map(({ text, url }) => <li>{url ? <a href={url}>{text}</a> : text}</li>)}
-    </ul>
-
-    <h2>Học vấn</h2>
-    <dl>
-      {SITE.education.map(({ period, school, major }) => (
-        <div><dt class="period">{period}</dt><dd><strong>{school}</strong><br />{major}</dd></div>
-      ))}
-    </dl>
-
-    <h2>Liên hệ</h2>
+<Base title="Profile" description={`${SITE.name}, ${SITE.role}. Experience, certifications, skills and published research.`}>
+  <header class="top">
+    <h1>{SITE.name}</h1>
+    <p class="role">{SITE.role}, {SITE.location}</p>
+    <div class="about">
+      {SITE.about.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
     <ul class="links">
       <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
       {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
       {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
     </ul>
-  </div>
+  </header>
+
+  <nav aria-label="On this page">
+    <ul class="links">
+      {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+    </ul>
+  </nav>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="rows">
+      {EXPERIENCE.map((job) => (
+        <li>
+          <p class="period">{job.period}</p>
+          <div>
+            <h3>{job.role}</h3>
+            <p class="company">{job.company}</p>
+            <ul class="points">{job.points.map((point) => <li>{point}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <CertificateGrid />
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      {SKILLS.map(({ group, summary, items }) => (
+        <div>
+          <h3>{group}</h3>
+          <p>{summary}</p>
+          <ul>{items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research and recognition</h2>
+    <ProjectList projects={RESEARCH} />
+    <ul class="honors">
+      {HONORS.map(({ title, url }) => <li>{url ? <a href={url}>{title}</a> : title}</li>)}
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ol class="rows">
+      {EDUCATION.map(({ period, school, major }) => (
+        <li>
+          <p class="period">{period}</p>
+          <div><h3>{school}</h3><p class="company">{major}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
 </Base>
 
 <style>
-  .body { margin-top: 1.5rem; }
-  dl { margin-bottom: 0; }
-  dl div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 1.5rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
-  dt { font-weight: 500; }
-  .period { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
-  dd { margin: 0; color: var(--muted); }
-  dd strong { font-weight: 500; color: var(--text); }
-  .body .links { padding: 0; }
-  .body .links li { margin: 0; }
-  @media (max-width: 36rem) { dl div { grid-template-columns: minmax(0, 1fr); } }
+  .top { padding-top: 1rem; }
+  .role { font-size: 1.2rem; font-weight: 500; margin-top: 0.4rem; }
+  .about { max-width: var(--measure); margin-top: 1.25rem; }
+  .about p + p { margin-top: 1rem; }
+  .top .links { margin-top: 1.5rem; }
+  nav { margin-top: 2.5rem; padding-block: 0.8rem; border-block: 1px solid var(--line); }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+  section { margin-top: 4rem; }
+  .rows { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+  .rows > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .period { color: var(--muted); font-size: 0.95rem; padding-top: 0.1rem; font-variant-numeric: tabular-nums; }
+  .company { color: var(--accent); font-weight: 500; }
+  .points { list-style: disc; margin: 0.6rem 0 0; padding-left: 1.2rem; max-width: var(--measure); }
+  .points li + li { margin-top: 0.25rem; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.25rem 2.5rem; margin-top: 1.5rem; }
+  .skills p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin-top: 0.25rem; }
+  .skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.9rem 0 0; padding: 0; }
+  .skills li { font-size: 0.92rem; line-height: 1.4; padding: 0.25rem 0.6rem; background: var(--surface); border-radius: 4px; }
+  .honors { margin: 1.5rem 0 0; padding-left: 1.2rem; }
+  .honors li + li { margin-top: 0.4rem; }
+  @media (max-width: 40rem) { .rows > li { grid-template-columns: minmax(0, 1fr); } }
 </style>
