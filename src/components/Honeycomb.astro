@@ -12,7 +12,7 @@ const lead = CERTIFICATES.find((cert) => cert.featured)!;
     <p class="lede">Exploit development, evasion and web attacks at expert level, with cloud and governance to match.</p>
     <div class="detail" aria-hidden="true">
       <strong>{lead.name}</strong>
-      <span>{lead.issuer}</span>
+      <span>{lead.issuer}, earned {lead.earned}</span>
     </div>
     <a class="button" href="/about/#certifications">See all certifications</a>
   </div>
@@ -21,7 +21,7 @@ const lead = CERTIFICATES.find((cert) => cert.featured)!;
       <ul>
         {row.map((cert) => (
           <li class="pop">
-            <button type="button" class:list={{ on: cert === lead }} aria-label={`${cert.name}, ${cert.issuer}`} data-name={cert.name} data-issuer={cert.issuer}>
+            <button type="button" class:list={{ on: cert === lead, lapsed: cert.expired }} aria-label={`${cert.name}, ${cert.issuer}`} data-name={cert.name} data-issuer={[cert.issuer, cert.earned && `earned ${cert.earned}`, cert.expired && `expired ${cert.expired}`].filter(Boolean).join(', ')}>
               <span class="cell"><span class:list={['badge', { wide: cert === lead }]}><Badge cert={cert} bare /></span></span>
             </button>
           </li>
@@ -58,7 +58,8 @@ const lead = CERTIFICATES.find((cert) => cert.featured)!;
   button { width: var(--w); height: calc(var(--w) * 1.1547); padding: 0; border: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--muted) 55%, var(--line)), var(--line) 45%); cursor: pointer; transition: background 0.2s; }
   .cell { width: calc(100% - 3px); height: calc(100% - 3px); background: linear-gradient(165deg, var(--raised), var(--bg) 85%); transition: background 0.25s; }
   .badge { width: 62%; aspect-ratio: 1; transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
-  .badge.wide { width: 84%; }
+  .badge.wide { width: 70%; }
+  .lapsed .badge { opacity: 0.45; filter: grayscale(0.7); }
   button.on { background: var(--accent); }
   button.on .cell { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 24%, var(--raised)), var(--bg)); }
   button.on .badge { transform: scale(1.1); }

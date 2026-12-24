@@ -1,56 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
+import Capabilities from '../components/Capabilities.astro';
+import Clients from '../components/Clients.astro';
 import Contact from '../components/Contact.astro';
 import Hero from '../components/Hero.astro';
 import Honeycomb from '../components/Honeycomb.astro';
-import PostList from '../components/PostList.astro';
+import Icon from '../components/Icon.astro';
+import PostCards from '../components/PostCards.astro';
 import Recognition from '../components/Recognition.astro';
 import Statement from '../components/Statement.astro';
+import Stats from '../components/Stats.astro';
 import { getPosts } from '../lib/posts';
-import { ADVISORIES, EXPERIENCE, SITE, SKILLS } from '../site';
+import { ADVISORIES, EXPERIENCE, SITE } from '../site';
 
 const posts = (await getPosts()).slice(0, 4);
-const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((company) => ({
-  company,
-  jobs: EXPERIENCE.filter((job) => job.company === company),
-}));
+const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.svg', 'CMC Cyber Security': '/logos/cmc-mark.svg' };
 ---
 <Base>
   <Hero slot="opening" />
 
-  <div class="lead"><Statement text={SITE.statement} /></div>
+  <Stats />
+  <Clients />
+
+  <section class="section"><Statement text={SITE.statement} /></section>
 
   <section class="section">
-    <div class="section-head">
-      <h2>What I do</h2>
-      <a href="/about/#skills">All skills</a>
-    </div>
-    <div class="work">
-      {SKILLS.map(({ group, summary, items }) => (
-        <div class="rise">
-          <h3>{group}</h3>
-          <p>{summary}</p>
-          <p class="muted">{items.join(', ')}</p>
-        </div>
-      ))}
-    </div>
+    <div class="section-head"><h2>What I do</h2></div>
+    <Capabilities />
   </section>
 
   <Honeycomb />
 
   <section class="section">
     <div class="section-head">
-      <h2>Offensive security since 2017</h2>
+      <h2>Experience</h2>
       <a href="/about/#experience">Full experience</a>
     </div>
-    <ol class="companies">
-      {companies.map(({ company, jobs }) => (
-        <li>
-          <h3 class="ink">{company}</h3>
-          <ul>
-            {jobs.map((job) => <li><span>{job.role}</span><span class="muted">{job.period}</span></li>)}
-          </ul>
+    <ol class="jobs">
+      {EXPERIENCE.map((job) => (
+        <li class="rise">
+          <span class="logo night">{LOGOS[job.company] ? <img src={LOGOS[job.company]} alt="" loading="lazy" /> : <Icon name={job.company.startsWith('Veilron') ? 'shield-check' : 'users'} size={28} />}</span>
+          <div>
+            <h3>{job.role}</h3>
+            <p>{job.company}</p>
+          </div>
+          <p class="gist">{job.points[0]}</p>
+          <p class="period">{job.period}</p>
         </li>
       ))}
     </ol>
@@ -70,25 +66,24 @@ const companies = [...new Set(EXPERIENCE.map((job) => job.company))].map((compan
       <h2>Writing</h2>
       <a href="/blog/">All posts</a>
     </div>
-    <PostList posts={posts} heading="h3" />
+    <PostCards posts={posts} />
   </section>
 
   <Contact />
 </Base>
 
 <style>
-  .lead { padding-top: clamp(4rem, 10vw, 9rem); }
-  .companies { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .companies > li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 0.75rem 3rem; padding-block: clamp(1.5rem, 3vw, 2.4rem); border-bottom: 1px solid var(--line); }
-  .companies h3 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem); font-weight: 540; line-height: 1.04; letter-spacing: -0.045em; }
-  .companies ul { margin: 0; padding: 0; list-style: none; }
-  .companies ul li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.25rem; }
-  .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 3rem 3.5rem; }
-  .work > div { padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .work h3 { font-size: 1.55rem; letter-spacing: -0.03em; }
-  .work p { margin-top: 0.6rem; }
-  .work .muted { font-size: 0.97rem; }
-  @media (max-width: 56rem) {
-    .companies > li { grid-template-columns: minmax(0, 1fr); }
+  .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .jobs li { display: grid; grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.2fr) 11.5rem; align-items: center; gap: 0.4rem 1.75rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .logo { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding: 0.7rem; color: var(--accent); background: var(--surface); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+  .logo img { max-height: 2.8rem; }
+  h3 { font-size: 1.3rem; letter-spacing: -0.02em; }
+  .jobs h3 + p { color: var(--accent); font-weight: 500; }
+  .gist, .period { color: var(--muted); }
+  .period { text-align: right; }
+  @media (max-width: 60rem) {
+    .jobs li { grid-template-columns: 4.5rem minmax(0, 1fr); }
+    .gist { display: none; }
+    .period { grid-column: 2; text-align: left; }
   }
 </style>

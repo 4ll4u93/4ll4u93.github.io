@@ -13,6 +13,9 @@ export interface Certificate {
   /** Public verification page, such as a Credly badge. */
   verify?: string;
   featured?: boolean;
+  earned?: string;
+  /** Set once the certificate has lapsed. */
+  expired?: string;
 }
 
 export interface Job {
@@ -98,17 +101,54 @@ export const EXPERIENCE: Job[] = [
 ];
 
 export const CERTIFICATES: Certificate[] = [
-  { id: 'osce3', short: 'OSCE³', name: 'OffSec Certified Expert³ (OSEP, OSWE and OSED)', issuer: 'OffSec', badge: 'osce3.svg', featured: true },
-  { id: 'osep', short: 'OSEP', name: 'OffSec Experienced Penetration Tester', issuer: 'OffSec', badge: 'osep.svg' },
-  { id: 'oswe', short: 'OSWE', name: 'OffSec Web Expert', issuer: 'OffSec', badge: 'oswe.svg' },
-  { id: 'osed', short: 'OSED', name: 'OffSec Exploit Developer', issuer: 'OffSec', badge: 'osed.svg' },
-  { id: 'osce', short: 'OSCE', name: 'Offensive Security Certified Expert', issuer: 'OffSec' },
-  { id: 'oscp', short: 'OSCP', name: 'Offensive Security Certified Professional', issuer: 'OffSec' },
-  { id: 'crest-crt', short: 'CREST CRT', name: 'CREST Registered Penetration Tester', issuer: 'CREST', badge: 'crest-crt.webp' },
+  { id: 'osce3', short: 'OSCE³', name: 'OffSec Certified Expert³', issuer: 'OffSec', badge: 'osce3.webp', earned: 'Feb 2023', featured: true },
+  { id: 'osep', short: 'OSEP', name: 'OffSec Experienced Penetration Tester', issuer: 'OffSec', badge: 'osep.svg', earned: 'May 2022' },
+  { id: 'oswe', short: 'OSWE', name: 'OffSec Web Expert', issuer: 'OffSec', badge: 'oswe.svg', earned: 'Oct 2020' },
+  { id: 'osed', short: 'OSED', name: 'OffSec Exploit Developer', issuer: 'OffSec', badge: 'osed.svg', earned: 'Feb 2023' },
+  { id: 'osce', short: 'OSCE', name: 'OffSec Certified Expert', issuer: 'OffSec', badge: 'osce.webp', earned: 'Sep 2019' },
+  { id: 'oscp', short: 'OSCP+', name: 'OffSec Certified Professional Plus', issuer: 'OffSec', badge: 'oscp.svg', earned: 'Nov 2025, OSCP since Jul 2018' },
+  { id: 'crest-crt', short: 'CREST CRT', name: 'CREST Registered Penetration Tester', issuer: 'CREST', badge: 'crest-crt.webp', earned: 'May 2025' },
   { id: 'cissp', short: 'CISSP', name: 'Certified Information Systems Security Professional', issuer: 'ISC2', badge: 'cissp.webp', plate: true },
-  { id: 'aws-security', short: 'AWS Security', name: 'AWS Certified Security, Specialty', issuer: 'Amazon Web Services', badge: 'aws-security.webp' },
-  { id: 'az-500', short: 'AZ-500', name: 'Azure Security Engineer Associate', issuer: 'Microsoft', badge: 'az-500.svg' },
+  { id: 'aws-security', short: 'AWS Security', name: 'AWS Certified Security, Specialty', issuer: 'Amazon Web Services', badge: 'aws-security.webp', earned: 'Jul 2023', expired: 'Jul 2026' },
+  { id: 'az-500', short: 'AZ-500', name: 'Azure Security Engineer Associate', issuer: 'Microsoft', badge: 'az-500.svg', earned: 'May 2023', expired: 'May 2024' },
   { id: 'ceh', short: 'CEH', name: 'Certified Ethical Hacker v9', issuer: 'EC-Council' },
+];
+
+export const STATS = [
+  { icon: 'calendar-days', value: '9+', label: 'years in offensive security' },
+  { icon: 'bug', value: '4', label: 'published CVEs' },
+  { icon: 'award', value: '11', label: 'certifications earned, led by OSCE³' },
+  { icon: 'users', value: '~20', label: 'specialists led' },
+];
+
+export interface Client {
+  name: string;
+  /** What the work was, or the relationship. */
+  work: string;
+  /** File in public/logos. Without one the name is set in type. */
+  logo?: string;
+  icon?: string;
+}
+
+/** Only organisations that may be named in public. Others belong in private/clients.json. */
+export const CLIENTS: Client[] = [
+  { name: 'National Australia Bank', work: 'Attack surface management', logo: 'nab.svg' },
+  { name: 'Agribank', work: 'Security training', logo: 'agribank.png' },
+  { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png' },
+  { name: 'VietCredit', work: 'Security training', logo: 'vietcredit.png' },
+  { name: 'Vietnam Customs', work: 'Security training', icon: 'landmark' },
+  { name: 'Vietnam Tax Authority', work: 'Security training', icon: 'landmark' },
+  { name: 'CMC Cyber Security', work: 'Penetration testing lead', logo: 'cmc.svg' },
+  { name: 'Veilron Technologies', work: 'Red team consulting', icon: 'shield-check' },
+];
+
+/** Where confidential engagements took place, without naming anyone. */
+export const SECTORS = [
+  { icon: 'credit-card', name: 'Banking' },
+  { icon: 'smartphone', name: 'Fintech' },
+  { icon: 'landmark', name: 'Government' },
+  { icon: 'graduation-cap', name: 'Education technology' },
+  { icon: 'code', name: 'Software' },
 ];
 
 /** The five steps told alongside the 3D scene. */
@@ -148,40 +188,54 @@ export const WALKTHROUGH = [
 export const SKILLS = [
   {
     group: 'Offensive security',
+    icon: 'crosshair',
     summary: 'Full-scope engagements, from first access to the report.',
     items: ['Red teaming', 'Active Directory', 'Web and mobile testing', 'Infrastructure testing', 'Exploit development', 'Reverse engineering', 'Threat modelling', 'Web3 security'],
   },
   {
     group: 'Cloud security',
+    icon: 'cloud',
     summary: 'Assessment, secure architecture and migration.',
     items: ['AWS', 'Microsoft Azure', 'DevSecOps', 'Secure coding'],
   },
   {
     group: 'Attack surface and vulnerabilities',
+    icon: 'radar',
     summary: 'Continuous discovery and programmes that get issues fixed.',
     items: ['Attack surface management', 'Vulnerability management', 'Nessus', 'Qualys', 'OWASP Top 10', 'CWE/SANS Top 25'],
   },
   {
     group: 'Detection and response',
+    icon: 'shield-alert',
     summary: 'Detection engineering and SOC work mapped to MITRE ATT&CK.',
     items: ['Splunk Enterprise Security', 'CrowdStrike', 'SentinelOne', 'Cortex XSOAR', 'Splunk SOAR', 'Palo Alto', 'Suricata'],
   },
   {
     group: 'Governance',
+    icon: 'scale',
     summary: 'Audits and controls against recognised frameworks.',
     items: ['ISO 27001', 'NIST', 'GDPR', 'HIPAA'],
   },
   {
     group: 'Leadership and training',
+    icon: 'users',
     summary: 'Security training for government bodies, banks and certification candidates.',
     items: ['Team leadership', 'Mentoring', 'Executive reporting', 'Corporate training'],
   },
 ];
 
+/** Brand marks from Simple Icons, for tools that have one. */
+export const TOOL_ICONS: Record<string, string> = {
+  'Cortex XSOAR': 'brand-paloaltonetworks',
+  'Palo Alto': 'brand-paloaltonetworks',
+  Qualys: 'brand-qualys',
+  'OWASP Top 10': 'brand-owasp',
+};
+
 export const HONORS = [
-  { title: '22nd place, Hack The Box Business CTF' },
-  { title: 'Published exploits on Exploit-DB', url: 'https://www.exploit-db.com/?author=10220' },
-  { title: 'Bug bounty research on Synack and Bugcrowd' },
+  { icon: 'brand-hackthebox', title: '22nd place, Hack The Box Business CTF' },
+  { icon: 'bug', title: 'Published exploits on Exploit-DB', url: 'https://www.exploit-db.com/?author=10220' },
+  { icon: 'brand-bugcrowd', title: 'Bug bounty research on Synack and Bugcrowd' },
 ];
 
 export const EDUCATION = [

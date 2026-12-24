@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Terminal from './Terminal.astro';
 import { SITE } from '../site';
 
@@ -15,11 +16,11 @@ const { heading: Heading = 'h2' } = Astro.props;
 
   <div class="more">
     <dl>
-      <div><dt>GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
-      <div><dt>Exploit-DB</dt><dd><a href={SITE.exploitDb}>4ll4u</a></dd></div>
-      {SITE.linkedin && <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin}>{SITE.name}</a></dd></div>}
-      <div><dt>Location</dt><dd>{SITE.location}, UTC+7</dd></div>
-      <div><dt>New posts</dt><dd><a href="/rss.xml">RSS feed</a></dd></div>
+      <div><dt><Icon name="brand-github" size={18} />GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
+      <div><dt><Icon name="bug" size={18} />Exploit-DB</dt><dd><a href={SITE.exploitDb}>4ll4u</a></dd></div>
+      {SITE.linkedin && <div><dt><Icon name="users" size={18} />LinkedIn</dt><dd><a href={SITE.linkedin}>{SITE.name}</a></dd></div>}
+      <div><dt><Icon name="map-pin" size={18} />Location</dt><dd>{SITE.location}, UTC+7</dd></div>
+      <div><dt><Icon name="brand-rss" size={18} />New posts</dt><dd><a href="/rss.xml">RSS feed</a></dd></div>
     </dl>
     <Terminal />
   </div>
@@ -46,8 +47,8 @@ const { heading: Heading = 'h2' } = Astro.props;
   .address a:is(:hover, :focus-visible) { background-size: 100% 0.05em; }
   .more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem 4rem; align-items: start; margin-top: clamp(3rem, 6vw, 5rem); }
   dl { margin: 0; border-top: 1px solid var(--line); }
-  dl div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); padding-block: 0.95rem; border-bottom: 1px solid var(--line); }
-  dt { color: var(--muted); }
+  dl div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); padding-block: 0.95rem; border-bottom: 1px solid var(--line); }
+  dt { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); }
   dd { margin: 0; }
   @media (max-width: 56rem) { .more { grid-template-columns: minmax(0, 1fr); } }
 </style>

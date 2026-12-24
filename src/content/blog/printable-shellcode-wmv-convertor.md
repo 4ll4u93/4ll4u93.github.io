@@ -3,6 +3,7 @@ title: Printable shellcode through a licence key box
 description: How a crash in a WMV converter became code execution, using only characters that can be pasted into a text field. CVE-2019-25362.
 date: 2026-12-24
 tags: [Exploit development, Windows]
+motif: '-S*R%%JMNU%521*P '
 ---
 
 Version 4.6.1217 of Alloksoft's WMV to AVI MPEG DVD WMV Convertor copies the licence name and code into a stack buffer without checking their length. In October 2019 another researcher published a [denial of service](https://www.exploit-db.com/exploits/47563) for it. I followed with a [working exploit](https://www.exploit-db.com/exploits/47568), tested on Windows XP SP3. The bug was assigned CVE-2019-25362 in 2026.

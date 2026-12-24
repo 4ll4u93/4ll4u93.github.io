@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { SKILLS, TOOL_ICONS } from '../site';
+---
+<ul class="cards">
+  {SKILLS.map(({ group, icon, summary, items }) => (
+    <li class="rise" data-spot>
+      <span class="tile"><Icon name={icon} size={28} /></span>
+      <h3>{group}</h3>
+      <p>{summary}</p>
+      <ul class="tools">
+        {items.map((item) => <li>{TOOL_ICONS[item] && <Icon name={TOOL_ICONS[item]} size={15} />}{item}</li>)}
+      </ul>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .cards > li { display: flex; flex-direction: column; padding: 2rem; background-color: var(--surface); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.07)); }
+  .tile { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin-bottom: 1.5rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border-radius: 12px; }
+  h3 { font-size: 1.4rem; letter-spacing: -0.025em; }
+  p { margin-block: 0.5rem 1.4rem; color: var(--muted); }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: auto 0 0; padding: 0; list-style: none; }
+  .tools li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.65rem; font-size: 0.9rem; line-height: 1.4; background: light-dark(#eef1f1, #1c242a); border-radius: 6px; }
+  @media (max-width: 64rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 42rem) { .cards { grid-template-columns: minmax(0, 1fr); } .cards > li { padding: 1.5rem; } }
+</style>

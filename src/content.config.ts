@@ -11,6 +11,8 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** Repeated as the texture on the post's card. */
+    motif: z.string().default('0x90 '),
   }),
 });
 

@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
+import Capabilities from '../components/Capabilities.astro';
 import CertificateGrid from '../components/CertificateGrid.astro';
-import { EDUCATION, EXPERIENCE, HONORS, SITE, SKILLS } from '../site';
+import { EDUCATION, EXPERIENCE, HONORS, SITE } from '../site';
 
 const sections = [
   ['experience', 'Experience'],
@@ -23,7 +24,7 @@ const sections = [
           <dl>
             <div><dt>Location</dt><dd>{SITE.location}</dd></div>
             <div><dt>Leads</dt><dd>About 20 specialists</dd></div>
-            <div><dt>Credentials</dt><dd>OSCE³, CISSP, CREST CRT</dd></div>
+            <div><dt>Credentials</dt><dd>OSCE³, OSCP+, CREST CRT, CISSP</dd></div>
             {SITE.email && <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>}
             <div><dt>GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
             {SITE.linkedin && <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin}>Profile</a></dd></div>}
@@ -65,19 +66,7 @@ const sections = [
 
       <section id="skills">
         <h2>Skills</h2>
-        <ul class="rows">
-          {SKILLS.map(({ group, summary, items }) => (
-            <li class="rise">
-              <div>
-                <h3>{group}</h3>
-              </div>
-              <div>
-                <p class="muted">{summary}</p>
-                <ul class="items">{items.map((item) => <li>{item}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <Capabilities />
       </section>
 
       <section id="research">
@@ -176,6 +165,10 @@ const sections = [
     h2 { margin-bottom: 1rem; }
     .rows > li { padding-block: 1rem; }
     .rows > li { break-inside: avoid; }
+    #skills :global(.cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    #skills :global(.cards > li) { padding: 1rem; break-inside: avoid; }
+    #skills :global(.tile) { display: none; }
+    .content :global(.open) { display: none; }
     #research { break-before: page; }
   }
 </style>

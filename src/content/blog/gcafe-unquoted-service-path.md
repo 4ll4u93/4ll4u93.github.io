@@ -3,6 +3,7 @@ title: One missing pair of quotes in GCafé 3.0
 description: Why an unquoted service path can hand a local user SYSTEM, when it really does, and how to find and fix it. CVE-2019-25286.
 date: 2026-12-23
 tags: [Privilege escalation, Windows]
+motif: 'C:\Program Files\GBillingClient '
 ---
 
 GCafé 3.0 manages computers in internet cafés. Its client installs a Windows service, `gbClientService`, whose path contains a space and is not quoted. I [published it](https://www.exploit-db.com/exploits/47604) in November 2019, and it was assigned CVE-2019-25286 in 2026.
