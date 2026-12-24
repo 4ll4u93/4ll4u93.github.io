@@ -1,16 +1,38 @@
 /* Dark is the default; the header switch sets data-theme="light".
-   Green marks links and what the simulated attacker holds; red is kept for full compromise and severity. */
+   The accent marks links, actions and what the attacker holds in the 3D scene.
+   Red is kept for full compromise and severity. */
 :root {
+  --d-bg: #070b14;
+  --d-surface: #0e1524;
+  --d-raised: #172138;
+  --d-text: #edf2fb;
+  --d-muted: #95a4be;
+  --d-line: #1f2b44;
+  --d-accent: #74abff;
+  --l-bg: #f5f7fb;
+  --l-surface: #ffffff;
+  --l-raised: #e7ecf6;
+  --l-text: #0e1626;
+  --l-muted: #4f5f7a;
+  --l-line: #d1d9e7;
+  --l-accent: #1c58d9;
+  --fill: #2a62f0;
+  --on-fill: #ffffff;
+  --shade: 7 11 20;
+  --glow: 90 150 255;
+  /* Light colour of the route in the 3D scene, as linear red, green and blue. */
+  --scene: 0.13 0.42 1;
+
   color-scheme: dark;
-  --bg: light-dark(#f6f7f7, #080b0e);
-  --surface: light-dark(#ffffff, #0f1418);
-  --raised: light-dark(#eceeef, #171d22);
-  --text: light-dark(#11171a, #edf2f4);
-  --muted: light-dark(#55626a, #8d9aa1);
-  --line: light-dark(#d5dadc, #1f272d);
-  --accent: light-dark(#08704a, #57e0a0);
+  --bg: light-dark(var(--l-bg), var(--d-bg));
+  --surface: light-dark(var(--l-surface), var(--d-surface));
+  --raised: light-dark(var(--l-raised), var(--d-raised));
+  --text: light-dark(var(--l-text), var(--d-text));
+  --muted: light-dark(var(--l-muted), var(--d-muted));
+  --line: light-dark(var(--l-line), var(--d-line));
+  --accent: light-dark(var(--l-accent), var(--d-accent));
   --alert: light-dark(#c42f22, #ff6250);
-  --spot: light-dark(rgb(8 112 74 / 0.07), rgb(87 224 160 / 0.1));
+  --spot: rgb(var(--glow) / 0.1);
   --sans: 'Archivo Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --page: 80rem;
@@ -20,13 +42,13 @@
 /* Areas that stay dark in both themes. */
 .night {
   color-scheme: dark;
-  --bg: #080b0e;
-  --surface: #0f1418;
-  --raised: #171d22;
-  --text: #edf2f4;
-  --muted: #93a0a7;
-  --line: #1f272d;
-  --accent: #57e0a0;
+  --bg: var(--d-bg);
+  --surface: var(--d-surface);
+  --raised: var(--d-raised);
+  --text: var(--d-text);
+  --muted: var(--d-muted);
+  --line: var(--d-line);
+  --accent: var(--d-accent);
   --alert: #ff6250;
 }
 
@@ -84,8 +106,9 @@ main { flex: 1; }
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .button:hover { border-color: var(--text); }
-.button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-.button.primary:hover { background: var(--accent); border-color: var(--accent); }
+.button.primary { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
+.button.primary:hover { background: color-mix(in srgb, var(--fill) 84%, #fff); border-color: transparent; }
+.button:has(.icon) { display: inline-flex; align-items: center; gap: 0.6rem; }
 
 @media (hover: hover) {
   [data-spot] { background-image: radial-gradient(22rem circle at var(--x, 50%) var(--y, 50%), var(--spot), transparent); background-repeat: no-repeat; background-size: 0 0; }
@@ -118,7 +141,7 @@ code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: light-dark(#fff, #121516);
+  background: light-dark(#fff, var(--d-surface));
   font-size: 0.95rem;
   line-height: 1.65;
 }

@@ -1,0 +1,27 @@
+---
+// Local preview only: compares colour tones. Base.astro renders this under npm run dev and never in a build.
+const tones = {
+  Cobalt: '',
+  Gold: '--d-bg:#0b0a08;--d-surface:#15130f;--d-raised:#221e17;--d-text:#f5f1e8;--d-muted:#a89f8e;--d-line:#2e2920;--d-accent:#e9b85c;--l-bg:#faf8f3;--l-surface:#fff;--l-raised:#f0ebdf;--l-text:#1d1910;--l-muted:#665d4b;--l-line:#e0d8c7;--l-accent:#8a5d08;--fill:#e2ab45;--on-fill:#1a1305;--shade:11 10 8;--glow:233 184 92;--scene:1 0.58 0.14;',
+  Violet: '--d-bg:#0b0914;--d-surface:#141022;--d-raised:#201a36;--d-text:#f1eefb;--d-muted:#a29bbd;--d-line:#2b2445;--d-accent:#ae97ff;--l-bg:#f8f6fd;--l-surface:#fff;--l-raised:#ece8f8;--l-text:#17122a;--l-muted:#5d5578;--l-line:#dad4ec;--l-accent:#5b36d6;--fill:#6a45ee;--on-fill:#fff;--shade:11 9 20;--glow:160 130 255;--scene:0.42 0.22 1;',
+  Teal: '--d-bg:#061012;--d-surface:#0c1a1d;--d-raised:#14282c;--d-text:#eaf6f6;--d-muted:#8dabae;--d-line:#1b3338;--d-accent:#4fd1d9;--l-bg:#f3f9f9;--l-surface:#fff;--l-raised:#e2f0f0;--l-text:#0b1e21;--l-muted:#4a676b;--l-line:#cbdfe0;--l-accent:#0a6f79;--fill:#0c7f8a;--on-fill:#fff;--shade:6 16 18;--glow:79 209 217;--scene:0.1 0.8 0.95;',
+  Green: '--d-bg:#080b0e;--d-surface:#0f1418;--d-raised:#171d22;--d-text:#edf2f4;--d-muted:#93a0a7;--d-line:#1f272d;--d-accent:#57e0a0;--l-bg:#f6f7f7;--l-surface:#fff;--l-raised:#eceeef;--l-text:#11171a;--l-muted:#55626a;--l-line:#d5dadc;--l-accent:#08704a;--fill:#0f8558;--on-fill:#fff;--shade:8 11 14;--glow:87 224 160;--scene:0.2 1 0.56;',
+};
+const css = Object.entries(tones).filter(([, v]) => v).map(([name, v]) => `:root[data-tone="${name}"]{${v}}`).join('');
+---
+<style is:inline set:html={css}></style>
+<div id="tones" role="group" aria-label="Colour tone, preview only" style="position:fixed;z-index:50;left:16px;bottom:16px;display:flex;gap:6px;padding:8px;border-radius:12px;background:#fff;color:#111;font:600 14px/1 system-ui;box-shadow:0 8px 30px rgb(0 0 0/.45)">
+  {Object.keys(tones).map((name) => <button type="button" data-tone-name={name} style="padding:9px 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer">{name}</button>)}
+</div>
+<script is:inline>
+  (() => {
+    const set = (name) => {
+      if (name === 'Cobalt') delete document.documentElement.dataset.tone;
+      else document.documentElement.dataset.tone = name;
+      document.querySelectorAll('[data-tone-name]').forEach((b) => (b.style.background = b.dataset.toneName === name ? '#dfe6f3' : 'none'));
+      localStorage.setItem('tone', name);
+    };
+    document.querySelectorAll('[data-tone-name]').forEach((b) => b.addEventListener('click', () => set(b.dataset.toneName)));
+    set(localStorage.getItem('tone') || 'Cobalt');
+  })();
+</script>

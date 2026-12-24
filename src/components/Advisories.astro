@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { ADVISORIES } from '../site';
 
 interface Props {
@@ -18,11 +19,11 @@ const { heading: Heading = 'h3' } = Astro.props;
         <p class="product">{item.product}</p>
         <p class="what">{item.description}</p>
         <dl>
-          <div><dt>Severity</dt><dd>{item.severity}</dd></div>
-          <div><dt>Weakness</dt><dd>{item.weakness}, <span class="cwe">{item.cwe}</span></dd></div>
-          <div><dt>Affected</dt><dd>{item.affected}</dd></div>
+          <div><dt><Icon name="gauge" size={17} />Severity</dt><dd>{item.severity}</dd></div>
+          <div><dt><Icon name="bug" size={17} />Weakness</dt><dd>{item.weakness}, <span class="cwe">{item.cwe}</span></dd></div>
+          <div><dt><Icon name="package" size={17} />Affected</dt><dd>{item.affected}</dd></div>
         </dl>
-        {item.links && <p class="proof">{item.links.map((link) => <a href={link.url}>{link.label}</a>)}</p>}
+        {item.links && <p class="proof">{item.links.map((link) => <a href={link.url}><Icon name={link.label === 'Write-up' ? 'book-open' : link.label === 'Exploit' ? 'code' : 'award'} size={17} />{link.label}</a>)}</p>}
       </div>
     </li>
   ))}
@@ -49,8 +50,9 @@ const { heading: Heading = 'h3' } = Astro.props;
   .product { font-weight: 580; }
   .what { margin-block: 0.9rem 1.5rem; color: var(--muted); }
   dl { margin: auto 0 0; }
-  dl div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); padding-block: 0.6rem; border-top: 1px solid var(--line); }
-  dt { color: var(--muted); }
+  dl div { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); padding-block: 0.6rem; border-top: 1px solid var(--line); }
+  dt { display: flex; align-items: center; gap: 0.55rem; color: var(--muted); }
+  .proof a { display: inline-flex; align-items: center; gap: 0.45rem; }
   dd { margin: 0; }
   .cwe { white-space: nowrap; }
   @media print {

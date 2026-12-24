@@ -1,21 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import { CLIENTS, SECTORS } from '../site';
-
-interface Pending { name: string; work: string; logo?: string; unsure?: string; image?: string }
-
-// Names still awaiting permission live outside Git and are read only by the local dev server.
-let pending: Pending[] = [];
-if (import.meta.env.DEV) {
-  const fs = await import('node:fs');
-  if (fs.existsSync('private/clients.json')) {
-    pending = JSON.parse(fs.readFileSync('private/clients.json', 'utf8')).clients.map((client: Pending) => {
-      if (!client.logo) return client;
-      const type = client.logo.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
-      return { ...client, image: `data:${type};base64,${fs.readFileSync(`private/logos/${client.logo}`).toString('base64')}` };
-    });
-  }
-}
 ---
 <section class="section">
   <div class="section-head"><h2>Organisations I have worked with</h2></div>
@@ -33,20 +18,6 @@ if (import.meta.env.DEV) {
     <p>Red team and penetration testing clients stay confidential. They work in:</p>
     <ul>{SECTORS.map(({ icon, name }) => <li><Icon name={icon} size={20} />{name}</li>)}</ul>
   </div>
-
-  {pending.length > 0 && (
-    <div class="pending">
-      <p><strong>Only visible on your machine.</strong> These names are not in Git and will not be published until each one is cleared.</p>
-      <ul class="wall night">
-        {pending.map((client) => (
-          <li data-spot>
-            <div class="mark">{client.image ? <img class="mono" src={client.image} alt="" /> : <span class="type">{client.name}</span>}</div>
-            <p>{client.image && <strong>{client.name}</strong>}{client.work}{client.unsure && <em>Folder says “{client.unsure}”. Is this right?</em>}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )}
 </section>
 
 <style>
@@ -55,17 +26,12 @@ if (import.meta.env.DEV) {
   .mark { display: grid; place-items: center; height: 8.5rem; padding: 1.5rem 1.75rem 0.5rem; }
   img { width: 10.5rem; height: 3.7rem; object-fit: contain; }
   .mark :global(.icon) { color: var(--accent); stroke-width: 1.2; }
-  .mono { filter: brightness(0) invert(1); }
-  .type { font-size: 1.3rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; text-align: center; }
     .wall p { padding: 0.75rem 1.5rem 1.4rem; font-size: 0.97rem; line-height: 1.45; text-align: center; color: var(--muted); }
   .wall strong { display: block; font-weight: 600; color: var(--text); }
-  em { display: block; font-style: normal; color: #ffc46b; }
   .sectors { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.75rem; color: var(--muted); }
   .sectors ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
   .sectors li { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; color: var(--text); }
   .sectors :global(.icon) { color: var(--accent); }
-  .pending { margin-top: 2.5rem; padding: 1.5rem; border: 1px dashed #b98a3e; border-radius: 14px; }
-  .pending > p { margin-bottom: 1.25rem; }
   @media (max-width: 60rem) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 30rem) { .mark { height: 6.5rem; padding-inline: 1rem; } img { width: 7.5rem; height: 2.8rem; } .type { font-size: 1.05rem; } .wall p { padding-inline: 0.75rem; } }
+  @media (max-width: 30rem) { .mark { height: 6.5rem; padding-inline: 1rem; } img { width: 7.5rem; height: 2.8rem; } .wall p { padding-inline: 0.75rem; } }
 </style>

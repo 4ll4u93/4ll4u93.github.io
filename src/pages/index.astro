@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
-import Capabilities from '../components/Capabilities.astro';
 import Clients from '../components/Clients.astro';
 import Contact from '../components/Contact.astro';
 import Hero from '../components/Hero.astro';
@@ -9,6 +8,7 @@ import Honeycomb from '../components/Honeycomb.astro';
 import Icon from '../components/Icon.astro';
 import PostCards from '../components/PostCards.astro';
 import Recognition from '../components/Recognition.astro';
+import Services from '../components/Services.astro';
 import Statement from '../components/Statement.astro';
 import Stats from '../components/Stats.astro';
 import { getPosts } from '../lib/posts';
@@ -21,14 +21,17 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
   <Hero slot="opening" />
 
   <Stats />
+  <section class="section">
+    <div class="section-head">
+      <h2>What I can take care of for you</h2>
+      <a href="/services/">How an engagement runs</a>
+    </div>
+    <Services />
+  </section>
+
   <Clients />
 
   <section class="section"><Statement text={SITE.statement} /></section>
-
-  <section class="section">
-    <div class="section-head"><h2>What I do</h2></div>
-    <Capabilities />
-  </section>
 
   <Honeycomb />
 

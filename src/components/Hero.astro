@@ -1,7 +1,8 @@
 ---
+import Icon from './Icon.astro';
 import { SITE, WALKTHROUGH } from '../site';
 
-const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
+const hosts = ['Web server', 'App server', 'File server', 'Domain controller'];
 ---
 <div class="track night">
   <section class="hero">
@@ -14,26 +15,27 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
       <div class="under">
         <p>{SITE.tagline}</p>
         <div class="buttons">
-          <a class="button primary" href="/about/">View profile</a>
-          {SITE.email && <a class="button" href={`mailto:${SITE.email}`}>Email me</a>}
+          <a class="button primary" href="/services/">See services <Icon name="arrow-right" size={19} /></a>
+          {SITE.email && <a class="button" href={`mailto:${SITE.email}`}><Icon name="mail" size={19} />Email me</a>}
         </div>
       </div>
       <ol>
-        {WALKTHROUGH.map(({ stage, detail }) => (
-          <li class="done" data-stage><strong>{stage}</strong><span>{detail}</span></li>
+        {WALKTHROUGH.map(({ stage, icon, detail }) => (
+          <li class="done" data-stage><strong><Icon name={icon} size={18} />{stage}</strong><span>{detail}</span></li>
         ))}
       </ol>
-      <p class="note">Simulated network. Scroll to follow the attack, or <a href="#after">skip ahead</a>. <button type="button" data-pause hidden>Pause</button></p>
+      <p class="note">Scroll to follow the attack, or <a href="#after">skip ahead</a>. <button type="button" data-pause hidden>Pause</button></p>
     </div>
   </section>
 
   <div class="steps wrap">
-    {WALKTHROUGH.map(({ stage, attack, defence }) => (
+    {WALKTHROUGH.map(({ stage, icon, attack, defence }) => (
       <section class="step" data-step>
         <div class="card">
+          <span class="mark"><Icon name={icon} size={30} /></span>
           <h2>{stage}</h2>
           <p>{attack}</p>
-          <p class="stop"><strong>What stops it</strong>{defence}</p>
+          <p class="stop"><strong><Icon name="shield-check" size={19} />What stops it</strong>{defence}</p>
         </div>
       </section>
     ))}
@@ -50,8 +52,8 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
   .track { position: relative; background: var(--bg); color: var(--text); }
   .hero { --walk: 0; position: sticky; top: 0; display: flex; align-items: flex-end; height: max(100svh, 40rem); overflow: hidden; }
   .scene { position: absolute; inset: 0; background: url('/city.webp') 60% 0 / cover; }
-  .scene::after { content: ''; position: absolute; inset: 0; opacity: calc(1 - var(--walk)); background: linear-gradient(to top, var(--bg) 4%, rgb(8 11 14 / 0.86) 24%, rgb(8 11 14 / 0.3) 46%, transparent 62%), linear-gradient(to bottom, rgb(8 11 14 / 0.7), transparent 16%); pointer-events: none; }
-  .scene::before { content: ''; position: absolute; z-index: 1; inset: 0; opacity: var(--walk); background: linear-gradient(90deg, rgb(8 11 14 / 0.88) 8%, rgb(8 11 14 / 0.45) 38%, transparent 62%), linear-gradient(to top, var(--bg), transparent 18%); pointer-events: none; }
+  .scene::after { content: ''; position: absolute; inset: 0; opacity: calc(1 - var(--walk)); background: linear-gradient(to top, var(--bg) 4%, rgb(var(--shade) / 0.86) 24%, rgb(var(--shade) / 0.3) 46%, transparent 62%), linear-gradient(to bottom, rgb(var(--shade) / 0.7), transparent 16%); pointer-events: none; }
+  .scene::before { content: ''; position: absolute; z-index: 1; inset: 0; opacity: var(--walk); background: linear-gradient(90deg, rgb(var(--shade) / 0.88) 8%, rgb(var(--shade) / 0.45) 38%, transparent 62%), linear-gradient(to top, var(--bg), transparent 18%); pointer-events: none; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .live canvas { opacity: 1; transition: opacity 0.9s; }
 
@@ -59,7 +61,7 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
   .host.on { opacity: 1; }
   .host::before { content: ''; position: absolute; left: 0; bottom: 4px; width: 1px; height: 34px; background: var(--accent); transform-origin: bottom; }
   .host.on::before { animation: grow 0.35s ease-out; }
-  .host b { position: absolute; left: 0; bottom: 38px; padding: 0.2rem 0.55rem; font: 600 0.82rem/1.4 var(--mono); white-space: nowrap; color: #04140c; background: var(--accent); }
+  .host b { position: absolute; left: 0; bottom: 38px; padding: 0.2rem 0.55rem; font: 600 0.88rem/1.4 var(--sans); white-space: nowrap; color: #050b18; background: var(--accent); }
   .host.seen::before, .host.seen b { background: #cfe8f5; }
   .host:last-of-type::before { height: 46px; background: var(--alert); }
   .host:last-of-type b { bottom: 50px; background: var(--alert); color: #1a0402; }
@@ -74,7 +76,7 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
   .word:nth-child(3) > span { animation-delay: 0.43s; }
   @keyframes lift { from { transform: translateY(115%) rotate(4deg); } }
   .under { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-top: 1.6rem; animation: appear 1s 0.75s both; }
-  .under p { max-width: 35rem; text-wrap: balance; font-size: 1.22rem; line-height: 1.5; color: #b6c1c5; }
+  .under p { max-width: 35rem; text-wrap: balance; font-size: 1.22rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 78%, var(--bg)); }
   @keyframes appear { from { opacity: 0; transform: translateY(14px); } }
 
   ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; margin: 2.75rem 0 0; padding: 0; list-style: none; animation: appear 1s 0.95s both; }
@@ -82,7 +84,7 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
   li::before, li::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: rgb(255 255 255 / 0.14); }
   li::after { background: var(--accent); transform: scaleX(var(--part, 1)); transform-origin: left; }
   li:last-child::after { background: var(--alert); }
-  li strong { display: block; font-weight: 600; transition: color 0.3s; }
+  li strong { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: color 0.3s; }
   li span { display: block; opacity: 0; transition: opacity 0.4s; }
   li.now strong, li.done strong { color: var(--text); }
   li.done span { opacity: 1; }
@@ -93,9 +95,11 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
   .step { display: flex; align-items: center; min-height: 88svh; }
   .card { max-width: 27rem; pointer-events: auto; }
   .card h2 { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.2rem); line-height: 1; }
-  .card p { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; color: #c8d2d6; text-wrap: pretty; }
-  .card .stop { margin-top: 1.75rem; padding: 1.1rem 1.3rem; font-size: 1.05rem; color: var(--text); background: rgb(23 29 34 / 0.82); border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.08); }
-  .stop strong { display: block; font-weight: 600; color: var(--accent); }
+  .card p { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; color: color-mix(in srgb, var(--text) 86%, var(--bg)); text-wrap: pretty; }
+  .card .stop { margin-top: 1.75rem; padding: 1.1rem 1.3rem; font-size: 1.05rem; color: var(--text); background: color-mix(in srgb, var(--raised) 86%, transparent); border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.08); }
+  .mark { display: grid; place-items: center; width: 3.8rem; height: 3.8rem; margin-bottom: 1.4rem; color: var(--on-fill); background: var(--fill); border-radius: 14px; }
+  .step:last-child .mark { color: #240501; background: var(--alert); }
+  .stop strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; font-weight: 600; color: var(--accent); }
 
   @media (max-width: 45rem) {
     .front { padding-bottom: 1.25rem; }
@@ -113,7 +117,7 @@ const hosts = ['web-01', 'app-02', 'fs-01', 'dc-01'];
     li span, li.done span { top: 2.4rem; }
     li.done:not(:has(+ .done)) strong, li.done:not(:has(+ .done)) span { opacity: 1; }
 
-    .scene::before { background: linear-gradient(to top, var(--bg) 20%, rgb(8 11 14 / 0.7) 48%, transparent 66%); }
+    .scene::before { background: linear-gradient(to top, var(--bg) 20%, rgb(var(--shade) / 0.7) 48%, transparent 66%); }
     .step { align-items: flex-end; padding-bottom: 9svh; }
     .card p { margin-top: 0.8rem; font-size: 1.05rem; }
     .card .stop { margin-top: 1rem; padding: 0.9rem 1rem; font-size: 1rem; }

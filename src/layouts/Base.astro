@@ -2,6 +2,8 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import ToneSwitcher from '../components/ToneSwitcher.astro';
 import { SITE } from '../site';
 
 interface Props {
@@ -18,8 +20,9 @@ const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}, ${SITE.role
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 const nav = [
-  { href: '/blog/', label: 'Posts' },
+  { href: '/services/', label: 'Services' },
   { href: '/projects/', label: 'Research' },
+  { href: '/blog/', label: 'Posts' },
   { href: '/about/', label: 'Profile' },
   { href: '/contact/', label: 'Contact' },
 ];
@@ -95,10 +98,10 @@ const jsonLd = published
       <div class="wrap">
         <span>© {new Date().getFullYear()} {SITE.name}</span>
         <ul class="links">
-          <li><a href={`https://github.com/${SITE.githubUsername}`}>GitHub</a></li>
-          {SITE.email && <li><a href={`mailto:${SITE.email}`}>Email</a></li>}
+          <li><a href={`https://github.com/${SITE.githubUsername}`}><Icon name="brand-github" size={17} />GitHub</a></li>
+          {SITE.email && <li><a href={`mailto:${SITE.email}`}><Icon name="mail" size={17} />Email</a></li>}
           {SITE.linkedin && <li><a href={SITE.linkedin}>LinkedIn</a></li>}
-          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/rss.xml"><Icon name="brand-rss" size={15} />RSS</a></li>
         </ul>
       </div>
     </footer>
@@ -116,6 +119,7 @@ const jsonLd = published
         } catch {}
       });
     </script>
+    {import.meta.env.DEV && <ToneSwitcher />}
   </body>
 </html>
 
@@ -133,11 +137,11 @@ const jsonLd = published
   button:hover { color: var(--text); }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.75rem; }
-  footer a { color: inherit; }
+  footer a { display: inline-flex; align-items: center; gap: 0.45rem; color: inherit; }
   @media (max-width: 30rem) {
     .site-header { position: relative; }
     .over { position: absolute; }
-    nav { width: 100%; justify-content: space-between; gap: 0.75rem; }
+    nav { width: 100%; justify-content: space-between; gap: 0.4rem; font-size: 0.97rem; }
     button { position: absolute; top: 1rem; right: 1.2rem; margin: 0; }
   }
 </style>

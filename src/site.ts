@@ -136,10 +136,68 @@ export const CLIENTS: Client[] = [
   { name: 'Agribank', work: 'Security training', logo: 'agribank.png' },
   { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png' },
   { name: 'VietCredit', work: 'Security training', logo: 'vietcredit.png' },
-  { name: 'Vietnam Customs', work: 'Security training', icon: 'landmark' },
-  { name: 'Vietnam Tax Authority', work: 'Security training', icon: 'landmark' },
+  { name: 'Vietnam Customs', work: 'Security training', icon: 'container' },
+  { name: 'Vietnam Tax Authority', work: 'Security training', logo: 'vietnam-tax.png' },
   { name: 'CMC Cyber Security', work: 'Penetration testing lead', logo: 'cmc.svg' },
   { name: 'Veilron Technologies', work: 'Red team consulting', icon: 'shield-check' },
+];
+
+export const SERVICES = [
+  {
+    icon: 'crosshair',
+    name: 'Red team operations',
+    summary: 'A goal-based attack on your organisation, run quietly from first access to the agreed objective.',
+    includes: ['External and internal attack paths', 'Active Directory and certificate services', 'How well your team detects and responds'],
+  },
+  {
+    icon: 'globe',
+    name: 'Web and API testing',
+    summary: 'Manual testing of applications and APIs, including the business logic that scanners miss.',
+    includes: ['Login, permissions and tenant separation', 'OWASP Top 10 and API Top 10', 'Source code review where available'],
+  },
+  {
+    icon: 'smartphone',
+    name: 'Mobile app testing',
+    summary: 'Android and iOS apps tested on the device, on the network and at the server behind them.',
+    includes: ['Reverse engineering and runtime analysis', 'Storage, keys and transport security', 'Root, jailbreak and tamper protection'],
+  },
+  {
+    icon: 'server',
+    name: 'Infrastructure testing',
+    summary: 'Internal and external networks, servers and wireless, tested the way an intruder would move.',
+    includes: ['Segmentation and exposed services', 'Privilege escalation routes', 'Wireless and remote access'],
+  },
+  {
+    icon: 'cloud',
+    name: 'Cloud security review',
+    summary: 'AWS and Azure environments reviewed for the settings and permissions that lead to a breach.',
+    includes: ['Identity and privilege paths', 'Exposed storage, keys and services', 'Logging and guardrails'],
+  },
+  {
+    icon: 'radar',
+    name: 'Attack surface management',
+    summary: 'Continuous discovery of what you expose to the internet, and help getting it fixed.',
+    includes: ['Asset and subdomain discovery', 'Leaked credentials and shadow IT', 'A vulnerability process with owners'],
+  },
+  {
+    icon: 'activity',
+    name: 'Detection and purple teaming',
+    summary: 'Attack techniques replayed with your SOC, so that alerts fire when it matters.',
+    includes: ['Coverage mapped to MITRE ATT&CK', 'Splunk detection and tuning', 'Response exercises'],
+  },
+  {
+    icon: 'graduation-cap',
+    name: 'Security training',
+    summary: 'Hands-on courses for security teams, developers and people preparing for certification.',
+    includes: ['Penetration testing and red teaming', 'Secure coding for developers', 'Preparation for OffSec exams'],
+  },
+];
+
+export const PROCESS = [
+  { icon: 'clipboard-list', name: 'Scope', text: 'We agree goals, targets, dates and rules of engagement in writing before anything is touched.' },
+  { icon: 'crosshair', name: 'Test', text: 'I work by hand, keep you informed, and report anything critical the day I find it.' },
+  { icon: 'file-text', name: 'Report', text: 'You get evidence, business risk and a specific fix for each finding, plus a summary for executives.' },
+  { icon: 'rotate-ccw', name: 'Retest', text: 'Once your team has fixed the findings, I check that each one is really closed.' },
 ];
 
 /** Where confidential engagements took place, without naming anyone. */
@@ -155,31 +213,36 @@ export const SECTORS = [
 export const WALKTHROUGH = [
   {
     stage: 'Reconnaissance',
+    icon: 'search-check',
     detail: 'External surface mapped',
     attack: 'I start where an attacker would: domains, cloud assets, forgotten hosts and credentials that have already leaked.',
     defence: 'Keep a current inventory of everything reachable from the internet, with an owner for each entry.',
   },
   {
     stage: 'Initial access',
-    detail: 'Foothold on web-01',
+    icon: 'door-open',
+    detail: 'Foothold on a web server',
     attack: 'One unpatched or misconfigured service is enough for a foothold. It rarely needs to be an important one.',
     defence: 'Patch what faces the internet first, and require phishing-resistant MFA on every remote login.',
   },
   {
     stage: 'Credential access',
-    detail: 'Service account from app-02',
+    icon: 'key-round',
+    detail: 'Service account taken',
     attack: 'Every server knows something: service accounts, tokens, keys left in configuration files.',
     defence: 'Use managed service accounts and short-lived secrets, and never reuse a local administrator password.',
   },
   {
     stage: 'Lateral movement',
-    detail: 'Pivot to fs-01',
+    icon: 'route',
+    detail: 'Into the file server',
     attack: 'With valid credentials, moving between hosts looks like ordinary administration.',
     defence: 'Segment the network, restrict admin protocols, and alert when an account appears on a host it never uses.',
   },
   {
     stage: 'Domain admin',
-    detail: 'Full control of dc-01',
+    icon: 'crown',
+    detail: 'Full control of the domain',
     attack: 'A weak certificate template or a delegated right closes the last gap. My report then shows each step and the cheapest place to break the chain.',
     defence: 'Tier administrative accounts, and review certificate templates, access rights and delegation regularly.',
   },
@@ -224,12 +287,41 @@ export const SKILLS = [
   },
 ];
 
-/** Brand marks from Simple Icons, for tools that have one. */
+/** An icon for every skill. Names starting with "brand-" are the vendors' own marks. */
 export const TOOL_ICONS: Record<string, string> = {
-  'Cortex XSOAR': 'brand-paloaltonetworks',
-  'Palo Alto': 'brand-paloaltonetworks',
+  'Red teaming': 'crosshair',
+  'Active Directory': 'network',
+  'Web and mobile testing': 'smartphone',
+  'Infrastructure testing': 'server',
+  'Exploit development': 'bug',
+  'Reverse engineering': 'binary',
+  'Threat modelling': 'workflow',
+  'Web3 security': 'blocks',
+  AWS: 'brand-aws',
+  'Microsoft Azure': 'brand-azure',
+  DevSecOps: 'git-branch',
+  'Secure coding': 'code',
+  'Attack surface management': 'radar',
+  'Vulnerability management': 'list-checks',
+  Nessus: 'scan-search',
   Qualys: 'brand-qualys',
   'OWASP Top 10': 'brand-owasp',
+  'CWE/SANS Top 25': 'file-warning',
+  'Splunk Enterprise Security': 'activity',
+  CrowdStrike: 'shield',
+  SentinelOne: 'shield-check',
+  'Cortex XSOAR': 'brand-paloaltonetworks',
+  'Splunk SOAR': 'zap',
+  'Palo Alto': 'brand-paloaltonetworks',
+  Suricata: 'radio-tower',
+  'ISO 27001': 'file-check',
+  NIST: 'landmark',
+  GDPR: 'lock',
+  HIPAA: 'heart-pulse',
+  'Team leadership': 'users',
+  Mentoring: 'message-circle',
+  'Executive reporting': 'presentation',
+  'Corporate training': 'graduation-cap',
 };
 
 export const HONORS = [

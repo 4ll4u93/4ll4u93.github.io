@@ -9,7 +9,7 @@ import { SKILLS, TOOL_ICONS } from '../site';
       <h3>{group}</h3>
       <p>{summary}</p>
       <ul class="tools">
-        {items.map((item) => <li>{TOOL_ICONS[item] && <Icon name={TOOL_ICONS[item]} size={15} />}{item}</li>)}
+        {items.map((item) => <li><Icon name={TOOL_ICONS[item] ?? 'check'} size={16} />{item}</li>)}
       </ul>
     </li>
   ))}
@@ -22,7 +22,8 @@ import { SKILLS, TOOL_ICONS } from '../site';
   h3 { font-size: 1.4rem; letter-spacing: -0.025em; }
   p { margin-block: 0.5rem 1.4rem; color: var(--muted); }
   .tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: auto 0 0; padding: 0; list-style: none; }
-  .tools li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.65rem; font-size: 0.9rem; line-height: 1.4; background: light-dark(#eef1f1, #1c242a); border-radius: 6px; }
+  .tools li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.65rem; font-size: 0.9rem; line-height: 1.4; background: var(--raised); border-radius: 6px; }
+  .tools :global(.icon) { flex: none; color: var(--accent); }
   @media (max-width: 64rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 42rem) { .cards { grid-template-columns: minmax(0, 1fr); } .cards > li { padding: 1.5rem; } }
 </style>

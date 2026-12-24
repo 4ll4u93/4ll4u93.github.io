@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { SERVICES, SITE } from '../site';
+
+interface Props {
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h3' } = Astro.props;
+const ask = (name: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(`Enquiry: ${name}`)}`;
+---
+<ul class="services">
+  {SERVICES.map(({ icon, name, summary, includes }) => (
+    <li class="rise" data-spot>
+      <span class="tile"><Icon name={icon} size={28} /></span>
+      <Heading>{name}</Heading>
+      <p>{summary}</p>
+      <ul class="includes">{includes.map((item) => <li><Icon name="check" size={17} />{item}</li>)}</ul>
+      <a class="ask" href={ask(name)} aria-label={`Ask about ${name}`}>Ask about this <Icon name="arrow-right" size={17} /></a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+  .services > li { position: relative; display: flex; flex-direction: column; padding: 1.75rem; background-color: var(--surface); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.07)); transition: box-shadow 0.25s, transform 0.25s; }
+  .services > li:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--accent), 0 24px 40px -28px rgb(var(--glow) / 0.7); }
+  .tile { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-bottom: 1.4rem; color: var(--on-fill); background: linear-gradient(145deg, color-mix(in srgb, var(--fill) 78%, #fff), var(--fill) 60%); border-radius: 12px; }
+  h2, h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.02em; }
+  p { margin-top: 0.6rem; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+  .includes { margin: 1.25rem 0 1.5rem; padding: 1.15rem 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 0.97rem; line-height: 1.45; }
+  .includes li { display: flex; gap: 0.6rem; }
+  .includes li + li { margin-top: 0.55rem; }
+  .includes :global(.icon) { flex: none; margin-top: 0.16rem; color: var(--accent); }
+  .ask { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: auto; font-weight: 600; text-decoration: none; }
+  .ask::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+  .ask :global(.icon) { transition: transform 0.25s; }
+  .services > li:hover .ask :global(.icon) { transform: translateX(4px); }
+  @media (max-width: 72rem) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .services { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -9,10 +9,10 @@ type Host = { name: string; x: number; z: number; size: number; height: number }
 
 const BLOCK = 5;
 const HOSTS: Host[] = [
-  { name: 'web-01', x: 13.5, z: -6.5, size: 1.8, height: 2.4 },
-  { name: 'app-02', x: -1.5, z: -1.5, size: 1.8, height: 2.9 },
-  { name: 'fs-01', x: -11.5, z: -6.5, size: 1.8, height: 2.6 },
-  { name: 'dc-01', x: 7.5, z: -12.5, size: 2.7, height: 5.2 },
+  { name: 'Web server', x: 13.5, z: -6.5, size: 1.8, height: 2.4 },
+  { name: 'App server', x: -1.5, z: -1.5, size: 1.8, height: 2.9 },
+  { name: 'File server', x: -11.5, z: -6.5, size: 1.8, height: 2.6 },
+  { name: 'Domain controller', x: 7.5, z: -12.5, size: 2.7, height: 5.2 },
 ];
 // Corners of the route. Streets run along every fifth unit. "host" marks arrival at that host.
 const ROUTE: { x: number; z: number; host?: number }[] = [
@@ -32,7 +32,7 @@ const HOLD = 6;
 const RESET = 1.2;
 
 const COLORS = {
-  accent: [0.2, 1, 0.56] as Vec3,
+  accent: [0.13, 0.42, 1] as Vec3,
   alert: [1, 0.2, 0.13] as Vec3,
   fog: [0.0125, 0.0175, 0.022] as Vec3,
 };
@@ -544,6 +544,15 @@ export function startCity(hero: HTMLElement, steps: HTMLElement[] = []) {
     frame = requestAnimationFrame(tick);
   }
 
+  // The route takes its colour from the stylesheet, so the scene always matches the page.
+  function readColour() {
+    const scene = getComputedStyle(hero).getPropertyValue('--scene').trim().split(/\s+/).map(Number);
+    if (scene.length === 3 && scene.every(Number.isFinite)) COLORS.accent = scene as Vec3;
+    const shade = getComputedStyle(hero).getPropertyValue('--shade').trim().split(/\s+/).map(Number);
+    if (shade.length === 3 && shade.every(Number.isFinite)) COLORS.fog = shade.map((v) => (v / Math.max(...shade)) * 0.022) as Vec3;
+  }
+  readColour();
+  new MutationObserver(() => (readColour(), draw())).observe(document.documentElement, { attributeFilter: ['data-tone'] });
   new ResizeObserver(resize).observe(canvas);
   hero.classList.add('live');
   if (still) return;
