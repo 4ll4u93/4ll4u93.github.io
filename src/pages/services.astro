@@ -4,11 +4,12 @@ import Clients from '../components/Clients.astro';
 import Contact from '../components/Contact.astro';
 import Icon from '../components/Icon.astro';
 import Services from '../components/Services.astro';
+import Team from '../components/Team.astro';
 import { PROCESS, SITE } from '../site';
 ---
-<Base title="Services" description={`Red teaming, penetration testing, security architecture, ISO 27001 consulting and training by ${SITE.name}.`}>
+<Base title="Services" description={`Red teaming, penetration testing, security architecture, ISO 27001 consulting and training, from 4ll4u, a team led by ${SITE.name}.`}>
   <h1>Services</h1>
-  <p class="lede">Work done by the person you talk to: OSCE³ and CREST certified, with more than nine years in offensive security.</p>
+  <p class="lede">Delivered by 4ll4u: about 25 specialists, led by Nguyen Manh Doan. Every engagement follows one method and ends with findings your executives can act on.</p>
   <div class="list"><Services heading="h2" /></div>
 
   <section class="section">
@@ -20,6 +21,7 @@ import { PROCESS, SITE } from '../site';
     </ol>
   </section>
 
+  <Team />
   <Clients />
   <Contact />
 </Base>

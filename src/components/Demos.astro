@@ -47,12 +47,12 @@ const findings = ['Forgotten test site', 'VPN without MFA', 'Public storage buck
           <ol>
             <li data-note>A long licence key is pasted in</li>
             <li data-note>780 bytes in, it leaves the buffer</li>
-            <li data-note>The exception handler now points where I choose</li>
+            <li data-note>The exception handler now points where we choose</li>
             <li data-note>Execution jumps over the record</li>
             <li data-note>The pasted text decodes itself</li>
             <li data-note>My code runs</li>
           </ol>
-          <a href="/blog/printable-shellcode-wmv-convertor/">Real offsets, from my CVE-2019-25362 <Icon name="arrow-right" size={16} /></a>
+          <a href="/blog/printable-shellcode-wmv-convertor/">Real offsets, from CVE-2019-25362 <Icon name="arrow-right" size={16} /></a>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ const findings = ['Forgotten test site', 'VPN without MFA', 'Public storage buck
       <div role="tabpanel" id="demo-radar" aria-labelledby="tab-radar" class="split" hidden>
         <canvas role="img" aria-label="Radar sweep discovering exposed systems"></canvas>
         <div class="tell">
-          <h3>What you forgot is what I find</h3>
+          <h3>What you forgot is what we find</h3>
           <p>The easiest way in is often a system nobody remembers is online.</p>
           <ul class="found">{findings.map((item) => <li data-found><Icon name="file-warning" size={18} />{item}</li>)}</ul>
         </div>

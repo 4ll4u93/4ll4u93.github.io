@@ -31,12 +31,12 @@ export const SITE = {
   githubUsername,
   url: `https://${githubUsername}.github.io`,
   name: 'Nguyen Manh Doan',
-  role: 'Offensive Security Consultant',
+  role: 'Founder and Head of 4ll4u',
   location: 'Hanoi, Vietnam',
   exploitDb: 'https://www.exploit-db.com/?author=10220',
-  tagline: 'I break into enterprise networks, cloud and applications with permission, then help close the way in.',
+  tagline: 'About 25 specialists who break into enterprise networks, cloud and applications with permission, then help close the way in.',
   description:
-    'I work in red teaming, penetration testing and attack surface management. This blog covers techniques, tooling and publicly disclosed vulnerabilities.',
+    '4ll4u is an offensive security team of about 25 specialists, led by Nguyen Manh Doan. Red teaming, penetration testing, cloud security and consulting.',
   linkedin: 'https://www.linkedin.com/in/nguyen-doan-975248105/',
   phone: '+84 979 753 120', // public; leave empty to hide
   zalo: 'https://zalo.me/84979753120',
@@ -46,6 +46,7 @@ export const SITE = {
   about: [
     'I have worked in offensive security since 2017, starting in penetration testing and moving into red teaming, cloud security and attack surface management. I currently consult on attack surface management at National Australia Bank and am a Senior Consultant at Veilron Technologies.',
     'Most of my work is finding attack paths through enterprise environments, from Active Directory, AWS, Azure and Google Cloud to web and mobile applications, and turning the results into fixes that engineers can carry out and executives can act on.',
+    'In August 2023 I founded 4ll4u, an independent team of about 25 offensive security specialists, which I lead.',
   ],
 };
 
@@ -61,11 +62,11 @@ export const EXPERIENCE: Job[] = [
     ],
   },
   {
-    period: 'Dec 2023 – present',
-    role: 'Team Manager, Offensive Security',
-    company: 'Outsourced engagements',
+    period: 'Aug 2023 – present',
+    role: 'Founder and Head of Offensive Security',
+    company: '4ll4u',
     points: [
-      'Lead about 20 specialists across red team, web, mobile and infrastructure engagements in several industries.',
+      'Lead about 25 specialists across red team, web, mobile and infrastructure engagements in several industries.',
       'Standardised the testing methods and frameworks the team works from.',
       'Mentor testers and present technical findings to client executives.',
     ],
@@ -116,10 +117,10 @@ export const CERTIFICATES: Certificate[] = [
 ];
 
 export const STATS = [
-  { icon: 'calendar-days', value: '9+', label: 'years in offensive security' },
+  { icon: 'users', value: '~25', label: 'specialists in the team' },
   { icon: 'bug', value: '4', label: 'published CVEs' },
-  { icon: 'award', value: '11', label: 'certifications earned, led by OSCE³' },
-  { icon: 'users', value: '~20', label: 'specialists led' },
+  { icon: 'award', value: '11', label: 'certifications earned by our lead' },
+  { icon: 'calendar-days', value: '9+', label: 'years our lead has done this work' },
 ];
 
 export interface Client {
@@ -135,9 +136,8 @@ export interface Client {
 
 /** Only organisations that agreed to be named. */
 export const CLIENTS: Client[] = [
-  { name: 'National Australia Bank', work: 'Attack surface management', logo: 'nab.svg', top: true },
   { name: 'Agribank', work: 'Security training', logo: 'agribank.svg', top: true },
-  { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png' },
+  { name: 'Home Credit', work: 'Security training', logo: 'homecredit.png', top: true },
   { name: 'BIDV', work: 'Cloud penetration testing and audit', logo: 'bidv.svg', top: true },
   { name: 'TCBS', work: 'Penetration testing and audit', logo: 'tcbs.png' },
   { name: 'VietBank', work: 'Penetration testing and audit', logo: 'vietbank.png' },
@@ -238,11 +238,25 @@ export const CONSULTING = [
   },
 ];
 
+export const TEAM = {
+  name: '4ll4u',
+  /** Follows the name on the first screen and in the page title. */
+  line: 'Offensive security team led by Nguyen Manh Doan',
+  summary: 'About 25 specialists across four areas, working to one method since August 2023.',
+  lead: 'Sets the testing methods, mentors the testers and presents the findings to client executives.',
+  areas: [
+    { icon: 'crosshair', name: 'Red team', text: 'Goal-based attacks on Active Directory and cloud environments.' },
+    { icon: 'globe', name: 'Web and API', text: 'Applications, APIs and the business logic behind them.' },
+    { icon: 'smartphone', name: 'Mobile', text: 'Android and iOS, with reverse engineering where it is needed.' },
+    { icon: 'server', name: 'Infrastructure', text: 'Internal, external and wireless networks, and the servers on them.' },
+  ],
+};
+
 export const PROCESS = [
   { icon: 'clipboard-list', name: 'Scope', text: 'We agree goals, targets, dates and rules of engagement in writing before anything is touched.' },
-  { icon: 'crosshair', name: 'Test', text: 'I work by hand, keep you informed, and report anything critical the day I find it.' },
+  { icon: 'crosshair', name: 'Test', text: 'We work by hand, keep you informed, and report anything critical the day we find it.' },
   { icon: 'file-text', name: 'Report', text: 'You get evidence, business risk and a specific fix for each finding, plus a summary for executives.' },
-  { icon: 'rotate-ccw', name: 'Retest', text: 'Once your team has fixed the findings, I check that each one is really closed.' },
+  { icon: 'rotate-ccw', name: 'Retest', text: 'Once your team has fixed the findings, we check that each one is really closed.' },
 ];
 
 /** Engagements under confidentiality: the sector and the work, never the name.
@@ -260,7 +274,7 @@ export const WALKTHROUGH = [
     stage: 'Reconnaissance',
     icon: 'search-check',
     detail: 'External surface mapped',
-    attack: 'I start where an attacker would: domains, cloud assets, forgotten hosts and credentials that have already leaked.',
+    attack: 'We start where an attacker would: domains, cloud assets, forgotten hosts and credentials that have already leaked.',
     defence: 'Keep a current inventory of everything reachable from the internet, with an owner for each entry.',
   },
   {

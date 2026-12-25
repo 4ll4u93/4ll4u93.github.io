@@ -9,8 +9,8 @@ const { items } = Astro.props;
 ---
 <div class="files night">
   <div class="top">
-    <h3><Icon name="file-lock" size={26} />{items.length} engagements I cannot name</h3>
-    <p>I name a client only when they agree. Yours would be treated the same way.</p>
+    <h3><Icon name="file-lock" size={26} />{items.length} engagements we cannot name</h3>
+    <p>We name a client only when they agree. Yours would be treated the same way.</p>
   </div>
   <ul style={`--across:${items.length % 3 === 0 ? 3 : 2}`}>
     {items.map(({ icon, sector, region, work }, i) => (

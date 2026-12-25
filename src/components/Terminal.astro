@@ -1,5 +1,5 @@
 ---
-import { ADVISORIES, CERTIFICATES, EXPERIENCE, SITE, SKILLS } from '../site';
+import { ADVISORIES, CERTIFICATES, EXPERIENCE, SITE, SKILLS, TEAM } from '../site';
 
 const commands: Record<string, string[]> = {
   whoami: [SITE.name, `${SITE.role}, ${SITE.location}`],
@@ -12,7 +12,7 @@ const commands: Record<string, string[]> = {
 const intro = ['whoami', 'cves'];
 ---
 <section class="term" aria-label="Terminal" data-commands={JSON.stringify(commands)} data-intro={JSON.stringify(intro)}>
-  <p class="bar">guest@{SITE.githubUsername}</p>
+  <p class="bar">guest@{TEAM.name}</p>
   <div class="screen">
     <div class="out" role="log">
       {intro.map((name) => (

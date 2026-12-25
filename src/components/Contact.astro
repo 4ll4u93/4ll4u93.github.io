@@ -10,7 +10,7 @@ const { heading: Heading = 'h2' } = Astro.props;
 ---
 <section class:list={['contact', { section: Heading === 'h2' }]}>
   <Heading>{Heading === 'h1' ? 'Contact' : 'Get in touch'}</Heading>
-  <p class="lede">Tell me what you need tested or designed, or write about research, a role or training for your team.</p>
+  <p class="lede">Tell us what you need tested or designed. You can also write about research, a role or training for your team.</p>
   <p class="address"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
   <div class="reach">
     <button type="button" class="button" data-copy={SITE.email}>Copy address</button>

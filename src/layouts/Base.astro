@@ -4,7 +4,7 @@ import '@fontsource-variable/jetbrains-mono/index.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import ToneSwitcher from '../components/ToneSwitcher.astro';
-import { SITE } from '../site';
+import { SITE, TEAM } from '../site';
 
 interface Props {
   title?: string;
@@ -16,7 +16,7 @@ interface Props {
 
 const opening = Astro.slots.has('opening');
 const { title, description = SITE.description, published, updated, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}, ${SITE.role}`;
+const fullTitle = title ? `${title} | ${TEAM.name}` : `${TEAM.name}, ${TEAM.line.toLowerCase().replace(SITE.name.toLowerCase(), SITE.name)}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 const nav = [
@@ -39,7 +39,7 @@ const jsonLd = published
       url: canonical,
       author,
     }
-  : { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, author };
+  : { '@context': 'https://schema.org', '@type': 'WebSite', name: TEAM.name, url: SITE.url, author };
 ---
 <!doctype html>
 <html lang="en">
@@ -50,18 +50,18 @@ const jsonLd = published
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={TEAM.name} href="/rss.xml" />
     <meta property="og:type" content={published ? 'article' : 'website'} />
     <meta property="og:title" content={title ?? fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={TEAM.name} />
     <meta property="og:locale" content="en_US" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
-    <meta property="og:image" content={new URL('/social.png', Astro.site).href} />
+    <meta property="og:image" content={new URL('/social-4ll4u.jpg', Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${SITE.name}, ${SITE.role}`} />
+    <meta property="og:image:alt" content={`${TEAM.name}. ${TEAM.line}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
     <script is:inline>
@@ -75,7 +75,7 @@ const jsonLd = published
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class:list={["wrap", "site-header", { night: opening, over: opening }]}>
-      <a class="brand" href="/" aria-label={`${SITE.name}, home`}>{SITE.githubUsername}<span class="cursor"></span></a>
+      <a class="brand" href="/" aria-label={`${TEAM.name}, home`}>{TEAM.name}<span class="cursor"></span></a>
       <nav aria-label="Main">
         {nav.map(({ href, label }) => (
           <a href={href} aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'true' : undefined}>{label}</a>

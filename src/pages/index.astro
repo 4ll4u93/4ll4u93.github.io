@@ -10,6 +10,7 @@ import Icon from '../components/Icon.astro';
 import PostCards from '../components/PostCards.astro';
 import Recognition from '../components/Recognition.astro';
 import Services from '../components/Services.astro';
+import Team from '../components/Team.astro';
 import Walkthrough from '../components/Walkthrough.astro';
 import { getPosts } from '../lib/posts';
 import { ADVISORIES, EXPERIENCE } from '../site';
@@ -22,19 +23,20 @@ const LOGOS: Record<string, string> = { 'National Australia Bank': '/logos/nab.s
 
   <section class="first">
     <div class="section-head">
-      <h2>What I can take care of for you</h2>
+      <h2>What the team can take care of for you</h2>
       <a href="/services/">How an engagement runs</a>
     </div>
     <Services />
   </section>
 
+  <Team />
   <Clients />
   <Demos />
   <Honeycomb />
 
   <section class="section">
     <div class="section-head">
-      <h2>Experience</h2>
+      <h2>Our lead’s experience</h2>
       <a href="/about/#experience">Full experience</a>
     </div>
     <ol class="jobs">
