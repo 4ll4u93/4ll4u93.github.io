@@ -3,6 +3,7 @@ title: Printable shellcode through a licence key box
 description: How a crash in a WMV converter became code execution, using only characters that can be pasted into a text field. CVE-2019-25362.
 date: 2026-12-24
 tags: [Exploit development, Windows]
+cve: CVE-2019-25362
 motif: '-S*R%%JMNU%521*P '
 ---
 
@@ -42,7 +43,7 @@ The shellcode may contain only printable characters, which rules out most x86 in
 
 They are enough to produce any four bytes. Two `and` instructions whose constants share no bits clear the register. Three subtractions wrap it round to the value wanted, and a push writes it to the stack:
 
-```nasm
+```asm
 and eax, 0x554E4D4A
 and eax, 0x2A313235   ; eax = 0
 sub eax, 0x25522A53
@@ -59,7 +60,7 @@ The stack grows downwards, so the shellcode is built backwards, last four bytes 
 
 The decoded bytes have to appear where the processor is about to arrive. Before decoding starts, the 19 bytes at offset 792 move the stack pointer forward, again with printable instructions only:
 
-```nasm
+```asm
 push esp
 pop  eax
 sub  eax, 0x54545454

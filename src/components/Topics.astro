@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { getPosts, groupByTag } from '../lib/posts';
+
+interface Props {
+  /** Slug of the topic being shown, if any. */
+  current?: string;
+}
+const { current } = Astro.props;
+const posts = await getPosts();
+const icons: Record<string, string> = { windows: 'monitor', 'exploit-development': 'bug', 'privilege-escalation': 'crown' };
+---
+<ul aria-label="Filter by topic">
+  <li><a href="/blog/" aria-current={current ? undefined : 'page'}><Icon name="list" size={19} />All posts<b>{posts.length}</b></a></li>
+  {groupByTag(posts).map((tag) => (
+    <li><a href={`/tags/${tag.slug}/`} aria-current={tag.slug === current ? 'page' : undefined}><Icon name={icons[tag.slug] ?? 'hash'} size={19} />{tag.label}<b>{tag.posts.length}</b></a></li>
+  ))}
+  <li><a href="/rss.xml"><Icon name="brand-rss" size={17} />RSS</a></li>
+</ul>
+
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  a { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 1.05rem; font-weight: 500; color: var(--text); text-decoration: none; background: rgb(12 9 10 / 0.75); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s, background-color 0.2s; }
+  a :global(.icon) { color: var(--accent); }
+  a:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  a[aria-current] { color: #fff; background: var(--fill); box-shadow: none; }
+  a[aria-current] :global(.icon) { color: #fff; }
+  b { font-weight: 500; opacity: 0.65; }
+</style>

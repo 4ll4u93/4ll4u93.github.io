@@ -1,0 +1,24 @@
+---
+import Topics from './Topics.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  current?: string;
+}
+const { title, text, current } = Astro.props;
+---
+<header class="top night">
+  <div class="wrap">
+    <h1>{title}</h1>
+    <p class="lede">{text}</p>
+    <Topics current={current} />
+  </div>
+</header>
+
+<style>
+  .top { padding-block: 9.5rem 3rem; color: var(--text); background: linear-gradient(to top, var(--bg), rgb(var(--shade) / 0.6) 65%, rgb(var(--shade) / 0.4)), url('/city-red.webp') 50% 38% / cover var(--bg); }
+  h1 { font-size: clamp(3.4rem, 7.6vw, 7.2rem); font-weight: 560; letter-spacing: -0.05em; margin-left: -0.04em; }
+  .lede { margin-block: 1.1rem 2.25rem; font-size: 1.25rem; color: color-mix(in srgb, var(--text) 82%, transparent); }
+  @media (max-width: 42rem) { .top { padding-top: 8rem; } }
+</style>

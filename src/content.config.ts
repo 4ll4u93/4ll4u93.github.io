@@ -11,6 +11,8 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** The finding this post explains, as listed in ADVISORIES. */
+    cve: z.string().optional(),
     /** Repeated as the texture on the post's card. */
     motif: z.string().default('0x90 '),
   }),

@@ -1,19 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
+import PostPanels from '../../components/PostPanels.astro';
+import PostsTop from '../../components/PostsTop.astro';
 import { getPosts, groupByTag } from '../../lib/posts';
 
 export async function getStaticPaths() {
   return groupByTag(await getPosts()).map((tag) => ({ params: { tag: tag.slug }, props: tag }));
 }
-const { label, posts } = Astro.props;
+const { label, posts, slug } = Astro.props;
 ---
 <Base title={`Posts about ${label}`} description={`All posts about ${label}.`}>
-  <h1>{label}</h1>
-  <p class="lede">{posts.length} {posts.length === 1 ? 'post' : 'posts'}. <a href="/blog/">See all topics</a></p>
-  <div class="list"><PostList posts={posts} /></div>
+  <PostsTop slot="opening" title={label} text={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'} on this topic.`} current={slug} />
+  <PostPanels posts={posts} />
 </Base>
-
-<style>
-  .list { margin-top: 2.5rem; }
-</style>

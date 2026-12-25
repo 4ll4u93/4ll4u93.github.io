@@ -1,113 +1,200 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import Icon from '../../components/Icon.astro';
+import PostArt from '../../components/PostArt.astro';
+import PostPanels from '../../components/PostPanels.astro';
 import { formatDate, getPosts, readingMinutes, slugify, type Post } from '../../lib/posts';
+import { ADVISORIES, CERTIFICATES, SITE } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post, i) => ({
+  return posts.map((post) => ({
     params: { id: post.id },
-    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    // The most recent other post, to read next.
+    props: { post, next: posts.filter((other) => other.id !== post.id).slice(0, 1) },
   }));
 }
 
 interface Props {
   post: Post;
-  newer?: Post;
-  older?: Post;
+  next: Post[];
 }
-const { post, newer, older } = Astro.props;
+const { post, next } = Astro.props;
 const { title, description, date, updated, tags, draft } = post.data;
 const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const toc = headings.filter((h) => h.depth === 2);
+const found = ADVISORIES.find((item) => item.id === post.data.cve);
+const lead = CERTIFICATES.filter((cert) => ['osce3', 'osep', 'oswe', 'osed'].includes(cert.id));
 ---
 <Base title={title} description={description} published={date} updated={updated} noindex={draft}>
-  <div class="progress" aria-hidden="true"></div>
-  <article>
-    <header>
-      <h1>{title}</h1>
-      <p class="lede">{description}</p>
-      <p class="meta">
-        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-        <span>{readingMinutes(post.body)} min read</span>
-        {updated && <span>Updated {formatDate(updated)}</span>}
-      </p>
-    </header>
-
-    <div class:list={['body', { 'has-toc': toc.length > 2 }]}>
-      {toc.length > 2 && (
-        <nav class="toc" aria-label="Table of contents">
-          <p>In this post</p>
-          <ul>
-            {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
-          </ul>
-        </nav>
-      )}
-      <div class="prose"><Content /></div>
+  <div class="progress" slot="opening" aria-hidden="true"></div>
+  <header slot="opening" class="top night">
+    <div class="wrap">
+      <div>
+        <a class="back" href="/blog/"><Icon name="arrow-left" size={18} />All posts</a>
+        <h1>{title}</h1>
+        <p class="lede">{description}</p>
+        <ul class="meta">
+          <li><Icon name="calendar-days" size={18} /><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></li>
+          <li><Icon name="clock" size={18} />{readingMinutes(post.body)} min read</li>
+          {updated && <li><Icon name="rotate-ccw" size={18} />Updated {formatDate(updated)}</li>}
+          {tags.map((tag) => <li><a href={`/tags/${slugify(tag)}/`}><Icon name="hash" size={17} />{tag}</a></li>)}
+        </ul>
+      </div>
+      <div class="art"><PostArt id={post.id} motif={post.data.motif} /></div>
     </div>
+  </header>
 
-    <footer>
-      {tags.length > 0 && (
-        <ul class="links" aria-label="Topics">
-          {tags.map((tag) => <li><a href={`/tags/${slugify(tag)}/`}>{tag}</a></li>)}
+  <article>
+    <div>
+      <div class="stick">
+        {found && (
+          <a class="score night" href={`/projects/#${found.id.toLowerCase()}`}>
+            <b>{found.score.toFixed(1)}</b>
+            <span>{found.id}<br />{found.severity}, {found.weakness}</span>
+          </a>
+        )}
+        {toc.length > 2 && (
+          <nav class="toc" aria-label="Table of contents">
+            <p>In this post</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+      </div>
+    </div>
+    <div>
+      <div class="prose"><Content /></div>
+      {found?.links && (
+        <ul class="proof" aria-label="Sources">
+          <li><a class="button" href={found.url}><Icon name="shield-alert" size={18} />NVD entry</a></li>
+          {found.links.filter((link) => link.label !== 'Write-up').map((link) => <li><a class="button" href={link.url}><Icon name={link.label === 'Exploit' ? 'code' : 'award'} size={18} />{link.label}</a></li>)}
         </ul>
       )}
-      {(newer || older) && (
-        <nav class="siblings" aria-label="Other posts">
-          {older && <a href={`/blog/${older.id}/`}><span>Older</span>{older.data.title}</a>}
-          {newer && <a class="newer" href={`/blog/${newer.id}/`}><span>Newer</span>{newer.data.title}</a>}
-        </nav>
-      )}
-    </footer>
+      <div class="author night" data-spot>
+        <div><p class="muted">Written by</p><h2><a href="/about/">{SITE.name}</a></h2><p>{SITE.role}</p></div>
+        <ul>{lead.map((cert) => <li><Badge cert={cert} /></li>)}</ul>
+      </div>
+    </div>
   </article>
+
+  {next.length > 0 && (
+    <section class="next">
+      <h2>Read next</h2>
+      <PostPanels posts={next} />
+    </section>
+  )}
 </Base>
 
 <script>
+  const icons = { copy: 'Copy', done: 'Copied', fail: 'Copy failed' };
+  const names: Record<string, string> = { asm: 'Assembly', plaintext: 'Text', powershell: 'PowerShell', text: 'Text', bash: 'Shell', python: 'Python', c: 'C' };
   for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
     const box = document.createElement('div');
     box.className = 'code';
     pre.replaceWith(box);
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const label = document.createElement('span');
+    const language = pre.dataset.language ?? 'text';
+    label.textContent = names[language] ?? language;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy';
-    button.textContent = 'Copy';
+    button.textContent = icons.copy;
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        button.textContent = 'Copied';
+        button.textContent = icons.done;
       } catch {
-        button.textContent = 'Copy failed';
+        button.textContent = icons.fail;
       }
-      setTimeout(() => (button.textContent = 'Copy'), 1500);
+      setTimeout(() => (button.textContent = icons.copy), 1500);
     });
-    box.append(pre, button);
+    bar.append(label, button);
+    box.append(bar, pre);
   }
+
+  // Mark the part being read.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.hash.slice(1), a]));
+  const reading = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(target.id)?.setAttribute('aria-current', 'true');
+      }
+    },
+    { rootMargin: '0px 0px -72%' },
+  );
+  document.querySelectorAll('.prose h2').forEach((heading) => reading.observe(heading));
 </script>
 
 <style>
-  .progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-  @supports (animation-timeline: scroll()) {
-    .progress { animation: read linear both; animation-timeline: scroll(root); }
-  }
-  @keyframes read { to { transform: scaleX(1); } }
-  header { max-width: 52rem; }
-  .meta { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
-  .body { margin-top: 3rem; }
-  .toc { font-size: 0.95rem; margin-bottom: 2.5rem; padding: 1rem 1.2rem; background: var(--surface); border-radius: 3px; max-width: var(--measure); }
+  .progress { position: fixed; inset: 0 0 auto; z-index: 5; height: 4px; background: var(--accent); box-shadow: 0 0 16px rgb(var(--glow) / 0.9); transform: scaleX(0); transform-origin: left; }
+  @supports (animation-timeline: scroll()) { .progress { animation: read-through linear both; animation-timeline: scroll(root); } }
+  @keyframes read-through { to { transform: scaleX(1); } }
+
+  .top { padding-block: 8.5rem 4rem; color: var(--text); background: radial-gradient(60rem 30rem at 85% 0, rgb(var(--glow) / 0.2), transparent 70%), var(--bg); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 2.5rem 4rem; }
+  .back { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; font-weight: 500; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--text); }
+  h1 { font-size: clamp(2.3rem, 4.5vw, 4.1rem); font-weight: 580; line-height: 1.02; letter-spacing: -0.05em; }
+  .top .lede { margin-top: 1.25rem; font-size: 1.2rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 1.75rem 0 0; padding: 0; list-style: none; color: var(--muted); }
+  .meta li, .meta a { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .meta a { gap: 0.35rem; color: var(--text); }
+  .meta :global(.icon) { color: var(--accent); }
+  .art { height: 25rem; box-shadow: 0 0 0 1px rgb(var(--glow) / 0.45), 0 0 90px -30px rgb(var(--glow) / 0.9); }
+
+  article { display: grid; grid-template-columns: 17rem minmax(0, 48rem); justify-content: center; gap: 5rem; margin-top: 2.5rem; }
+  .stick { position: sticky; top: 2rem; }
+  .score { display: flex; align-items: center; gap: 1rem; padding: 1.15rem; line-height: 1.4; color: var(--muted); text-decoration: none; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.45); }
+  .score:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .score b { font-size: 2.6rem; font-weight: 600; line-height: 1; letter-spacing: -0.05em; color: var(--accent); }
+  .score span { font-size: 0.95rem; }
+  .score span::first-line { font-weight: 600; color: var(--text); }
+  .toc { margin-top: 1.75rem; }
   .toc p { font-weight: 600; }
-  .toc ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
-  .toc li { padding-block: 0.2rem; line-height: 1.5; }
-  .toc .d3 { padding-left: 1rem; }
-  .toc a { color: var(--muted); text-decoration: none; }
-  .toc a:hover { color: var(--accent); text-decoration: underline; }
-  @media (min-width: 60rem) {
-    .has-toc { display: grid; grid-template-columns: minmax(0, var(--measure)) 14rem; justify-content: space-between; }
-    .toc { grid-column: 2; grid-row: 1; position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow-y: auto; margin: 0; padding: 0; background: none; }
-    .has-toc .prose { grid-column: 1; grid-row: 1; }
+  .toc ol { margin: 0.6rem 0 0; padding: 0; list-style: none; border-left: 2px solid var(--line); }
+  .toc a { display: block; margin-left: -2px; padding: 0.4rem 0 0.4rem 1.1rem; line-height: 1.35; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .toc a:hover, .toc a[aria-current] { color: var(--text); }
+  .toc a[aria-current] { font-weight: 600; border-color: var(--accent); }
+
+  .prose { max-width: none; font-size: 1.12rem; line-height: 1.72; }
+  .prose :global(> p:first-child) { font-size: 1.32rem; line-height: 1.55; letter-spacing: -0.01em; }
+  .prose :global(h2) { font-size: 2.15rem; line-height: 1.12; letter-spacing: -0.04em; scroll-margin-top: 2rem; }
+  .prose :global(> * + h2) { margin-top: 3.75rem; }
+  .prose :global(li::marker) { font-weight: 600; color: var(--accent); }
+  .prose :global(table) { font-size: 1rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .prose :global(:is(th, td)) { padding: 0.75rem 1.25rem; }
+  @media (min-width: 42rem) { .prose :global(table) { display: table; width: 100%; } }
+  .prose :global(thead) { background: var(--raised); }
+  .prose :global(tr:last-child td) { border-bottom: 0; }
+  .prose :global(:not(pre) > code) { color: light-dark(#a31220, #ff8f95); border-radius: 0; }
+  .prose :global(.code) { background: light-dark(#fff, #0c090a); box-shadow: inset 0 0 0 1px var(--line); }
+  .prose :global(.code .astro-code) { padding: 1.2rem 1.35rem; font-size: 1rem; background: none; border: 0; }
+  .prose :global(.bar) { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.6rem 0.5rem 1.35rem; font-size: 0.95rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .prose :global(.copy) { position: static; opacity: 1; padding: 0.35rem 0.85rem; font-size: 0.95rem; border-radius: 0; }
+
+  .proof { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+  .author { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding: 1.75rem 2rem; color: var(--text); background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .author h2 { font-size: 1.6rem; letter-spacing: -0.035em; }
+  .author a { color: inherit; text-decoration: none; }
+  .author a:hover { color: var(--accent); }
+  .author h2 + p { color: var(--accent); }
+  .author ul { display: flex; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .author li { width: 3.7rem; height: 3.7rem; }
+  .next { margin-top: 5.5rem; }
+  .next h2 { margin-bottom: 2rem; }
+
+  @media (max-width: 72rem) { article { grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; } }
+  @media (max-width: 62rem) {
+    .top .wrap, article { grid-template-columns: minmax(0, 1fr); }
+    .art { height: clamp(15rem, 48vw, 25rem); }
+    .stick { position: static; }
+    .score { display: inline-flex; }
   }
-  footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: var(--measure); }
-  .siblings { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-  .siblings span { display: block; color: var(--muted); font-size: 0.95rem; }
-  .siblings a { text-decoration: none; }
-  .siblings a:hover { text-decoration: underline; }
+  @media (max-width: 42rem) { .top { padding-block: 7.5rem 2.5rem; } .prose { font-size: 1.06rem; } .prose :global(> p:first-child) { font-size: 1.18rem; } .prose :global(h2) { font-size: 1.7rem; } }
 </style>
