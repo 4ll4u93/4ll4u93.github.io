@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Advisories from '../components/Advisories.astro';
 import Capabilities from '../components/Capabilities.astro';
+import CertificateClimb from '../components/CertificateClimb.astro';
 import Icon from '../components/Icon.astro';
-import CertificateGrid from '../components/CertificateGrid.astro';
-import { EDUCATION, EXPERIENCE, HONORS, SITE } from '../site';
+import IdCard from '../components/IdCard.astro';
+import Recognition from '../components/Recognition.astro';
+import { ADVISORIES, CERTIFICATES, EDUCATION, EXPERIENCE, SITE, TEAM } from '../site';
 
 const sections = [
   ['experience', 'Experience', 'briefcase'],
@@ -13,99 +15,108 @@ const sections = [
   ['research', 'Research', 'bug'],
   ['education', 'Education', 'graduation-cap'],
 ];
+const facts = [
+  ['9+', 'years in offensive security'],
+  [String(CERTIFICATES.length), 'certifications earned'],
+  [String(ADVISORIES.length), 'published CVEs'],
+  ['~25', `specialists led at ${TEAM.name}`],
+];
+const reach = [
+  ['mail', 'Email', `mailto:${SITE.email}`],
+  ['phone', SITE.phone, `tel:${SITE.phone.replaceAll(' ', '')}`],
+  ['brand-telegram', 'Telegram', `https://t.me/${SITE.telegram}`],
+  ['brand-linkedin', 'LinkedIn', SITE.linkedin],
+  ['brand-github', 'GitHub', `https://github.com/${SITE.githubUsername}`],
+];
 ---
 <Base title={SITE.name} description={`${SITE.name}, ${SITE.role}. Experience, certifications, skills and published research.`}>
   <header slot="opening" class="top night">
     <div class="wrap">
-      <h1>{SITE.name}</h1>
-      <p class="role">{SITE.role}</p>
       <div class="split">
-        <div class="about">{SITE.about.map((paragraph) => <p>{paragraph}</p>)}</div>
         <div>
-          <dl>
-            <div><dt><Icon name="map-pin" size={18} />Location</dt><dd>{SITE.location}</dd></div>
-            <div><dt><Icon name="users" size={18} />Leads</dt><dd>About 25 specialists at 4ll4u</dd></div>
-            <div><dt><Icon name="award" size={18} />Credentials</dt><dd>OSCE³, OSCP+, CREST CRT, CISSP</dd></div>
-            {SITE.email && <div><dt><Icon name="mail" size={18} />Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>}
-            {SITE.phone && <div><dt><Icon name="phone" size={18} />Phone</dt><dd><a href={`tel:${SITE.phone.replaceAll(' ', '')}`}>{SITE.phone}</a></dd></div>}
-            {SITE.telegram && <div><dt><Icon name="brand-telegram" size={18} />Telegram</dt><dd><a href={`https://t.me/${SITE.telegram}`}>@{SITE.telegram}</a></dd></div>}
-            <div><dt><Icon name="brand-github" size={18} />GitHub</dt><dd><a href={`https://github.com/${SITE.githubUsername}`}>{SITE.githubUsername}</a></dd></div>
-            {SITE.linkedin && <div><dt><Icon name="brand-linkedin" size={18} />LinkedIn</dt><dd><a href={SITE.linkedin}>Profile</a></dd></div>}
-          </dl>
-          <button type="button" class="button no-print" id="print"><Icon name="file-text" size={19} />Print or save as PDF</button>
+          <h1>{SITE.name}</h1>
+          <p class="role">{SITE.role}<span><Icon name="map-pin" size={18} />{SITE.location}</span></p>
+          <div class="about">{SITE.about.map((paragraph) => <p>{paragraph}</p>)}</div>
+          <ul class="reach no-print">
+            {reach.map(([icon, label, href], i) => <li><a class:list={['button', { primary: i === 0 }]} href={href}><Icon name={icon} size={19} />{label}</a></li>)}
+          </ul>
+          <p class="print-only">{SITE.email}, {SITE.phone}, {SITE.url}, {SITE.linkedin}</p>
         </div>
+        <IdCard />
       </div>
+      <dl class="facts">{facts.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     </div>
   </header>
 
-  <div class="layout">
-    <nav class="side no-print" aria-label="On this page">
-      <ul>
-        {sections.map(([id, label, icon]) => <li><a href={`#${id}`}><Icon name={icon} size={18} />{label}</a></li>)}
-      </ul>
-    </nav>
-
-    <div class="content">
-      <section id="experience">
-        <h2>Experience</h2>
-        <ol class="rows">
-          {EXPERIENCE.map((job) => (
-            <li class="rise">
-              <p class="period">{job.period}</p>
-              <div>
-                <h3>{job.role}</h3>
-                <p class="company">{job.company}</p>
-                <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="certifications">
-        <h2>Certifications</h2>
-        <CertificateGrid />
-      </section>
-
-      <section id="skills">
-        <h2>Skills</h2>
-        <Capabilities />
-      </section>
-
-      <section id="research">
-        <h2>Research and recognition</h2>
-        <Advisories />
-        <ul class="honors">
-          {HONORS.map(({ title, url }) => <li>{url ? <a href={url}>{title}</a> : title}</li>)}
-        </ul>
-      </section>
-
-      <section id="education">
-        <h2>Education</h2>
-        <ol class="rows">
-          {EDUCATION.map(({ period, school, major }) => (
-            <li>
-              <p class="period">{period}</p>
-              <div><h3>{school}</h3><p class="company">{major}</p></div>
-            </li>
-          ))}
-        </ol>
-      </section>
+  <nav class="jump no-print" aria-label="On this page">
+    <div class="wrap">
+      <ul>{sections.map(([id, label, icon]) => <li><a href={`#${id}`}><Icon name={icon} size={18} />{label}</a></li>)}</ul>
+      <button type="button" id="print"><Icon name="file-text" size={18} />Save as PDF</button>
     </div>
+  </nav>
+
+  <div class="content">
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="route">
+        {EXPERIENCE.map((job) => (
+          <li>
+            <span class="stop night">{job.logo ? <img src={`/logos/${job.logo}`} alt="" loading="lazy" /> : <b>{job.company}</b>}</span>
+            <div>
+              <p class="period">{job.period}{job.period.endsWith('present') && <span>Now</span>}</p>
+              <h3>{job.role}</h3>
+              <p class="company">{job.company}</p>
+            </div>
+            <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <CertificateClimb />
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <Capabilities />
+    </section>
+
+    <section id="research">
+      <h2>Research and recognition</h2>
+      <Advisories />
+      <Recognition />
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="schools">
+        {EDUCATION.map(({ period, school, major }) => <li data-spot><Icon name="graduation-cap" size={34} /><div><h3>{school}</h3><p>{major}</p><p class="period">{period}</p></div></li>)}
+      </ul>
+    </section>
+
+    <aside class="hire night no-print" data-spot>
+      <h2>Put the team on your side</h2>
+      <div class="buttons"><a class="button primary" href="/services/">See services <Icon name="arrow-right" size={19} /></a><a class="button" href="/contact/">Get in touch</a></div>
+    </aside>
   </div>
 </Base>
 
 <script>
   document.getElementById('print')?.addEventListener('click', () => print());
 
-  // Mark the section being read in the side list.
-  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.side a')].map((a) => [a.hash.slice(1), a]));
+  // Mark the section being read in the bar.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.jump a')].map((a) => [a.hash.slice(1), a]));
   const reading = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         links.forEach((a) => a.removeAttribute('aria-current'));
-        links.get(target.id)?.setAttribute('aria-current', 'true');
+        const link = links.get(target.id);
+        link?.setAttribute('aria-current', 'true');
+        // On a phone the bar scrolls sideways; keep the current name in view.
+        if (link) link.closest('ul')!.scrollTo({ left: link.offsetLeft - 24, behavior: 'smooth' });
       }
     },
     { rootMargin: '-25% 0px -70%' },
@@ -114,64 +125,102 @@ const sections = [
 </script>
 
 <style>
-  .top { position: relative; padding-block: clamp(11rem, 24vw, 19rem) 4.5rem; background: linear-gradient(to top, var(--bg) 26%, rgb(var(--shade) / 0.72) 58%, rgb(var(--shade) / 0.35)), url('/city-red.webp') 50% 22% / cover var(--bg); color: var(--text); }
-  h1 { font-size: clamp(2.9rem, 7.4vw, 7.2rem); font-weight: 560; letter-spacing: -0.05em; margin-left: -0.04em; }
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2.5rem 6rem; align-items: start; margin-top: 2.75rem; }
-  .role { margin-top: 0.9rem; font-size: 1.35rem; color: var(--accent); }
-  .about { max-width: var(--measure); font-size: 1.12rem; }
-  .about p + p { margin-top: 1rem; }
-  dl { margin: 0 0 1.5rem; border-top: 1px solid var(--line); }
-  dl div { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); padding-block: 0.7rem; border-bottom: 1px solid var(--line); }
-  dt { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); }
-  dd { margin: 0; overflow-wrap: anywhere; }
+  .top { position: relative; padding-block: 8.5rem 0; background: linear-gradient(to top, var(--bg) 12%, rgb(var(--shade) / 0.8) 50%, rgb(var(--shade) / 0.45)), url('/city-red.webp') 50% 22% / cover var(--bg); color: var(--text); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2.5rem 4.5rem; align-items: center; }
+  h1 { font-size: clamp(2.9rem, 6.3vw, 6rem); font-weight: 560; letter-spacing: -0.05em; margin-left: -0.04em; }
+  .role { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.5rem; margin-top: 0.9rem; font-size: 1.35rem; font-weight: 500; color: var(--accent); }
+  .role span { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 1.05rem; font-weight: 400; color: var(--muted); }
+  .about { max-width: 46rem; margin-top: 1.75rem; color: color-mix(in srgb, var(--text) 86%, transparent); }
+  .about p + p { margin-top: 0.8rem; }
+  .reach { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+  .reach .button { padding: 0.65rem 1.1rem; }
+  .print-only { display: none; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 3rem 0 0; border-top: 1px solid var(--line); }
+  .facts div { display: flex; align-items: center; gap: 1rem; padding: 1.4rem 1.25rem; }
+  .facts div:first-child { padding-left: 0; }
+  .facts div + div { border-left: 1px solid var(--line); }
+  dd { order: -1; margin: 0; font-size: 3rem; font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+  dt { line-height: 1.35; color: var(--muted); }
 
-  .layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 3rem; margin-top: 3rem; }
-  .side ul { position: sticky; top: 2rem; margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
-  .side a { display: flex; align-items: center; gap: 0.65rem; margin-left: -1px; padding: 0.35rem 0 0.35rem 1rem; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
-  .side a:hover, .side a[aria-current] { color: var(--text); }
-  .side a[aria-current] { border-color: var(--accent); }
+  .jump { position: sticky; top: 0; z-index: 2; margin: -2.5rem calc(50% - 50vw) 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); border-block: 1px solid var(--line); }
+  .jump .wrap { display: flex; justify-content: space-between; gap: 1.5rem; }
+  .jump ul { display: flex; gap: 2.1rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .jump a, .jump button { display: flex; align-items: center; gap: 0.55rem; padding: 1rem 0; font: 500 1rem/1.4 var(--sans); white-space: nowrap; color: var(--muted); text-decoration: none; background: none; border: 0; cursor: pointer; transition: color 0.2s; }
+  .jump a:hover, .jump button:hover, .jump a[aria-current] { color: var(--text); }
+  .jump a[aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
+  .jump a[aria-current] :global(.icon) { color: var(--accent); }
 
-  section + section { margin-top: 7rem; }
-  h2 { margin-bottom: 1.75rem; }
-  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .rows > li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.4rem 2rem; padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
-  .period { color: var(--muted); }
-  .company { margin-top: 0.1rem; color: var(--accent); font-weight: 500; }
-  .rows ul { list-style: disc; margin: 0.8rem 0 0; padding-left: 1.1rem; max-width: var(--measure); }
-  .rows ul li + li { margin-top: 0.3rem; }
-  .rows ul li::marker { color: var(--muted); }
-  .rows .items { display: flex; flex-wrap: wrap; gap: 0.25rem 1.6rem; padding: 0; list-style: none; font-weight: 500; }
-  .rows .items li + li { margin: 0; }
-  .honors { margin: 2rem 0 0; padding-left: 1.1rem; }
-  .honors li + li { margin-top: 0.4rem; }
+  section { margin-top: 5.5rem; scroll-margin-top: 5.5rem; }
+  h2 { margin-bottom: 2.25rem; }
+  .route { margin: 0; padding: 0; list-style: none; }
+  .route > li { position: relative; display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 2.25rem; padding-bottom: 3.25rem; }
+  .route > li:last-child { padding-bottom: 0; }
+  /* The road between two stops, and the part already travelled. */
+  .route > li:not(:last-child)::before, .route > li:not(:last-child)::after { content: ''; position: absolute; left: 2.5rem; top: 5rem; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--line); }
+  .route > li:not(:last-child)::after { background: linear-gradient(var(--accent), var(--fill)); box-shadow: 0 0 14px rgb(var(--glow) / 0.8); transform-origin: top; }
+  .stop { position: relative; z-index: 1; display: grid; place-items: center; width: 5rem; height: 5rem; padding: 0.8rem; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.5), 0 0 34px -10px rgb(var(--glow) / 0.8); color: var(--text); }
+  .stop img { max-height: 3rem; }
+  .stop b { font: 700 1.15rem/1 var(--mono); letter-spacing: -0.05em; }
+  .period { display: flex; align-items: center; gap: 0.7rem; color: var(--muted); }
+  .period span { padding: 0.1rem 0.55rem; font-size: 0.85rem; font-weight: 600; color: var(--on-fill); background: var(--fill); }
+  .route h3 { margin-top: 0.3rem; font-size: 1.65rem; line-height: 1.15; letter-spacing: -0.035em; }
+  .company { margin-top: 0.3rem; font-size: 1.1rem; font-weight: 500; color: var(--accent); }
+  .route ul { margin: 0.15rem 0 0; padding: 0; list-style: none; }
+  .route ul li { position: relative; padding-left: 1.5rem; }
+  .route ul li + li { margin-top: 0.55rem; }
+  .route ul li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
+
+  .schools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .schools li { display: flex; gap: 1.25rem; padding: 1.75rem; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .schools :global(.icon) { flex: none; color: var(--accent); }
+  .schools h3 { font-size: 1.35rem; letter-spacing: -0.025em; }
+  .hire { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 5.5rem; padding: 2.75rem; color: var(--text); background-color: var(--surface); box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.5), 0 0 80px -30px rgb(var(--glow) / 0.8); }
+  .hire h2 { margin: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .route > li:not(:last-child)::after { animation: travel linear both; animation-timeline: view(); animation-range: cover 28% cover 62%; }
+    }
+  }
+  @keyframes travel { from { transform: scaleY(0); } }
 
   @media (max-width: 62rem) {
     .split { grid-template-columns: minmax(0, 1fr); }
-    .layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; margin-top: 0; }
-    .side { position: sticky; top: 0; z-index: 1; margin-inline: -1.5rem; background: var(--bg); border-block: 1px solid var(--line); }
-    .side ul { position: static; display: flex; gap: 1.5rem; padding-inline: 1.5rem; border: 0; overflow-x: auto; scrollbar-width: none; }
-    .side a { margin: 0; padding: 0.8rem 0; white-space: nowrap; border-left: 0; }
-    .side a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
-    section { scroll-margin-top: 4.5rem; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts div, .facts div:first-child { padding: 1.1rem 1rem 1.1rem 0; }
+    .facts div + div { border-left: 0; }
+    .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .route > li { grid-template-columns: 5rem minmax(0, 1fr); }
+    .route ul { grid-column: 2; margin-top: 1rem; }
+    #print { display: none; }
   }
   @media (max-width: 42rem) {
-    .top { padding-top: 13rem; background: linear-gradient(to top, var(--bg) 6%, rgb(var(--shade) / 0.25) 60%, rgb(var(--shade) / 0.45)) 0 0 / 100% 21rem no-repeat, url('/city-red.webp') 62% 0 / auto 21rem no-repeat var(--bg); }
+    .top { padding-top: 8rem; }
+    .facts div { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    dd { font-size: 2.4rem; }
+    .route > li { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0 1.1rem; }
+    .route > li:not(:last-child)::before, .route > li:not(:last-child)::after { left: 1.75rem; top: 3.5rem; }
+    .stop { width: 3.5rem; height: 3.5rem; padding: 0.55rem; }
+    .stop b { font-size: 0.85rem; }
+    .route h3 { font-size: 1.35rem; }
+    .schools { grid-template-columns: minmax(0, 1fr); }
+    .hire { padding: 1.75rem 1.5rem; }
   }
-  @media (max-width: 42rem) { .rows > li { grid-template-columns: minmax(0, 1fr); } }
   @media print {
-    .top { padding: 0; background: none; --text: #11171a; --muted: #55626a; --line: #d5dadc; --accent: #08704a; }
+    .top { padding: 0; background: none; --text: #11171a; --muted: #55626a; --line: #d5dadc; --accent: #b01422; }
     h1 { font-size: 3rem; }
-    .split { grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; margin-top: 1.25rem; }
-    .about { font-size: 1rem; }
-    .layout { display: block; margin-top: 1.5rem; }
-    section + section { margin-top: 2rem; }
-    h2 { margin-bottom: 1rem; }
-    .rows > li { padding-block: 1rem; }
-    .rows > li { break-inside: avoid; }
-    #skills :global(.cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-    #skills :global(.cards > li) { padding: 1rem; break-inside: avoid; }
-    #skills :global(.tile) { display: none; }
-    .content :global(.open) { display: none; }
-    #research { break-before: page; }
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .about { max-width: none; margin-top: 0.75rem; color: var(--text); }
+    .print-only { display: block; margin-top: 0.75rem; }
+    .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1rem; } .facts div, .facts div:nth-child(n + 3) { flex-direction: row; align-items: center; gap: 0.6rem; padding: 0.6rem 0.5rem 0.6rem 0; border-top: 0; } dd { font-size: 1.6rem; }
+    section { margin-top: 1.4rem; }
+    h2 { margin-bottom: 0.6rem; font-size: 1.7rem; }
+    .route > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); padding-bottom: 0.8rem; break-inside: avoid; }
+    .route ul li + li { margin-top: 0.25rem; }
+    .stop, .route > li::before, .route > li::after { display: none !important; }
+    .route h3 { font-size: 1.15rem; }
+    .schools li { padding: 0.6rem; break-inside: avoid; } .schools h3 { font-size: 1.1rem; }
+    .schools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    h2 { break-after: avoid; }
   }
 </style>

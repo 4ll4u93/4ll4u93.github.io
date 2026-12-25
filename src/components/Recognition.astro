@@ -10,4 +10,5 @@ import { HONORS } from '../site';
   ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
   li { display: flex; align-items: center; gap: 1.1rem; padding: 1.5rem 1.75rem; font-size: 1.1rem; font-weight: 560; line-height: 1.35; background: var(--surface); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line); }
   li :global(.icon) { flex: none; color: var(--accent); }
+  @media print { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; } li { padding: 0.6rem; font-size: 1rem; break-inside: avoid; } }
 </style>

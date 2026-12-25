@@ -1,0 +1,62 @@
+---
+// An access card on a strap. Decoration: everything on it is said in text beside it.
+import Badge from './Badge.astro';
+import { CERTIFICATES, SITE, TEAM } from '../site';
+
+const get = (id: string) => CERTIFICATES.find((cert) => cert.id === id)!;
+const bars = Array.from({ length: 46 }, (_, i) => 1 + ((i * 7 + (i % 5) * 3) % 4));
+---
+<div class="hang" data-tilt aria-hidden="true">
+  <div class="strap"><span>{`${TEAM.name}  `.repeat(6)}</span></div>
+  <div class="clip"></div>
+  <div class="card">
+    <div class="head"><b>{TEAM.name}</b><i class="chip"></i></div>
+    <div class="seal"><Badge cert={get('osce3')} /></div>
+    <p class="who">{SITE.name}</p>
+    <p class="post">Founder and Head</p>
+    <div class="row">{['osep', 'oswe', 'osed', 'oscp', 'crest-crt'].map((id) => <span><Badge cert={get(id)} /></span>)}</div>
+    <div class="bars">{bars.map((width) => <i style={`flex-grow:${width}`} />)}</div>
+    <div class="shine"></div>
+  </div>
+</div>
+
+<script>
+  const hang = document.querySelector<HTMLElement>('[data-tilt]');
+  if (hang && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    addEventListener('pointermove', ({ clientX, clientY }) => {
+      const box = hang.getBoundingClientRect();
+      if (box.bottom < 0) return;
+      const x = (clientX - box.left - box.width / 2) / innerWidth;
+      const y = (clientY - box.top - box.height / 2) / innerHeight;
+      hang.style.setProperty('--ry', `${(x * 34).toFixed(2)}deg`);
+      hang.style.setProperty('--rx', `${(y * -24).toFixed(2)}deg`);
+      hang.style.setProperty('--sx', `${(50 + x * 130).toFixed(1)}%`);
+      hang.style.setProperty('--sy', `${(40 + y * 130).toFixed(1)}%`);
+    });
+  }
+</script>
+
+<style>
+  .hang { position: relative; width: 20.5rem; margin-inline: auto; perspective: 70rem; transform-origin: 50% -16rem; }
+  .strap { position: absolute; left: 50%; bottom: calc(100% + 0.9rem); width: 2.3rem; height: 6rem; margin-left: -1.15rem; overflow: hidden; background: linear-gradient(90deg, #6d0f18, var(--fill) 45%, #7d111c); mask-image: linear-gradient(to top, #000 25%, transparent 88%); }
+  .strap span { position: absolute; left: 50%; top: 0; writing-mode: vertical-rl; translate: -50% 0; font: 700 1rem/1 var(--mono); white-space: pre; color: rgb(255 255 255 / 0.75); }
+  .clip { position: absolute; left: 50%; bottom: calc(100% - 0.8rem); z-index: 1; width: 1.5rem; height: 2.3rem; margin-left: -0.75rem; border: 0.28rem solid #a9a3a5; border-radius: 0.8rem; box-shadow: 0 4px 8px rgb(0 0 0 / 0.5); }
+  .card { position: relative; overflow: hidden; padding: 1.5rem 1.6rem 1.35rem; text-align: center; background: radial-gradient(110% 60% at 50% 34%, rgb(var(--glow) / 0.3), transparent 70%), linear-gradient(160deg, #241518, #0d090a 62%); border-radius: 1.1rem; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 40px 70px -25px #000, 0 0 90px -25px rgb(var(--glow) / 0.75); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -9deg)); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .card::before { content: ''; position: absolute; left: 50%; top: 0.75rem; width: 3.6rem; height: 0.55rem; margin-left: -1.8rem; border-radius: 1rem; background: #050404; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-top: 0.9rem; font: 700 1.5rem/1 var(--mono); letter-spacing: -0.05em; }
+  .chip { width: 2.7rem; height: 2rem; border-radius: 0.3rem; background: linear-gradient(90deg, transparent 32%, #6e5a2b 32% 35%, transparent 35% 65%, #6e5a2b 65% 68%, transparent 68%), linear-gradient(transparent 46%, #6e5a2b 46% 52%, transparent 52%), linear-gradient(135deg, #f0d98e, #b8924a); }
+  .seal { width: 10.5rem; height: 10.5rem; margin: 1.1rem auto 0.9rem; filter: drop-shadow(0 0 26px rgb(20 190 180 / 0.35)); }
+  .who { font-size: 1.55rem; font-weight: 620; line-height: 1.1; letter-spacing: -0.035em; }
+  .post { margin-top: 0.3rem; color: var(--accent); }
+  .row { display: flex; justify-content: center; gap: 0.5rem; margin-block: 1.1rem 1.2rem; }
+  .row span { width: 2.9rem; height: 2.9rem; }
+  .bars { display: flex; gap: 2px; height: 1.9rem; opacity: 0.55; }
+  .bars i { background: #fff; }
+  .shine { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(18rem circle at var(--sx, 30%) var(--sy, 10%), rgb(255 255 255 / 0.17), transparent 65%), linear-gradient(115deg, transparent calc(var(--sx, 30%) - 12%), rgb(255 255 255 / 0.07) var(--sx, 30%), transparent calc(var(--sx, 30%) + 12%)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hang { animation: hang-in 1.2s cubic-bezier(0.2, 1.2, 0.3, 1) both, sway 7s 1.2s ease-in-out infinite alternate; }
+  }
+  @keyframes hang-in { from { transform: translateY(-32rem) rotate(7deg); } to { transform: rotate(-1.1deg); } }
+  @keyframes sway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
+  @media print { .hang { display: none; } }
+</style>

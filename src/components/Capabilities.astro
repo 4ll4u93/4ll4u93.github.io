@@ -2,28 +2,27 @@
 import Icon from './Icon.astro';
 import { SKILLS, TOOL_ICONS } from '../site';
 ---
-<ul class="cards">
+<ul class="kit">
   {SKILLS.map(({ group, icon, summary, items }) => (
     <li class="rise" data-spot>
-      <span class="tile"><Icon name={icon} size={28} /></span>
-      <h3>{group}</h3>
-      <p>{summary}</p>
-      <ul class="tools">
-        {items.map((item) => <li><Icon name={TOOL_ICONS[item] ?? 'check'} size={16} />{item}</li>)}
-      </ul>
+      <span class="tile"><Icon name={icon} size={30} /></span>
+      <div><h3>{group}</h3><p>{summary}</p></div>
+      <ul>{items.map((item) => <li><Icon name={TOOL_ICONS[item] ?? 'check'} size={19} />{item}</li>)}</ul>
     </li>
   ))}
 </ul>
 
 <style>
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-  .cards > li { display: flex; flex-direction: column; padding: 2rem; background-color: var(--surface); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.07)); }
-  .tile { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin-bottom: 1.5rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border-radius: 3px; }
-  h3 { font-size: 1.4rem; letter-spacing: -0.025em; }
-  p { margin-block: 0.5rem 1.4rem; color: var(--muted); }
-  .tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: auto 0 0; padding: 0; list-style: none; }
-  .tools li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.65rem; font-size: 0.9rem; line-height: 1.4; background: var(--raised); border-radius: 3px; }
-  .tools :global(.icon) { flex: none; color: var(--accent); }
-  @media (max-width: 64rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 42rem) { .cards { grid-template-columns: minmax(0, 1fr); } .cards > li { padding: 1.5rem; } }
+  .kit { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .kit > li { display: grid; grid-template-columns: 4rem minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 0.5rem 1.5rem; align-items: center; padding: 1.75rem 1rem; border-bottom: 1px solid var(--line); }
+  .tile { display: grid; place-items: center; width: 4rem; height: 4rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); transition: background-color 0.25s, color 0.25s; }
+  .kit > li:hover .tile { color: var(--on-fill); background: var(--fill); }
+  h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.03em; }
+  p { margin-top: 0.3rem; line-height: 1.5; color: var(--muted); }
+  .kit ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .kit ul li { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.9rem; line-height: 1.3; font-weight: 500; background: var(--raised); }
+  .kit ul :global(.icon) { flex: none; color: var(--accent); }
+  @media (max-width: 60rem) { .kit > li { grid-template-columns: 4rem minmax(0, 1fr); } .kit ul { grid-column: 1 / -1; margin-top: 0.75rem; } }
+  @media (max-width: 30rem) { .kit > li { padding-inline: 0; gap: 0.5rem 1rem; } .kit ul li { padding: 0.4rem 0.7rem; font-size: 0.97rem; } }
+  @media print { .kit > li { animation: none; grid-template-columns: 11rem 1fr; padding: 0.45rem 0; break-inside: avoid; } .tile { display: none; } p { display: none; } .kit ul { grid-column: auto; margin: 0; gap: 0.25rem; } .kit ul li { padding: 0.15rem 0.45rem; } h3 { font-size: 1.05rem; } }
 </style>

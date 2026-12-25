@@ -22,6 +22,8 @@ export interface Job {
   period: string;
   role: string;
   company: string;
+  /** Mark in public/logos. Without one the name is set in type. */
+  logo?: string;
   points: string[];
 }
 
@@ -55,6 +57,7 @@ export const EXPERIENCE: Job[] = [
     period: 'Jul 2025 – present',
     role: 'Consultant, Attack Surface Management',
     company: 'National Australia Bank',
+    logo: 'nab.svg',
     points: [
       'Advise on and implement attack surface management.',
       'Run vulnerability assessments and give teams specific steps to fix what they find.',
@@ -75,6 +78,7 @@ export const EXPERIENCE: Job[] = [
     period: 'Jul 2023 – present',
     role: 'Senior Consultant',
     company: 'Veilron Technologies',
+    logo: 'veilron-mark.png',
     points: [
       'Design and lead red team operations against on-premise Active Directory and cloud environments.',
       'Direct web and mobile penetration tests using dynamic analysis and reverse engineering.',
@@ -85,6 +89,7 @@ export const EXPERIENCE: Job[] = [
     period: 'Mar 2021 – Jul 2025',
     role: 'Senior Offensive Security Engineer',
     company: 'National Australia Bank',
+    logo: 'nab.svg',
     points: [
       'Led red teaming, penetration testing and threat modelling.',
       'Assessed cloud security and improved the vulnerability management programme.',
@@ -95,6 +100,7 @@ export const EXPERIENCE: Job[] = [
     period: 'Mar 2017 – Mar 2021',
     role: 'Senior Pentester, Team Lead',
     company: 'CMC Cyber Security',
+    logo: 'cmc-mark.svg',
     points: [
       'Carried out risk assessments, compliance audits and security framework implementations.',
       'Advised on cloud security, DevSecOps and secure coding.',
