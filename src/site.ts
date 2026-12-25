@@ -34,7 +34,7 @@ export const SITE = {
   role: 'Founder and Head of 4ll4u',
   location: 'Hanoi, Vietnam',
   exploitDb: 'https://www.exploit-db.com/?author=10220',
-  tagline: 'About 25 specialists who break into enterprise networks, cloud and applications with permission, then help close the way in.',
+  tagline: 'About 25 specialists, all holding OSCP+ and OSWE, who break into enterprise networks, cloud and applications with permission, then help close the way in.',
   description:
     '4ll4u is an offensive security team of about 25 specialists, led by Nguyen Manh Doan. Red teaming, penetration testing, cloud security and consulting.',
   linkedin: 'https://www.linkedin.com/in/nguyen-doan-975248105/',
@@ -120,7 +120,7 @@ export const STATS = [
   { icon: 'users', value: '~25', label: 'specialists in the team' },
   { icon: 'bug', value: '4', label: 'published CVEs' },
   { icon: 'award', value: '11', label: 'certifications earned by our lead' },
-  { icon: 'calendar-days', value: '9+', label: 'years our lead has done this work' },
+  { icon: 'calendar-days', value: '5+', label: 'years of experience, every member' },
 ];
 
 export interface Client {
@@ -243,7 +243,14 @@ export const TEAM = {
   /** Follows the name on the first screen and in the page title. */
   line: 'Offensive security team led by Nguyen Manh Doan',
   summary: 'About 25 specialists across four areas, working to one method since August 2023.',
-  lead: 'Sets the testing methods, mentors the testers and presents the findings to client executives.',
+  /** True of the whole team, unlike the certificates further up, which belong to the lead. */
+  strengths: [
+    { certs: ['oscp', 'oswe'], name: 'OSCP+ and OSWE', text: 'Held by every member of the team.' },
+    { certs: ['osep', 'cissp'], name: 'OSEP and CISSP', text: 'Held by some members, on top of those two.' },
+    { icon: 'calendar-days', name: '5+ years each', text: 'Every member has at least five years of experience.' },
+    { icon: 'building-2', name: 'Enterprise background', text: 'Experience inside leading Vietnamese companies.' },
+  ] as { name: string; text: string; icon?: string; certs?: string[] }[],
+  lead: 'More than nine years in offensive security. Sets the testing methods, mentors the testers and presents the findings to client executives.',
   areas: [
     { icon: 'crosshair', name: 'Red team', text: 'Goal-based attacks on Active Directory and cloud environments.' },
     { icon: 'globe', name: 'Web and API', text: 'Applications, APIs and the business logic behind them.' },
