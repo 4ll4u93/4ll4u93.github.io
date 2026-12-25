@@ -360,6 +360,23 @@ export const SKILLS = [
 ];
 
 /** An icon for every skill. Names starting with "brand-" are the vendors' own marks. */
+/** Makers' marks in public/tools, drawn for a dark background. */
+export const TOOL_LOGOS: Record<string, string> = {
+  AWS: 'aws.svg',
+  'Microsoft Azure': 'azure.svg',
+  'Google Cloud': 'google-cloud.svg',
+  Nessus: 'nessus.svg',
+  Qualys: 'qualys.svg',
+  'OWASP Top 10': 'owasp.svg',
+  'Splunk Enterprise Security': 'splunk.svg',
+  'Splunk SOAR': 'splunk.svg',
+  CrowdStrike: 'crowdstrike.svg',
+  SentinelOne: 'sentinelone.svg',
+  'Cortex XSOAR': 'paloalto.svg',
+  'Palo Alto': 'paloalto.svg',
+  'Web3 security': 'ethereum.svg',
+};
+
 export const TOOL_ICONS: Record<string, string> = {
   'Red teaming': 'crosshair',
   'Active Directory': 'network',
@@ -397,14 +414,15 @@ export const TOOL_ICONS: Record<string, string> = {
   'Corporate training': 'graduation-cap',
 };
 
-export const HONORS = [
-  { icon: 'brand-hackthebox', title: '22nd place, Hack The Box Business CTF' },
-  { icon: 'bug', title: 'Published exploits on Exploit-DB', url: 'https://www.exploit-db.com/?author=10220' },
-  { icon: 'brand-bugcrowd', title: 'Bug bounty research on Synack and Bugcrowd' },
+export const HONORS: { logo: string; value: string; title: string; url?: string }[] = [
+  { logo: 'hackthebox.svg', value: '22nd place', title: 'Hack The Box Business CTF' },
+  { logo: 'exploit-db.png', value: '2 exploits', title: 'Published on Exploit-DB as 4ll4u', url: 'https://www.exploit-db.com/?author=10220' },
+  { logo: 'synack.svg', value: 'Synack', title: 'Bug bounty research' },
+  { logo: 'bugcrowd.svg', value: 'Bugcrowd', title: 'Bug bounty research' },
 ];
 
 export const EDUCATION = [
-  { period: '2011 – 2017', school: 'Hanoi University of Science and Technology', major: 'Electronics and Telecommunications' },
+  { period: '2011 – 2017', school: 'Hanoi University of Science and Technology', logo: 'hust.png', major: 'Electronics and Telecommunications' },
   { period: '2014 – 2017', school: 'Aprotrain Aptech', major: 'Information Technology' },
 ];
 
@@ -420,6 +438,14 @@ export interface Advisory {
   weakness: string;
   cwe: string;
   affected: string;
+  /** Maker's mark in public/tools, or an icon where there is none. */
+  logo?: string;
+  icon?: string;
+  /** From the official CVSS 3.1 vector: how it is reached and what it costs the owner. */
+  reach: { from: 'Network' | 'Local'; login: 'None' | 'Low'; click: boolean; takes: ('Data' | 'Integrity' | 'Availability')[] };
+  /** The attack in three moves. */
+  chain: { icon: string; text: string }[];
+  note?: string;
   url: string;
   links?: { label: string; url: string }[];
 }
@@ -435,6 +461,9 @@ export const ADVISORIES: Advisory[] = [
     weakness: 'Path traversal',
     cwe: 'CWE-22',
     affected: 'Before 9.3.2',
+    logo: 'sonicwall.svg',
+    reach: { from: 'Network', login: 'None', click: false, takes: ['Data'] },
+    chain: [{ icon: 'globe', text: 'Anyone who can reach the server' }, { icon: 'folder-tree', text: 'sends a manipulated file path' }, { icon: 'file-key', text: 'and reads binaries and configuration' }],
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-20030',
   },
   {
@@ -447,6 +476,9 @@ export const ADVISORIES: Advisory[] = [
     weakness: 'XXE',
     cwe: 'CWE-611',
     affected: 'Before 5.11.2, and 5.12.x before 5.12.1',
+    logo: 'cloverdx.png',
+    reach: { from: 'Network', login: 'Low', click: false, takes: ['Data'] },
+    chain: [{ icon: 'user-check', text: 'A low-privileged account' }, { icon: 'file-code', text: 'imports a crafted configuration' }, { icon: 'database', text: 'and server data is disclosed' }],
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-42776',
     links: [{ label: 'Credited by the vendor', url: 'https://support1.cloverdx.com/hc/en-us/articles/4411125429010' }],
   },
@@ -460,6 +492,10 @@ export const ADVISORIES: Advisory[] = [
     weakness: 'Buffer overflow (SEH)',
     cwe: 'CWE-787',
     affected: '4.6.1217',
+    icon: 'play',
+    reach: { from: 'Network', login: 'None', click: false, takes: ['Data', 'Integrity', 'Availability'] },
+    chain: [{ icon: 'key-round', text: 'A long licence code is pasted in' }, { icon: 'layers', text: 'the exception handler is overwritten' }, { icon: 'cpu', text: 'and the attacker’s code runs' }],
+    note: 'Scored as a network bug. In practice someone has to paste the text in on their own machine, so treat it as local.',
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2019-25362',
     links: [
       { label: 'Write-up', url: '/blog/printable-shellcode-wmv-convertor/' },
@@ -477,6 +513,9 @@ export const ADVISORIES: Advisory[] = [
     weakness: 'Unquoted path',
     cwe: 'CWE-428',
     affected: '3.0',
+    icon: 'monitor',
+    reach: { from: 'Local', login: 'Low', click: false, takes: ['Data', 'Integrity', 'Availability'] },
+    chain: [{ icon: 'laptop', text: 'A local user plants a program' }, { icon: 'rotate-ccw', text: 'the service starts it by mistake' }, { icon: 'crown', text: 'and it runs as LocalSystem' }],
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2019-25286',
     links: [
       { label: 'Write-up', url: '/blog/gcafe-unquoted-service-path/' },

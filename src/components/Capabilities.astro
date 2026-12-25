@@ -1,28 +1,59 @@
 ---
 import Icon from './Icon.astro';
-import { SKILLS, TOOL_ICONS } from '../site';
+import ServiceArt from './ServiceArt.astro';
+import { SKILLS, TOOL_ICONS, TOOL_LOGOS } from '../site';
+
+// One moving picture per group, in the order of SKILLS.
+const art = ['crosshair', 'cloud', 'radar', 'activity', 'clipboard-check', 'graduation-cap'];
 ---
-<ul class="kit">
-  {SKILLS.map(({ group, icon, summary, items }) => (
-    <li class="rise" data-spot>
-      <span class="tile"><Icon name={icon} size={30} /></span>
-      <div><h3>{group}</h3><p>{summary}</p></div>
-      <ul>{items.map((item) => <li><Icon name={TOOL_ICONS[item] ?? 'check'} size={19} />{item}</li>)}</ul>
-    </li>
+<div class="kit night">
+  {SKILLS.map(({ group, summary, items }, i) => (
+    <article data-spot>
+      <div class="art"><ServiceArt kind={art[i]} /></div>
+      <header><h3>{group}</h3><p>{summary}</p></header>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <span>{TOOL_LOGOS[item] ? <img src={`/tools/${TOOL_LOGOS[item]}`} alt="" loading="lazy" /> : <Icon name={TOOL_ICONS[item] ?? 'check'} size={34} />}</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </article>
   ))}
-</ul>
+</div>
 
 <style>
-  .kit { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .kit > li { display: grid; grid-template-columns: 4rem minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 0.5rem 1.5rem; align-items: center; padding: 1.75rem 1rem; border-bottom: 1px solid var(--line); }
-  .tile { display: grid; place-items: center; width: 4rem; height: 4rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); transition: background-color 0.25s, color 0.25s; }
-  .kit > li:hover .tile { color: var(--on-fill); background: var(--fill); }
-  h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.03em; }
-  p { margin-top: 0.3rem; line-height: 1.5; color: var(--muted); }
-  .kit ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-  .kit ul li { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 0.9rem; line-height: 1.3; font-weight: 500; background: var(--raised); }
-  .kit ul :global(.icon) { flex: none; color: var(--accent); }
-  @media (max-width: 60rem) { .kit > li { grid-template-columns: 4rem minmax(0, 1fr); } .kit ul { grid-column: 1 / -1; margin-top: 0.75rem; } }
-  @media (max-width: 30rem) { .kit > li { padding-inline: 0; gap: 0.5rem 1rem; } .kit ul li { padding: 0.4rem 0.7rem; font-size: 0.97rem; } }
-  @media print { .kit > li { animation: none; grid-template-columns: 11rem 1fr; padding: 0.45rem 0; break-inside: avoid; } .tile { display: none; } p { display: none; } .kit ul { grid-column: auto; margin: 0; gap: 0.25rem; } .kit ul li { padding: 0.15rem 0.45rem; } h3 { font-size: 1.05rem; } }
+  .kit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; color: var(--text); }
+  article { position: relative; grid-column: span 6; display: flex; flex-direction: column; overflow: hidden; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.3s; }
+  article:nth-child(1), article:nth-child(4) { grid-column: span 7; }
+  article:nth-child(2), article:nth-child(3) { grid-column: span 5; }
+  article:hover { box-shadow: inset 0 0 0 1px var(--accent), 0 0 60px -25px rgb(var(--glow) / 0.8); }
+  /* The picture sits behind the title and fades out under it. */
+  .art { position: absolute; right: 0; top: 0; width: min(62%, 26rem); height: 11.5rem; mask-image: linear-gradient(to right, transparent 8%, #000 52%), linear-gradient(to bottom, #000 62%, transparent); mask-composite: intersect; }
+  article:nth-child(2) .art, article:nth-child(3) .art { width: 58%; }
+  article:nth-child(n + 5) .art { width: 52%; }
+  header { position: relative; width: min(52%, 21rem); min-height: 11rem; padding: 1.75rem 0 1rem 1.75rem; }
+  h3 { font-size: 1.7rem; line-height: 1.12; letter-spacing: -0.035em; }
+  p { margin-top: 0.6rem; line-height: 1.45; color: var(--muted); }
+  ul { position: relative; display: flex; flex: 1; flex-wrap: wrap; gap: 1px; margin: 0; padding: 1px 0 0; list-style: none; }
+  li { display: flex; flex: 1 1 9.2rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1.3rem 0.6rem 1.15rem; font-weight: 500; line-height: 1.25; text-align: center; background: color-mix(in srgb, var(--raised) 62%, transparent); box-shadow: 0 0 0 1px var(--line); transition: background-color 0.25s; }
+  li:hover { background: rgb(var(--glow) / 0.16); }
+  li span { display: grid; place-items: center; height: 2.6rem; transition: transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  li:hover span { transform: translateY(-3px) scale(1.14); }
+  li img { width: 4.2rem; height: 2.6rem; object-fit: contain; }
+  li :global(.icon) { color: var(--accent); stroke-width: 1.4; }
+  @media (max-width: 64rem) { article, article:nth-child(n) { grid-column: 1 / -1; } }
+  @media (max-width: 42rem) {
+    article:nth-child(n) .art { width: 60%; opacity: 0.28; }
+    header { width: 82%; min-height: 9rem; padding: 1.4rem 0 1rem 1.25rem; }
+    li { flex-basis: 7.6rem; padding: 1.1rem 0.4rem 1rem; font-size: 0.97rem; }
+  }
+  @media print {
+    .kit { --text: #11171a; --muted: #55626a; --surface: #fff; --raised: #f3eaeb; --line: #dcdcdc; --accent: #b01422; display: block; }
+    article { display: grid; grid-template-columns: 11rem 1fr; align-items: center; padding: 0.4rem 0; box-shadow: none; border-top: 1px solid var(--line); break-inside: avoid; }
+    .art, p, li span { display: none; }
+    header { width: auto; min-height: 0; padding: 0; } h3 { font-size: 1.05rem; }
+    ul { gap: 0.25rem; padding: 0; } li { flex: none; padding: 0.15rem 0.5rem; box-shadow: none; }
+  }
 </style>

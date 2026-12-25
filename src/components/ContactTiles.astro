@@ -1,0 +1,98 @@
+---
+import telegramCode from '../assets/qr/telegram.svg?raw';
+import zaloCode from '../assets/qr/zalo.svg?raw';
+import Icon from './Icon.astro';
+import { SITE } from '../site';
+
+const chat = [
+  { name: 'Telegram', logo: 'telegram.svg', who: `@${SITE.telegram}`, url: `https://t.me/${SITE.telegram}`, code: telegramCode },
+  { name: 'Zalo', logo: 'zalo.svg', who: SITE.phone, url: SITE.zalo, code: zaloCode },
+];
+---
+<div class="tiles night">
+  <article class="mail" data-spot>
+    <Icon name="mail" size={44} />
+    <div>
+      <h3>Email</h3>
+      <p class="address"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <button type="button" class="button" data-copy={SITE.email}><Icon name="copy" size={18} /><span>Copy address</span></button>
+    </div>
+  </article>
+  {chat.map(({ name, logo, who, url, code }) => (
+    <article class="chat" data-spot>
+      <div class="head"><img src={`/tools/${logo}`} alt="" /><span class="code" aria-hidden="true" set:html={code} /></div>
+      <div><h3><a class="cover" href={url}>{name} <Icon name="arrow-up-right" size={20} /></a></h3><p>{who}</p><p class="scan">Scan to open on your phone</p></div>
+    </article>
+  ))}
+  <article data-spot>
+    <Icon name="phone" size={38} />
+    <div><h3><a href={`tel:${SITE.phone.replaceAll(' ', '')}`}>{SITE.phone}</a></h3><p><a class="save" href="/4ll4u.vcf" download><Icon name="download" size={17} />Save to contacts</a></p></div>
+  </article>
+  <article data-spot>
+    <img class="mark" src="/tools/linkedin.svg" alt="" />
+    <div><h3><a class="cover" href={SITE.linkedin}>LinkedIn <Icon name="arrow-up-right" size={20} /></a></h3><p>{SITE.name}</p></div>
+  </article>
+  <article data-spot>
+    <Icon name="brand-github" size={42} />
+    <div><h3><a class="cover" href={`https://github.com/${SITE.githubUsername}`}>GitHub <Icon name="arrow-up-right" size={20} /></a></h3><p>{SITE.githubUsername}</p></div>
+  </article>
+  <article data-spot>
+    <Icon name="clock" size={38} />
+    <div><h3><time data-hanoi>Hanoi</time></h3><p>Our time in Hanoi, UTC+7</p></div>
+  </article>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const label = button.querySelector('span')!;
+    const text = label.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        label.textContent = 'Address copied';
+      } catch {
+        label.textContent = 'Copy failed';
+      }
+      setTimeout(() => (label.textContent = text), 1800);
+    });
+  });
+
+  const clocks = document.querySelectorAll('[data-hanoi]');
+  const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  const tick = () => clocks.forEach((clock) => (clock.textContent = format.format(new Date()).replace(',', '')));
+  tick();
+  setInterval(tick, 10_000);
+</script>
+
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; color: var(--text); }
+  article { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2.25rem; min-height: 12rem; padding: 1.6rem; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s; }
+  article:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--accent), 0 28px 44px -28px rgb(var(--glow) / 0.8); }
+  article > :global(.icon) { color: var(--accent); stroke-width: 1.4; }
+  .mark { width: 2.7rem; height: 2.7rem; }
+  h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.03em; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 :global(.icon) { vertical-align: -0.12em; color: var(--accent); }
+  .cover::after { content: ''; position: absolute; inset: 0; }
+  p { margin-top: 0.25rem; color: var(--muted); }
+  .mail { grid-column: span 2; background: radial-gradient(34rem 20rem at 0 110%, rgb(var(--glow) / 0.42), transparent 75%), var(--surface); box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.55), 0 0 80px -35px rgb(var(--glow) / 0.9); }
+  .address { margin-block: 0.2rem 1.4rem; font-size: clamp(1.45rem, 3.15vw, 2.9rem); font-weight: 560; line-height: 1.15; letter-spacing: -0.045em; }
+  .address a { color: var(--text); text-decoration: none; }
+  .address a:hover { color: var(--accent); }
+  .mail .button { background: rgb(10 8 9 / 0.7); }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .head img { width: 3.6rem; height: 3.6rem; object-fit: contain; }
+  .code { display: block; width: 7.4rem; height: 7.4rem; background: #fff; }
+  .code :global(svg) { display: block; width: 100%; height: 100%; }
+  .scan { font-size: 0.92rem; }
+  .save { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; }
+  @media (max-width: 64rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 42rem) {
+    .tiles { gap: 0.75rem; }
+    article { min-height: 9.5rem; padding: 1.15rem; gap: 1.25rem; }
+    h3 { font-size: 1.15rem; }
+    /* The visitor is already on the phone. */
+    .code, .scan { display: none; }
+    .head img { width: 2.8rem; height: 2.8rem; }
+  }
+</style>

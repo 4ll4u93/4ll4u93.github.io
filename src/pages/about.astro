@@ -92,7 +92,7 @@ const reach = [
     <section id="education">
       <h2>Education</h2>
       <ul class="schools">
-        {EDUCATION.map(({ period, school, major }) => <li data-spot><Icon name="graduation-cap" size={34} /><div><h3>{school}</h3><p>{major}</p><p class="period">{period}</p></div></li>)}
+        {EDUCATION.map(({ period, school, major, logo }) => <li data-spot>{logo ? <img src={`/tools/${logo}`} alt="" loading="lazy" /> : <Icon name="graduation-cap" size={44} />}<div><h3>{school}</h3><p>{major}</p><p class="period">{period}</p></div></li>)}
       </ul>
     </section>
 
@@ -171,8 +171,8 @@ const reach = [
   .route ul li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
 
   .schools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-  .schools li { display: flex; gap: 1.25rem; padding: 1.75rem; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-  .schools :global(.icon) { flex: none; color: var(--accent); }
+  .schools li { display: flex; align-items: center; gap: 1.5rem; padding: 1.75rem; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .schools :global(.icon), .schools img { flex: none; width: 4rem; height: 5rem; object-fit: contain; color: var(--accent); }
   .schools h3 { font-size: 1.35rem; letter-spacing: -0.025em; }
   .hire { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 5.5rem; padding: 2.75rem; color: var(--text); background-color: var(--surface); box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.5), 0 0 80px -30px rgb(var(--glow) / 0.8); }
   .hire h2 { margin: 0; }
@@ -219,7 +219,7 @@ const reach = [
     .route ul li + li { margin-top: 0.25rem; }
     .stop, .route > li::before, .route > li::after { display: none !important; }
     .route h3 { font-size: 1.15rem; }
-    .schools li { padding: 0.6rem; break-inside: avoid; } .schools h3 { font-size: 1.1rem; }
+    .schools li { padding: 0.6rem; break-inside: avoid; } .schools h3 { font-size: 1.1rem; } .schools :global(.icon), .schools img { width: 2.4rem; height: 2.8rem; }
     .schools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     h2 { break-after: avoid; }
   }

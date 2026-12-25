@@ -2,13 +2,26 @@
 import Icon from './Icon.astro';
 import { HONORS } from '../site';
 ---
-<ul>
-  {HONORS.map(({ icon, title, url }) => <li><Icon name={icon} size={26} />{url ? <a href={url}>{title}</a> : title}</li>)}
+<ul class="night">
+  {HONORS.map(({ logo, value, title, url }) => (
+    <li data-spot>
+      <img src={`/tools/${logo}`} alt="" loading="lazy" />
+      <div><p class="value">{value}</p><p>{url ? <a href={url}>{title} <Icon name="arrow-up-right" size={16} /></a> : title}</p></div>
+    </li>
+  ))}
 </ul>
 
 <style>
-  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
-  li { display: flex; align-items: center; gap: 1.1rem; padding: 1.5rem 1.75rem; font-size: 1.1rem; font-weight: 560; line-height: 1.35; background: var(--surface); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line); }
-  li :global(.icon) { flex: none; color: var(--accent); }
-  @media print { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; } li { padding: 0.6rem; font-size: 1rem; break-inside: avoid; } }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; color: var(--text); }
+  li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 13rem; padding: 1.6rem; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.3s, transform 0.3s; }
+  li:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--accent), 0 26px 40px -28px rgb(var(--glow) / 0.8); }
+  img { width: 8.5rem; height: 4rem; object-fit: contain; object-position: left; }
+  .value { font-size: 1.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; }
+  p + p { margin-top: 0.35rem; line-height: 1.4; color: var(--muted); }
+  a { color: inherit; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  a :global(.icon) { vertical-align: -0.15em; color: var(--accent); }
+  @media (max-width: 60rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 30rem) { ul { gap: 0.75rem; } li { min-height: 11rem; padding: 1.1rem; } img { width: 6.5rem; height: 3rem; } .value { font-size: 1.35rem; } }
+  @media print { ul { --text: #11171a; --muted: #444; --line: #ccc; --surface: #fff; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; } li { min-height: 0; padding: 0.6rem; break-inside: avoid; } img { display: none; } .value { font-size: 1.1rem; } }
 </style>
