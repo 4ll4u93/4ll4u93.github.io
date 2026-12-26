@@ -12,7 +12,7 @@ Somebody opens a shared folder and every file has a new extension. What happens 
 
 Disconnect the affected machines: pull the cable, turn off the wireless, or isolate them from the EDR console. If many are affected, disconnect at the switch.
 
-Leave them running. Memory can hold the attacker's tools, their connections and sometimes key material, and all of it goes when the power does. The [StopRansomware guide](https://www.cisa.gov/stopransomware/ransomware-guide) from CISA, the FBI and the NSA says to power a device down only when you cannot disconnect it any other way.
+Leave them running. Memory can hold the attacker's tools, their connections and sometimes key material, and all of it goes when the power does. The [StopRansomware guide](https://www.ic3.gov/CSA/2023/230523.pdf) from CISA, the FBI and the NSA says to power a device down only when you cannot disconnect it any other way.
 
 Write down the time, the machine and who noticed. This is the first line of your timeline.
 

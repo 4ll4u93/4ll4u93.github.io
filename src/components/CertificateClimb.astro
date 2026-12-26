@@ -41,7 +41,7 @@ const others = ['ceh', 'aws-security', 'az-500'].map(get);
   {others.map((cert) => (
     <li class:list={{ lapsed: cert.expired }} data-spot>
       <span class="small"><Badge cert={cert} /></span>
-      <div><h3>{cert.short}</h3><p>{cert.name}</p>{cert.expired && <p>{cert.earned} to {cert.expired}</p>}</div>
+      <div><h3>{cert.short}</h3><p>{cert.name}</p>{cert.expired && <p>{cert.expired === true ? 'No longer active' : `${cert.earned} to ${cert.expired}`}</p>}</div>
     </li>
   ))}
   <li class="next"><Icon name="target" size={44} /><div><h3>{NEXT.title}</h3><p>{NEXT.knowledge}</p><p class="plan">{NEXT.plan}</p></div></li>

@@ -14,8 +14,8 @@ export interface Certificate {
   verify?: string;
   featured?: boolean;
   earned?: string;
-  /** Set once the certificate has lapsed. */
-  expired?: string;
+  /** Set once the certificate has lapsed: the month, or true where the month is not known. */
+  expired?: string | true;
 }
 
 export interface Job {
@@ -118,7 +118,7 @@ export const CERTIFICATES: Certificate[] = [
   { id: 'crest-crt', short: 'CREST CRT', name: 'CREST Registered Penetration Tester', issuer: 'CREST', badge: 'crest-crt.webp', earned: 'May 2025' },
   { id: 'aws-security', short: 'AWS Security', name: 'AWS Certified Security, Specialty', issuer: 'Amazon Web Services', badge: 'aws-security.webp', earned: 'Jul 2023', expired: 'Jul 2026' },
   { id: 'az-500', short: 'AZ-500', name: 'Azure Security Engineer Associate', issuer: 'Microsoft', badge: 'az-500.svg', earned: 'May 2023', expired: 'May 2024' },
-  { id: 'ceh', short: 'CEH', name: 'Certified Ethical Hacker v9', issuer: 'EC-Council' },
+  { id: 'ceh', short: 'CEH', name: 'Certified Ethical Hacker v9', issuer: 'EC-Council', expired: true },
 ];
 
 /** A plan, not a certificate: no badge, not counted, never written after the name.
@@ -132,7 +132,7 @@ export const NEXT = {
 export const STATS = [
   { icon: 'users', value: '~25', label: 'specialists in the team' },
   { icon: 'bug', value: '4', label: 'published CVEs' },
-  { icon: 'trophy', value: '13th', label: 'our lead, among 6,743 CTF teams in 2026' },
+  { icon: 'award', value: String(CERTIFICATES.length), label: 'certifications earned by our lead' },
   { icon: 'calendar-days', value: '5+', label: 'years of experience, every member' },
 ];
 
@@ -433,6 +433,7 @@ export const ENGAGEMENTS = [
 ];
 
 export const QUESTIONS = [
+  { ask: 'Is 4ll4u a company?', answer: 'No. It is an independent team, not a registered company. Who signs the contract, and under which licence, is settled with you in writing before any work starts.' },
   { ask: 'Will a test interrupt our systems?', answer: 'We agree limits, test hours and a contact person before we start, and stop when you say so. Checks that could affect a live system are done only with your approval, or on a copy.' },
   { ask: 'Do you sign a confidentiality agreement?', answer: 'Yes, before you send us anything sensitive. The clients named on this site agreed to be named. The others are described only by sector.' },
   { ask: 'Do you work outside Vietnam?', answer: 'Yes, in English or Vietnamese. Our lead’s clients include organisations in Singapore, Cambodia and Europe.' },
@@ -618,9 +619,10 @@ export const TOOL_ICONS: Record<string, string> = {
   'Corporate training': 'graduation-cap',
 };
 
-/** Results on Hack The Box. The event page confirms the number of teams. */
+/** The lead's results on Hack The Box, not the team's: Cyber Apocalypse was played in an employer's team.
+    The event page confirms the number of teams. */
 export const HACK_THE_BOX: { value: string; title: string; detail: string; url?: string }[] = [
-  { value: '13th', title: 'Cyber Apocalypse CTF 2026', detail: 'of 6,743 teams', url: 'https://ctf.hackthebox.com/event/details/cyber-apocalypse-ctf-2026-the-salt-crown-3432' },
+  { value: '13th', title: 'Cyber Apocalypse CTF 2026', detail: 'of 6,743 teams, playing for an employer’s team', url: 'https://ctf.hackthebox.com/event/details/cyber-apocalypse-ctf-2026-the-salt-crown-3432' },
   { value: '22nd', title: 'Business CTF', detail: 'for company teams' },
   { value: 'Top 100', title: 'Player ranking', detail: 'personal best' },
 ];

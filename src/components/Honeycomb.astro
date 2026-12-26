@@ -21,7 +21,7 @@ const lead = CERTIFICATES.find((cert) => cert.featured)!;
       <ul>
         {row.map((cert) => (
           <li class="pop">
-            <button type="button" class:list={{ on: cert === lead, lapsed: cert.expired }} aria-label={`${cert.name}, ${cert.issuer}`} data-name={cert.name} data-issuer={[cert.issuer, cert.earned && `earned ${cert.earned}`, cert.expired && `expired ${cert.expired}`].filter(Boolean).join(', ')}>
+            <button type="button" class:list={{ on: cert === lead, lapsed: cert.expired }} aria-label={`${cert.name}, ${cert.issuer}`} data-name={cert.name} data-issuer={[cert.issuer, cert.earned && `earned ${cert.earned}`, cert.expired && (cert.expired === true ? 'no longer active' : `expired ${cert.expired}`)].filter(Boolean).join(', ')}>
               <span class="cell"><span class:list={['badge', { wide: cert === lead }]}><Badge cert={cert} bare /></span></span>
             </button>
           </li>
