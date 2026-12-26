@@ -89,7 +89,7 @@ const lead = CERTIFICATES.filter((cert) => ['osce3', 'osep', 'oswe', 'osed'].inc
 
 <script>
   const icons = { copy: 'Copy', done: 'Copied', fail: 'Copy failed' };
-  const names: Record<string, string> = { asm: 'Assembly', plaintext: 'Text', powershell: 'PowerShell', text: 'Text', bash: 'Shell', python: 'Python', c: 'C' };
+  const names: Record<string, string> = { asm: 'Assembly', plaintext: 'Text', powershell: 'PowerShell', text: 'Text', bash: 'Shell', python: 'Python', java: 'Java', xml: 'XML', c: 'C' };
   for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
     const box = document.createElement('div');
     box.className = 'code';

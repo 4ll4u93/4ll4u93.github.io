@@ -4,7 +4,7 @@ import PostPanels from '../../components/PostPanels.astro';
 import PostsTop from '../../components/PostsTop.astro';
 import { getPosts } from '../../lib/posts';
 ---
-<Base title="Posts" description="How bugs were found, what made them work, and how to fix them.">
-  <PostsTop slot="opening" title="Posts" text="How the bugs were found, what made them work, and how to fix them." />
+<Base title="Technical blog" description="Technical analysis of vulnerabilities, attack techniques and incidents, and how to defend against them.">
+  <PostsTop slot="opening" title="Technical blog" text="Vulnerabilities, attack techniques and incidents taken apart, with the fix for each." />
   <PostPanels posts={await getPosts()} />
 </Base>

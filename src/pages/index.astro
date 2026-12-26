@@ -6,25 +6,27 @@ import Contact from '../components/Contact.astro';
 import Demos from '../components/Demos.astro';
 import Hero from '../components/Hero.astro';
 import Honeycomb from '../components/Honeycomb.astro';
+import Icon from '../components/Icon.astro';
 import PostCards from '../components/PostCards.astro';
+import Practices from '../components/Practices.astro';
 import Recognition from '../components/Recognition.astro';
-import Services from '../components/Services.astro';
 import Team from '../components/Team.astro';
 import Walkthrough from '../components/Walkthrough.astro';
 import { getPosts } from '../lib/posts';
-import { ADVISORIES, EXPERIENCE } from '../site';
+import { ADVISORIES, EXPERIENCE, SERVICES } from '../site';
 
-const posts = (await getPosts()).slice(0, 4);
+const posts = (await getPosts()).slice(0, 3);
 ---
 <Base>
   <Hero slot="opening" />
 
   <section class="first">
     <div class="section-head">
-      <h2>What the team can take care of for you</h2>
-      <a href="/services/">How an engagement runs</a>
+      <h2>Security from A to Z</h2>
+      <a href="/services/">All {SERVICES.length} services</a>
     </div>
-    <Services />
+    <Practices />
+    <a class="urgent night" href="/services/#incident"><Icon name="siren" size={34} /><span><b>Under attack right now?</b> Call us, and read what to do first.</span><Icon name="arrow-right" size={26} /></a>
   </section>
 
   <Team />
@@ -65,7 +67,7 @@ const posts = (await getPosts()).slice(0, 4);
 
   <section class="section">
     <div class="section-head">
-      <h2>Writing</h2>
+      <h2>Technical analysis</h2>
       <a href="/blog/">All posts</a>
     </div>
     <PostCards posts={posts} />
@@ -76,6 +78,12 @@ const posts = (await getPosts()).slice(0, 4);
 
 <style>
   .first { padding-top: 1rem; }
+  .urgent { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.25rem; padding: 1.5rem 1.75rem; font-size: 1.2rem; line-height: 1.35; color: #fff; text-decoration: none; background: linear-gradient(100deg, #e02433, #8d0f1b); transition: filter 0.2s; }
+  .urgent:hover { filter: brightness(1.12); }
+  .urgent span { flex: 1; }
+  .urgent b { font-weight: 600; margin-right: 0.35rem; }
+  .urgent :global(.icon) { flex: none; transition: transform 0.25s; }
+  .urgent:hover :global(.icon:last-child) { transform: translateX(6px); }
   .jobs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .jobs li { display: grid; grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.2fr) 11.5rem; align-items: center; gap: 0.4rem 1.75rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
   .logo { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; padding: 0.7rem; color: var(--accent); background: var(--surface); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line); }

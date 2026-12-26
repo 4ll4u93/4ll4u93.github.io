@@ -38,7 +38,7 @@ export const SITE = {
   exploitDb: 'https://www.exploit-db.com/?author=10220',
   tagline: 'About 25 specialists, all holding OSCP+ and OSWE, who break into enterprise networks, cloud and applications with permission, then help close the way in.',
   description:
-    '4ll4u is an offensive security team of about 25 specialists, led by Nguyen Manh Doan. Red teaming, penetration testing, cloud security and consulting.',
+    '4ll4u is an offensive security team of about 25 specialists, led by Nguyen Manh Doan. Red teaming, penetration testing, incident response, cloud security and consulting.',
   linkedin: 'https://www.linkedin.com/in/nguyen-doan-975248105/',
   phone: '+84 979 753 120', // public; leave empty to hide
   zalo: 'https://zalo.me/84979753120',
@@ -132,7 +132,7 @@ export const NEXT = {
 export const STATS = [
   { icon: 'users', value: '~25', label: 'specialists in the team' },
   { icon: 'bug', value: '4', label: 'published CVEs' },
-  { icon: 'award', value: '10', label: 'certifications earned by our lead' },
+  { icon: 'trophy', value: '13th', label: 'our lead, among 6,743 CTF teams in 2026' },
   { icon: 'calendar-days', value: '5+', label: 'years of experience, every member' },
 ];
 
@@ -140,7 +140,6 @@ export interface Client {
   name: string;
   /** What the work was, or the relationship. */
   work: string;
-  /** File in public/logos. Without one the name is set in type. */
   /** File in public/logos. Without one the name is set in type. */
   logo?: string;
   /** Shown on the first screen as well. */
@@ -173,82 +172,271 @@ export const CLIENTS: Client[] = [
   { name: 'Siam Cosmos', work: 'Penetration testing' },
 ];
 
-export const SERVICES = [
+export interface Service {
+  /** Also picks the moving picture in ServiceArt. */
+  icon: string;
+  name: string;
+  summary: string;
+  includes: string[];
+}
+
+export const PRACTICES: { id: string; icon: string; name: string; line: string; services: Service[] }[] = [
   {
+    id: 'test',
     icon: 'crosshair',
-    name: 'Red team operations',
-    summary: 'A goal-based attack on your organisation, run quietly from first access to the agreed objective.',
-    includes: ['External and internal attack paths', 'Active Directory and certificate services', 'How well your team detects and responds'],
+    name: 'Attack and test',
+    line: 'We look for the way in before someone else finds it.',
+    services: [
+      {
+        icon: 'crosshair',
+        name: 'Red team operations',
+        summary: 'A goal-based attack on your organisation, run quietly from first access to the agreed objective.',
+        includes: ['External and internal attack paths', 'Active Directory and certificate services', 'How well your team detects and responds'],
+      },
+      {
+        icon: 'globe',
+        name: 'Web and API testing',
+        summary: 'Manual testing of applications and APIs, including the business logic that scanners miss.',
+        includes: ['Login, permissions and tenant separation', 'OWASP Top 10 and API Top 10', 'Source code review where available'],
+      },
+      {
+        icon: 'smartphone',
+        name: 'Mobile app testing',
+        summary: 'Android and iOS apps tested on the device, on the network and at the server behind them.',
+        includes: ['Reverse engineering and runtime analysis', 'Storage, keys and transport security', 'Root, jailbreak and tamper protection'],
+      },
+      {
+        icon: 'server',
+        name: 'Infrastructure testing',
+        summary: 'Internal and external networks, servers and wireless, tested the way an intruder would move.',
+        includes: ['Segmentation and exposed services', 'Privilege escalation routes', 'Wireless and remote access'],
+      },
+      {
+        icon: 'cloud',
+        name: 'Cloud security review',
+        summary: 'AWS, Azure and Google Cloud environments reviewed for the settings and permissions that lead to a breach.',
+        includes: ['Identity and privilege paths', 'Exposed storage, keys and services', 'Logging and guardrails'],
+      },
+      {
+        icon: 'mail-warning',
+        name: 'Phishing and social engineering',
+        summary: 'Realistic campaigns that show who clicks, who reports it, and how far an attacker would get.',
+        includes: ['Lures by email, phone and chat', 'Fake login pages and MFA bypass', 'Results by department, not by person'],
+      },
+    ],
   },
   {
-    icon: 'globe',
-    name: 'Web and API testing',
-    summary: 'Manual testing of applications and APIs, including the business logic that scanners miss.',
-    includes: ['Login, permissions and tenant separation', 'OWASP Top 10 and API Top 10', 'Source code review where available'],
+    id: 'respond',
+    icon: 'siren',
+    name: 'Respond and investigate',
+    line: 'For the day something has happened, or you think it has.',
+    services: [
+      {
+        icon: 'siren',
+        name: 'Incident response',
+        summary: 'We help you contain the attack, find out how they got in, and get back to work.',
+        includes: ['Containment and removal of the intruder', 'A timeline of what was touched', 'A report management can act on'],
+      },
+      {
+        icon: 'microscope',
+        name: 'Forensics and malware analysis',
+        summary: 'Evidence from disks, memory and logs, and a clear answer on what a suspicious file does.',
+        includes: ['Disk, memory and log analysis', 'Malware reverse engineering', 'A record of who handled each item'],
+      },
+      {
+        icon: 'scan-search',
+        name: 'Compromise assessment',
+        summary: 'A search for intruders who may already be inside and have not been noticed.',
+        includes: ['Endpoints, identities and cloud logs', 'Persistence and stolen credentials', 'What we checked, and what we could not'],
+      },
+      {
+        icon: 'messages-square',
+        name: 'Response plans and exercises',
+        summary: 'Rehearse a bad day with your engineers and executives, before a real one.',
+        includes: ['Response plans and playbooks', 'Tabletop exercises for executives', 'Contacts and access agreed in advance'],
+      },
+    ],
   },
   {
-    icon: 'smartphone',
-    name: 'Mobile app testing',
-    summary: 'Android and iOS apps tested on the device, on the network and at the server behind them.',
-    includes: ['Reverse engineering and runtime analysis', 'Storage, keys and transport security', 'Root, jailbreak and tamper protection'],
-  },
-  {
-    icon: 'server',
-    name: 'Infrastructure testing',
-    summary: 'Internal and external networks, servers and wireless, tested the way an intruder would move.',
-    includes: ['Segmentation and exposed services', 'Privilege escalation routes', 'Wireless and remote access'],
-  },
-  {
-    icon: 'cloud',
-    name: 'Cloud security review',
-    summary: 'AWS, Azure and Google Cloud environments reviewed for the settings and permissions that lead to a breach.',
-    includes: ['Identity and privilege paths', 'Exposed storage, keys and services', 'Logging and guardrails'],
-  },
-  {
+    id: 'watch',
     icon: 'radar',
-    name: 'Attack surface management',
-    summary: 'Continuous discovery of what you expose to the internet, and help getting it fixed.',
-    includes: ['Asset and subdomain discovery', 'Leaked credentials and shadow IT', 'A vulnerability process with owners'],
+    name: 'Detect and reduce exposure',
+    line: 'Fewer ways in, and an alert when someone tries.',
+    services: [
+      {
+        icon: 'radar',
+        name: 'Attack surface management',
+        summary: 'Continuous discovery of what you expose to the internet, and help getting it fixed.',
+        includes: ['Asset and subdomain discovery', 'Leaked credentials and shadow IT', 'Exposures confirmed by a person'],
+      },
+      {
+        icon: 'list-checks',
+        name: 'Vulnerability management',
+        summary: 'A process that keeps finding weaknesses and gets them closed.',
+        includes: ['Scanning with Nessus or Qualys', 'Priorities by real exploitability', 'Owners, deadlines and retests'],
+      },
+      {
+        icon: 'activity',
+        name: 'Detection and purple teaming',
+        summary: 'Attack techniques replayed with your SOC, so that alerts fire when it matters.',
+        includes: ['Coverage mapped to MITRE ATT&CK', 'Splunk detection and tuning', 'Response exercises'],
+      },
+      {
+        icon: 'telescope',
+        name: 'Threat hunting',
+        summary: 'We start from how attackers behave and search your logs for the same traces.',
+        includes: ['Hunts based on MITRE ATT&CK', 'Splunk and endpoint data', 'New detection rules from each hunt'],
+      },
+    ],
   },
   {
-    icon: 'activity',
-    name: 'Detection and purple teaming',
-    summary: 'Attack techniques replayed with your SOC, so that alerts fire when it matters.',
-    includes: ['Coverage mapped to MITRE ATT&CK', 'Splunk detection and tuning', 'Response exercises'],
+    id: 'advise',
+    icon: 'drafting-compass',
+    name: 'Advise and design',
+    line: 'Security decided early, by people who know how it gets broken.',
+    services: [
+      {
+        icon: 'drafting-compass',
+        name: 'Security architecture',
+        summary: 'Systems designed to be hard to break into, checked by someone who breaks into them.',
+        includes: ['Threat modelling before you build', 'Network, identity and cloud design', 'Segmentation and zero trust'],
+      },
+      {
+        icon: 'clipboard-check',
+        name: 'ISO 27001 and compliance',
+        summary: 'Practical help to get ready for certification and keep the evidence in order.',
+        includes: ['ISO 27001 gap assessment', 'Policies, risk register and controls', 'Mapping to NIST, GDPR and HIPAA'],
+      },
+      {
+        icon: 'landmark',
+        name: 'Vietnamese regulation',
+        summary: 'Help to meet the Cybersecurity Law 2025 and the decrees that go with it.',
+        includes: ['Security levels for information systems', 'Personal data protection', 'Evidence ready for an inspection'],
+      },
+      {
+        icon: 'gauge',
+        name: 'Risk and roadmap',
+        summary: 'What could hurt the business most, and what to fix first with the budget you have.',
+        includes: ['Risk assessment and audit', 'A prioritised plan with owners', 'Briefings for executives'],
+      },
+      {
+        icon: 'user-cog',
+        name: 'Virtual CISO',
+        summary: 'A senior security lead for companies that do not have one yet.',
+        includes: ['Strategy, budget and policies', 'Vendor and project reviews', 'Regular reports to the board'],
+      },
+      {
+        icon: 'git-branch',
+        name: 'Secure development',
+        summary: 'Security built into the way your team ships software, not added at the end.',
+        includes: ['Secure coding standards', 'Checks in the build pipeline', 'DevSecOps and cloud advice'],
+      },
+    ],
   },
   {
+    id: 'train',
     icon: 'graduation-cap',
-    name: 'Security training',
-    summary: 'Hands-on courses for security teams, developers and people preparing for certification.',
-    includes: ['Penetration testing and red teaming', 'Secure coding for developers', 'Preparation for OffSec exams'],
+    name: 'Train',
+    line: 'Skills that stay with your people after we leave.',
+    services: [
+      {
+        icon: 'graduation-cap',
+        name: 'Technical training',
+        summary: 'Hands-on courses for security teams, developers and people preparing for certification.',
+        includes: ['Penetration testing and red teaming', 'Secure coding for developers', 'Preparation for OffSec exams'],
+      },
+      {
+        icon: 'users',
+        name: 'Security awareness',
+        summary: 'Short sessions that show staff how people like them are attacked.',
+        includes: ['Phishing, passwords and social media', 'Separate sessions for executives', 'Can follow a phishing campaign'],
+      },
+    ],
   },
 ];
 
-export const CONSULTING = [
+export const SERVICES: Service[] = PRACTICES.flatMap((practice) => practice.services);
+
+/** Where a visitor may be starting from, and the three services that fit. Names must match PRACTICES. */
+export const SITUATIONS: { icon: string; name: string; plan: { service: string; why: string }[] }[] = [
   {
-    icon: 'drafting-compass',
-    name: 'Security architecture',
-    summary: 'Systems designed to be hard to break into, checked by someone who breaks into them.',
-    includes: ['Threat modelling before you build', 'Network, identity and cloud design', 'Segmentation and zero trust'],
+    icon: 'siren',
+    name: 'We think we have been hacked',
+    plan: [
+      { service: 'Incident response', why: 'Contain it and find the way in.' },
+      { service: 'Forensics and malware analysis', why: 'Establish what they touched.' },
+      { service: 'Compromise assessment', why: 'Check that nobody is left inside.' },
+    ],
+  },
+  {
+    icon: 'rocket',
+    name: 'We are launching an app',
+    plan: [
+      { service: 'Security architecture', why: 'Model the threats while the design can still change.' },
+      { service: 'Web and API testing', why: 'Attack it before the public can.' },
+      { service: 'Secure development', why: 'Keep the next release clean too.' },
+    ],
   },
   {
     icon: 'clipboard-check',
-    name: 'ISO 27001 and compliance',
-    summary: 'Practical help to get ready for certification and keep the evidence in order.',
-    includes: ['ISO 27001 gap assessment', 'Policies, risk register and controls', 'Mapping to NIST, GDPR and HIPAA'],
+    name: 'An audit is coming',
+    plan: [
+      { service: 'ISO 27001 and compliance', why: 'Find the gaps against the standard.' },
+      { service: 'Vietnamese regulation', why: 'Cover what local law adds.' },
+      { service: 'Infrastructure testing', why: 'Have a test report ready to show.' },
+    ],
   },
   {
-    icon: 'gauge',
-    name: 'Risk and roadmap',
-    summary: 'What could hurt the business most, and what to fix first with the budget you have.',
-    includes: ['Risk assessment and audit', 'A prioritised plan with owners', 'Briefings for executives'],
+    icon: 'cloud',
+    name: 'We have moved to the cloud',
+    plan: [
+      { service: 'Cloud security review', why: 'Find the permissions that go too far.' },
+      { service: 'Attack surface management', why: 'See what became public on the way.' },
+      { service: 'Detection and purple teaming', why: 'Make sure the logs raise an alert.' },
+    ],
   },
   {
-    icon: 'git-branch',
-    name: 'Secure development',
-    summary: 'Security built into the way your team ships software, not added at the end.',
-    includes: ['Secure coding standards', 'Checks in the build pipeline', 'DevSecOps and cloud advice'],
+    icon: 'scan-search',
+    name: 'We have never been tested',
+    plan: [
+      { service: 'Attack surface management', why: 'List everything an outsider can reach.' },
+      { service: 'Infrastructure testing', why: 'Close the easy ways in.' },
+      { service: 'Red team operations', why: 'Then see whether you would notice.' },
+    ],
   },
+  {
+    icon: 'user-cog',
+    name: 'Nobody owns security yet',
+    plan: [
+      { service: 'Virtual CISO', why: 'Give the job to someone senior.' },
+      { service: 'Risk and roadmap', why: 'Agree what to fix first.' },
+      { service: 'Security awareness', why: 'Bring everyone else along.' },
+    ],
+  },
+];
+
+/** Shown to someone whose systems are under attack while they read. */
+export const EMERGENCY = {
+  first: [
+    { text: 'Disconnect the network, leave the power on', why: 'Memory holds evidence that a restart erases.' },
+    { text: 'Take the backups offline', why: 'They are usually the next target.' },
+    { text: 'Talk outside your own email and chat', why: 'The attacker may be reading both.' },
+    { text: 'Write down who saw what, and when', why: 'The timeline starts with your notes.' },
+  ],
+  avoid: ['Wiping or reinstalling machines', 'Logging in to them as a domain administrator', 'Answering or paying the attacker without advice'],
+};
+
+export const ENGAGEMENTS = [
+  { icon: 'clipboard-list', name: 'One project', text: 'A test, a review or a course, with the scope and dates agreed in writing first.' },
+  { icon: 'repeat', name: 'Retainer', text: 'Days set aside each quarter for testing, advice or an incident, on terms agreed before you need them.' },
+  { icon: 'handshake', name: 'Part of your team', text: 'A specialist or security lead who works alongside your people for a longer period.' },
+];
+
+export const QUESTIONS = [
+  { ask: 'Will a test interrupt our systems?', answer: 'We agree limits, test hours and a contact person before we start, and stop when you say so. Checks that could affect a live system are done only with your approval, or on a copy.' },
+  { ask: 'Do you sign a confidentiality agreement?', answer: 'Yes, before you send us anything sensitive. The clients named on this site agreed to be named. The others are described only by sector.' },
+  { ask: 'Do you work outside Vietnam?', answer: 'Yes, in English or Vietnamese. Our lead’s clients include organisations in Singapore, Cambodia and Europe.' },
+  { ask: 'What do you need to give us a quote?', answer: 'What you want tested or designed, roughly how large it is, and when you need it. The enquiry form writes that message for you.' },
 ];
 
 export const TEAM = {
@@ -277,6 +465,13 @@ export const PROCESS = [
   { icon: 'crosshair', name: 'Test', text: 'We work by hand, keep you informed, and report anything critical the day we find it.' },
   { icon: 'file-text', name: 'Report', text: 'You get evidence, business risk and a specific fix for each finding, plus a summary for executives.' },
   { icon: 'rotate-ccw', name: 'Retest', text: 'Once your team has fixed the findings, we check that each one is really closed.' },
+];
+
+export const INCIDENT_PROCESS = [
+  { icon: 'shield', name: 'Contain', text: 'We cut off the affected systems and accounts, and keep the evidence on them intact.' },
+  { icon: 'search-check', name: 'Investigate', text: 'We work out how they got in, where they went and what they reached.' },
+  { icon: 'lock', name: 'Remove', text: 'Every foothold goes at the same time, along with the weakness that let them in.' },
+  { icon: 'rotate-ccw', name: 'Recover', text: 'Systems return in a safe order, watched for a second attempt, and the lessons go into a report.' },
 ];
 
 /** Engagements under confidentiality: the sector and the work, never the name.
@@ -356,7 +551,7 @@ export const SKILLS = [
     group: 'Governance',
     icon: 'scale',
     summary: 'Audits and controls against recognised frameworks.',
-    items: ['ISO 27001', 'NIST', 'GDPR', 'HIPAA'],
+    items: ['ISO 27001', 'NIST', 'GDPR', 'HIPAA', 'Risk assessment', 'Compliance audits'],
   },
   {
     group: 'Leadership and training',
@@ -411,6 +606,8 @@ export const TOOL_ICONS: Record<string, string> = {
   'Splunk SOAR': 'zap',
   'Palo Alto': 'brand-paloaltonetworks',
   Suricata: 'radio-tower',
+  'Risk assessment': 'gauge',
+  'Compliance audits': 'clipboard-check',
   'ISO 27001': 'file-check',
   NIST: 'landmark',
   GDPR: 'lock',
@@ -421,8 +618,14 @@ export const TOOL_ICONS: Record<string, string> = {
   'Corporate training': 'graduation-cap',
 };
 
+/** Results on Hack The Box. The event page confirms the number of teams. */
+export const HACK_THE_BOX: { value: string; title: string; detail: string; url?: string }[] = [
+  { value: '13th', title: 'Cyber Apocalypse CTF 2026', detail: 'of 6,743 teams', url: 'https://ctf.hackthebox.com/event/details/cyber-apocalypse-ctf-2026-the-salt-crown-3432' },
+  { value: '22nd', title: 'Business CTF', detail: 'for company teams' },
+  { value: 'Top 100', title: 'Player ranking', detail: 'personal best' },
+];
+
 export const HONORS: { logo: string; value: string; title: string; url?: string }[] = [
-  { logo: 'hackthebox.svg', value: '22nd place', title: 'Hack The Box Business CTF' },
   { logo: 'exploit-db.png', value: '2 exploits', title: 'Published on Exploit-DB as 4ll4u', url: 'https://www.exploit-db.com/?author=10220' },
   { logo: 'synack.svg', value: 'Synack', title: 'Bug bounty research' },
   { logo: 'bugcrowd.svg', value: 'Bugcrowd', title: 'Bug bounty research' },
@@ -487,7 +690,7 @@ export const ADVISORIES: Advisory[] = [
     reach: { from: 'Network', login: 'Low', click: false, takes: ['Data'] },
     chain: [{ icon: 'user-check', text: 'A low-privileged account' }, { icon: 'file-code', text: 'imports a crafted configuration' }, { icon: 'database', text: 'and server data is disclosed' }],
     url: 'https://nvd.nist.gov/vuln/detail/CVE-2021-42776',
-    links: [{ label: 'Credited by the vendor', url: 'https://support1.cloverdx.com/hc/en-us/articles/4411125429010' }],
+    links: [{ label: 'Write-up', url: '/blog/cloverdx-xxe-configuration-import/' }, { label: 'Credited by the vendor', url: 'https://support1.cloverdx.com/hc/en-us/articles/4411125429010' }],
   },
   {
     id: 'CVE-2019-25362',

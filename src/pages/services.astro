@@ -2,39 +2,116 @@
 import Base from '../layouts/Base.astro';
 import Clients from '../components/Clients.astro';
 import Contact from '../components/Contact.astro';
+import Emergency from '../components/Emergency.astro';
+import Finder from '../components/Finder.astro';
 import Icon from '../components/Icon.astro';
-import Services from '../components/Services.astro';
+import ServiceCards from '../components/ServiceCards.astro';
 import Team from '../components/Team.astro';
-import { PROCESS, SITE } from '../site';
----
-<Base title="Services" description={`Red teaming, penetration testing, security architecture, ISO 27001 consulting and training, from 4ll4u, a team led by ${SITE.name}.`}>
-  <h1>Services</h1>
-  <p class="lede">Delivered by 4ll4u: about 25 specialists, led by Nguyen Manh Doan. Every member holds OSCP+ and OSWE and has at least five years of experience.</p>
-  <div class="list"><Services heading="h2" /></div>
+import { ENGAGEMENTS, INCIDENT_PROCESS, PRACTICES, PROCESS, QUESTIONS, SERVICES } from '../site';
 
-  <section class="section">
-    <div class="section-head"><h2>How an engagement runs</h2></div>
-    <ol>
-      {PROCESS.map(({ icon, name, text }) => (
-        <li><span><Icon name={icon} size={26} /></span><h3>{name}</h3><p>{text}</p></li>
+const tracks = [
+  { name: 'A planned project', steps: PROCESS },
+  { name: 'An incident', steps: INCIDENT_PROCESS },
+];
+---
+<Base title="Services" description={`${SERVICES.length} security services from 4ll4u: red teaming, penetration testing, incident response, detection, security architecture, compliance and training.`}>
+  <header slot="opening" class="top night">
+    <div class="wrap">
+      <h1>Services</h1>
+      <p class="lede">Security from the first design to the day something goes wrong, from about 25 specialists who all hold OSCP+ and OSWE.</p>
+      <ul>
+        {PRACTICES.map(({ id, icon, name, services }) => <li><a href={`#${id}`}><Icon name={icon} size={20} />{name}<b>{services.length}</b></a></li>)}
+        <li><a class="urgent" href="#incident"><Icon name="siren" size={20} />Under attack right now?</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <h2>Where are you starting from?</h2>
+    <Finder />
+  </section>
+
+  {PRACTICES.map(({ id, icon, name, line, services }) => (
+    <section class="practice" id={id}>
+      <div class="head"><span class="sign night"><Icon name={icon} size={34} /></span><div><h2>{name}</h2><p>{line}</p></div></div>
+      <ServiceCards services={services} />
+      {id === 'respond' && <div class="urgent-panel"><Emergency /></div>}
+    </section>
+  ))}
+
+  <section class="practice">
+    <h2>How the work runs</h2>
+    <div class="tracks">
+      {tracks.map(({ name, steps }) => (
+        <div>
+          <h3>{name}</h3>
+          <ol>{steps.map(({ icon, name: step, text }) => <li><span class="night"><Icon name={icon} size={26} /></span><div><h4>{step}</h4><p>{text}</p></div></li>)}</ol>
+        </div>
       ))}
-    </ol>
+    </div>
+  </section>
+
+  <section class="practice">
+    <h2>Three ways to work with us</h2>
+    <ul class="ways night">{ENGAGEMENTS.map(({ icon, name, text }) => <li data-spot><Icon name={icon} size={44} /><h3>{name}</h3><p>{text}</p></li>)}</ul>
   </section>
 
   <Team />
   <Clients />
+
+  <section class="practice questions">
+    <h2>Questions clients ask</h2>
+    <div>{QUESTIONS.map(({ ask, answer }) => <details><summary>{ask}<Icon name="plus" size={24} /></summary><p>{answer}</p></details>)}</div>
+  </section>
+
   <Contact />
 </Base>
 
 <style>
-  .list { margin-top: 3rem; }
-  ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; margin: 0; padding: 0; list-style: none; }
-  ol li { position: relative; }
-  ol span { position: relative; z-index: 1; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 50%; }
+  .top { padding-block: 9.5rem 3.5rem; color: var(--text); background: linear-gradient(to top, var(--bg), rgb(var(--shade) / 0.62) 65%, rgb(var(--shade) / 0.4)), url('/city-red.webp') 50% 34% / cover var(--bg); }
+  h1 { font-size: clamp(3.4rem, 7.6vw, 7.2rem); font-weight: 560; letter-spacing: -0.05em; margin-left: -0.04em; }
+  .top .lede { margin-block: 1.1rem 2.25rem; font-size: 1.25rem; color: color-mix(in srgb, var(--text) 86%, transparent); }
+  .top ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .top a { display: flex; align-items: center; gap: 0.65rem; padding: 0.75rem 1.15rem; font-weight: 500; color: var(--text); text-decoration: none; background: rgb(12 9 10 / 0.78); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s, background-color 0.2s; }
+  .top a:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  .top a :global(.icon) { color: var(--accent); }
+  .top b { font-weight: 500; color: var(--muted); }
+  .top .urgent { font-weight: 600; color: #fff; background: var(--fill); box-shadow: none; }
+  .top .urgent :global(.icon) { color: #fff; }
+
+  section > h2 { margin-bottom: 2rem; }
+  .practice { margin-top: clamp(4.5rem, 7vw, 7rem); scroll-margin-top: 1.5rem; }
+  .head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+  .sign { display: grid; flex: none; place-items: center; width: 5rem; height: 5rem; color: #fff; background: var(--fill); box-shadow: 0 0 60px -14px rgb(var(--glow)); }
+  .head p { margin-top: 0.45rem; font-size: 1.2rem; line-height: 1.4; color: var(--muted); }
+  .urgent-panel { margin-top: 1.25rem; }
+
+  .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; }
+  .tracks > div > h3 { font-size: 1.5rem; letter-spacing: -0.03em; }
+  ol { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  ol li { position: relative; display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); gap: 1.4rem; padding-bottom: 1.9rem; }
   /* A line joins the steps, since they happen in this order. */
-  ol li:not(:last-child)::before { content: ''; position: absolute; top: 1.8rem; left: 3.6rem; right: -2rem; height: 1px; background: linear-gradient(90deg, var(--accent), var(--line)); }
-  h3 { margin-top: 1.4rem; font-size: 1.4rem; }
-  ol p { margin-top: 0.5rem; color: var(--muted); }
-  @media (max-width: 60rem) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } ol li::before { display: none; } }
-  @media (max-width: 36rem) { ol { grid-template-columns: minmax(0, 1fr); } }
+  ol li:not(:last-child)::before { content: ''; position: absolute; top: 3.6rem; bottom: 0; left: calc(1.8rem - 1px); width: 2px; background: linear-gradient(var(--accent), var(--line)); }
+  ol span { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; color: var(--accent); background: var(--surface); border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.6); }
+  h4 { margin-top: 0.2rem; font-size: 1.3rem; letter-spacing: -0.025em; }
+  ol p { max-width: 32rem; margin-top: 0.3rem; line-height: 1.5; color: var(--muted); }
+
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; color: var(--text); }
+  .ways li { padding: 2rem; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .ways :global(.icon) { color: var(--accent); stroke-width: 1.3; }
+  .ways h3 { margin-top: 1.75rem; font-size: 1.6rem; letter-spacing: -0.03em; }
+  .ways p { margin-top: 0.5rem; line-height: 1.5; color: var(--muted); }
+
+  .questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1rem 4rem; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; font-size: 1.3rem; font-weight: 560; line-height: 1.3; letter-spacing: -0.025em; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  summary :global(.icon) { flex: none; color: var(--accent); transition: transform 0.25s; }
+  details[open] summary :global(.icon) { transform: rotate(45deg); }
+  details p { max-width: 44rem; padding-bottom: 1.5rem; color: var(--muted); }
+
+  @media (max-width: 60rem) { .tracks, .ways, .questions { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 42rem) { .top { padding-top: 8rem; } .head { gap: 1rem; } .sign { width: 3.8rem; height: 3.8rem; } .ways li { padding: 1.5rem; } }
 </style>

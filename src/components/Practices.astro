@@ -1,0 +1,52 @@
+---
+// The five areas of work, for the home page. The services page has the details.
+import Icon from './Icon.astro';
+import ServiceArt from './ServiceArt.astro';
+import { slugify } from '../lib/posts';
+import { PRACTICES } from '../site';
+---
+<ul class="practices night">
+  {PRACTICES.map(({ id, icon, name, line, services }, i) => (
+    <li class:list={['rise', { wide: i < 2 }]} data-spot>
+      <div class="picture"><ServiceArt kind={icon} /></div>
+      <div class="text">
+        <h3><a href={`/services/#${id}`}>{name}</a></h3>
+        <p>{line}</p>
+        <ul>{services.map((service) => <li><a href={`/services/#${slugify(service.name)}`}><Icon name={service.icon} size={20} />{service.name}</a></li>)}</ul>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .practices { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; color: var(--text); }
+  .practices > li { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.3s; }
+  .practices > .wide { grid-column: span 3; }
+  .practices > li:hover { box-shadow: inset 0 0 0 1px var(--accent), 0 30px 60px -34px rgb(var(--glow) / 0.8); }
+  .picture { height: 11.5rem; border-bottom: 1px solid var(--line); }
+  .practices > .wide .picture { height: 15rem; }
+  .text { padding: 1.7rem 1.75rem 1.5rem; }
+  h3 { font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.035em; }
+  .practices > .wide h3 { font-size: 2.1rem; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  p { margin-top: 0.5rem; line-height: 1.5; color: var(--muted); }
+  .text ul { display: grid; gap: 0 1.5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  .practices > .wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .text li a { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.6rem; line-height: 1.3; font-weight: 500; color: var(--text); text-decoration: none; border-top: 1px solid var(--line); height: 100%; transition: color 0.2s; }
+  .text li a:hover { color: var(--accent); }
+  .text li :global(.icon) { flex: none; color: var(--accent); }
+  @media (max-width: 64rem) {
+    .practices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .practices > li, .practices > .wide { grid-column: auto; }
+    .practices > li:first-child { grid-column: 1 / -1; }
+    .practices > .wide:not(:first-child) ul { grid-template-columns: minmax(0, 1fr); }
+    .practices > .wide:not(:first-child) .picture { height: 11.5rem; }
+    .practices > .wide:not(:first-child) h3 { font-size: 1.6rem; }
+  }
+  @media (max-width: 44rem) {
+    .practices, .practices > .wide ul { grid-template-columns: minmax(0, 1fr); }
+    .practices > .wide .picture { height: 11.5rem; }
+    .practices > .wide h3 { font-size: 1.6rem; }
+  }
+</style>

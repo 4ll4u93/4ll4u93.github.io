@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import { EMERGENCY, SITE } from '../site';
+---
+<section class="emergency night" id="incident" aria-labelledby="incident-title">
+  <div class="call">
+    <span class="lamp"><Icon name="siren" size={44} /></span>
+    <h2 id="incident-title">Under attack right now?</h2>
+    <a class="number" href={`tel:${SITE.phone.replaceAll(' ', '')}`}>{SITE.phone}</a>
+    <div class="buttons">
+      <a class="button" href={`https://t.me/${SITE.telegram}`}><Icon name="brand-telegram" size={19} />Telegram</a>
+      <a class="button" href={SITE.zalo}><Icon name="brand-zalo" size={19} />Zalo</a>
+    </div>
+    <p>Use a phone that is not connected to the affected network.</p>
+  </div>
+  <div class="now">
+    <h3>Do this first</h3>
+    <ol>{EMERGENCY.first.map(({ text, why }) => <li><Icon name="check" size={22} /><div><b>{text}</b><p>{why}</p></div></li>)}</ol>
+  </div>
+  <div class="not">
+    <h3>Hold off on</h3>
+    <ul>{EMERGENCY.avoid.map((text) => <li><Icon name="x" size={22} />{text}</li>)}</ul>
+    <a href="/blog/first-hour-of-ransomware/">What to do in the first hour <Icon name="arrow-right" size={17} /></a>
+  </div>
+</section>
+
+<style>
+  .emergency { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 1fr); scroll-margin-top: 1.5rem; color: var(--text); background: var(--surface); box-shadow: 0 0 0 1px rgb(var(--glow) / 0.6), 0 0 110px -40px rgb(var(--glow)); }
+  .call { position: relative; overflow: hidden; padding: 2.25rem; color: #fff; background: linear-gradient(150deg, #e02433, #8d0f1b); }
+  .lamp { display: inline-grid; }
+  h2 { margin-top: 1rem; font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+  .number { display: block; margin-block: 0.9rem 1.4rem; font-size: clamp(1.6rem, 2.75vw, 2.45rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; color: #fff; text-decoration-thickness: 2px; }
+  .call .button { color: #fff; background: rgb(0 0 0 / 0.32); border-color: rgb(255 255 255 / 0.35); }
+  .call .button:hover { border-color: #fff; }
+  .call p { margin-top: 1.3rem; line-height: 1.45; }
+  .now, .not { padding: 2.25rem 2rem; }
+  .not { border-left: 1px solid var(--line); }
+  h3 { font-size: 1.5rem; letter-spacing: -0.03em; }
+  ol, ul { margin: 1.2rem 0 0; padding: 0; list-style: none; }
+  li { display: flex; gap: 0.85rem; padding-block: 0.75rem; line-height: 1.35; border-top: 1px solid var(--line); }
+  li :global(.icon) { flex: none; margin-top: 0.05rem; color: var(--accent); }
+  b { font-weight: 600; }
+  li p { margin-top: 0.2rem; color: var(--muted); }
+  .not > a { display: inline-block; margin-top: 1.5rem; font-weight: 600; text-decoration: none; }
+  .not > a:hover { text-decoration: underline; }
+  .not > a :global(.icon) { vertical-align: -0.2em; }
+  @media (prefers-reduced-motion: no-preference) { .lamp { animation: lamp 1.6s ease-in-out infinite; } }
+  @keyframes lamp { 50% { opacity: 0.45; } }
+  @media (max-width: 68rem) { .emergency { grid-template-columns: repeat(2, minmax(0, 1fr)); } .call { grid-column: 1 / -1; } }
+  @media (max-width: 44rem) { .emergency { grid-template-columns: minmax(0, 1fr); } .call, .now, .not { padding: 1.5rem 1.25rem; } .not { border-left: 0; border-top: 1px solid var(--line); } .number { font-size: clamp(1.6rem, 8.6vw, 2.4rem); } }
+</style>

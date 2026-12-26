@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import ServiceArt from './ServiceArt.astro';
+import { slugify } from '../lib/posts';
+import type { Service } from '../site';
+
+interface Props {
+  services: Service[];
+}
+const { services } = Astro.props;
+---
+<ul class:list={['services', 'night', `of-${services.length}`]}>
+  {services.map(({ icon, name, summary, includes }) => (
+    <li id={slugify(name)} class="rise" data-spot>
+      <div class="picture"><ServiceArt kind={icon} /></div>
+      <div class="text">
+        <h3><Icon name={icon} size={24} />{name}</h3>
+        <p>{summary}</p>
+        <ul>{includes.map((item) => <li><Icon name="check" size={17} />{item}</li>)}</ul>
+        <a href={`/contact/?service=${encodeURIComponent(name)}#enquiry`} aria-label={`Ask about ${name}`}>Ask about this <Icon name="arrow-right" size={17} /></a>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .services { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; color: var(--text); }
+  .services > li { position: relative; grid-column: span 4; display: flex; flex-direction: column; overflow: hidden; scroll-margin-top: 2rem; background-color: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.3s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .of-4 > li { grid-column: span 3; }
+  .of-2 > li { grid-column: span 6; }
+  .services > li:hover { transform: translateY(-5px); box-shadow: inset 0 0 0 1px var(--accent), 0 30px 50px -30px rgb(var(--glow) / 0.65); }
+  .services > li:target { box-shadow: inset 0 0 0 2px var(--accent), 0 0 90px -30px rgb(var(--glow)); }
+  .picture { height: 11rem; border-bottom: 1px solid var(--line); }
+  .of-4 .picture { height: 10rem; }
+  .text { display: flex; flex: 1; flex-direction: column; padding: 1.5rem 1.6rem 1.6rem; }
+  h3 { display: flex; align-items: center; gap: 0.75rem; font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.025em; }
+  .of-4 h3 { font-size: 1.25rem; }
+  h3 :global(.icon) { flex: none; color: var(--accent); }
+  p { max-width: 36rem; margin-top: 0.6rem; line-height: 1.55; color: var(--muted); }
+  .text ul { margin: 1.1rem 0 1.4rem; padding: 0; list-style: none; }
+  .text ul li { display: flex; gap: 0.6rem; padding-block: 0.28rem; line-height: 1.4; }
+  .text ul :global(.icon) { flex: none; margin-top: 0.15rem; color: var(--accent); }
+  a { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: auto; font-weight: 600; text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  a :global(.icon) { transition: transform 0.25s; }
+  .services > li:hover a :global(.icon) { transform: translateX(5px); }
+  @media (max-width: 68rem) { .services > li { grid-column: span 6; } }
+  @media (max-width: 42rem) { .services > li { grid-column: 1 / -1; } }
+</style>

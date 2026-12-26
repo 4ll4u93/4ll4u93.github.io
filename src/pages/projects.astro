@@ -7,7 +7,8 @@ import Recognition from '../components/Recognition.astro';
 import { getPosts } from '../lib/posts';
 import { ADVISORIES, SITE } from '../site';
 
-const posts = await getPosts();
+// Only the posts that explain one of these findings. The rest are on the blog.
+const posts = (await getPosts()).filter((post) => post.data.cve);
 ---
 <Base title="Research" description={`Published vulnerabilities, exploits and recognition of ${SITE.name}, who leads 4ll4u.`}>
   <header slot="opening" class="top night">

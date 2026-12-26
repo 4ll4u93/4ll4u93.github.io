@@ -1,0 +1,102 @@
+---
+// Six common starting points, each with the three services that fit, in order.
+import Icon from './Icon.astro';
+import ServiceArt from './ServiceArt.astro';
+import { slugify } from '../lib/posts';
+import { SERVICES, SITUATIONS } from '../site';
+
+const situations = SITUATIONS.map(({ icon, name, plan }) => ({
+  icon,
+  name,
+  plan: plan.map(({ service, why }) => {
+    const found = SERVICES.find((item) => item.name === service);
+    if (!found) throw new Error(`No service called "${service}"`);
+    return { ...found, why };
+  }),
+}));
+const ask = (names: string[]) => `/contact/?${names.map((name) => `service=${encodeURIComponent(name)}`).join('&')}#enquiry`;
+---
+<div class="finder night" data-finder>
+  <div class="starts" role="tablist" aria-label="Where are you starting from?" aria-orientation="vertical">
+    {situations.map(({ icon, name }, i) => (
+      <button type="button" role="tab" id={`start-${i}`} aria-controls={`plan-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><Icon name={icon} size={24} />{name}</button>
+    ))}
+  </div>
+  <div class="plans">
+    {situations.map(({ plan }, i) => (
+      <div role="tabpanel" id={`plan-${i}`} aria-labelledby={`start-${i}`} hidden={i > 0}>
+        <ol>
+          {plan.map(({ icon, name, why }, step) => (
+            <li style={`--step:${step}`}>
+              <div class="picture"><ServiceArt kind={icon} /></div>
+              <div class="text"><h3><a href={`#${slugify(name)}`}>{name}</a></h3><p>{why}</p></div>
+            </li>
+          ))}
+        </ol>
+        <a class="button primary" href={ask(plan.map(({ name }) => name))}>Ask about these three <Icon name="arrow-right" size={19} /></a>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('[data-finder]')!;
+  const tabs = [...finder.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  function pick(index: number) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = i !== index;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => pick(i));
+    tab.addEventListener('keydown', (event) => {
+      const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const index = (next + tabs.length) % tabs.length;
+      pick(index);
+      tabs[index].focus();
+    });
+  });
+</script>
+
+<style>
+  .finder { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .starts { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  button { display: flex; flex: 1; align-items: center; gap: 1rem; padding: 1.1rem 1.5rem; font: 500 1.12rem/1.3 var(--sans); text-align: left; color: var(--muted); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+  button:last-child { border-bottom: 0; }
+  button :global(.icon) { flex: none; color: var(--accent); }
+  button:hover { color: var(--text); background: var(--raised); }
+  button[aria-selected='true'] { color: #fff; font-weight: 600; background: var(--fill); }
+  button[aria-selected='true'] :global(.icon) { color: #fff; }
+  button:focus-visible { outline-offset: -4px; outline-color: #fff; }
+  .plans { padding: 1.75rem; background: radial-gradient(40rem 22rem at 100% 0, rgb(var(--glow) / 0.2), transparent 75%); }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
+  ol li { position: relative; display: flex; flex-direction: column; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  /* An arrow leads to the next step, because the order matters. */
+  ol li:not(:last-child)::after { content: ''; position: absolute; top: 6rem; right: -1.6rem; width: 0.8rem; height: 0.8rem; border: solid var(--accent); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .picture { height: 13rem; border-bottom: 1px solid var(--line); }
+  .text { padding: 1.3rem 1.4rem 1.5rem; }
+  h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.03em; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a::before { content: ''; position: absolute; inset: 0; }
+  li:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+  p { margin-top: 0.45rem; line-height: 1.45; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { ol li { animation: step-in 0.5s calc(var(--step) * 0.12s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; } }
+  @keyframes step-in { from { opacity: 0; transform: translateX(-18px); } }
+  @media (max-width: 68rem) {
+    .finder { grid-template-columns: minmax(0, 1fr); }
+    .starts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 0; border-bottom: 1px solid var(--line); }
+    button { border: 0; background: var(--surface); }
+  }
+  @media (max-width: 48rem) {
+    .starts { grid-template-columns: minmax(0, 1fr); }
+    button { padding: 0.9rem 1.15rem; }
+    .plans { padding: 1.15rem; }
+    ol { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+    .picture { height: 10rem; }
+    ol li:not(:last-child)::after { top: auto; right: auto; bottom: -1.35rem; left: calc(50% - 0.4rem); transform: rotate(135deg); }
+  }
+</style>

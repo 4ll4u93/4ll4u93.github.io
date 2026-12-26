@@ -23,6 +23,29 @@ const { id, motif } = Astro.props;
         <li><b>2</b><span>C:\Program Files\…\gbClientService.exe</span><em>never reached</em></li>
       </ol>
     </div>
+  ) : id === 'adcs-esc1-certificate-template' ? (
+    <ol class="stack form">
+      <li style="--t:0"><b>Template</b><span>WebServerCustom</span></li>
+      <li style="--t:1"><b>Requested by</b><span>alice</span></li>
+      <li style="--t:2" class="hot"><b>Name on it</b><span class="typed">administrator</span><em>alice typed this</em></li>
+      <li style="--t:3"><b>Approval</b><span>not required</span></li>
+      <li style="--t:4" class="run"><b>Result</b><span>issued</span><em>logs in as administrator</em></li>
+    </ol>
+  ) : id === 'cloverdx-xxe-configuration-import' ? (
+    <ol class="stack xml">
+      <li style="--t:0"><span>&lt;!DOCTYPE config [</span></li>
+      <li style="--t:1" class="hot"><span>&nbsp; &lt;!ENTITY host SYSTEM "file:///etc/hostname"&gt;</span></li>
+      <li style="--t:2"><span>]&gt;&lt;config&gt;&lt;name&gt;&amp;host;&lt;/name&gt;&lt;/config&gt;</span></li>
+      <li style="--t:4" class="run"><b>Imported</b><span>name = prod-etl-01</span><em>read from the server</em></li>
+    </ol>
+  ) : id === 'first-hour-of-ransomware' ? (
+    <ol class="stack files">
+      <li style="--t:0" class="hot"><b>02:14</b><span>payroll.xlsx<i>.locked</i></span></li>
+      <li style="--t:1" class="hot"><b>02:14</b><span>contracts.zip<i>.locked</i></span></li>
+      <li style="--t:2" class="hot"><b>02:15</b><span>customers.db<i>.locked</i></span></li>
+      <li style="--t:3" class="cut"><b>02:16</b><span>network disconnected</span><em>power stays on</em></li>
+      <li><b>02:17</b><span>backup-01.vhdx</span><em>untouched</em></li>
+    </ol>
   ) : (
     <div class="texture">{Array.from({ length: 12 }, (_, i) => <p style={`--i:${i}`}>{motif.repeat(14)}</p>)}</div>
   )}
@@ -44,6 +67,14 @@ const { id, motif } = Astro.props;
   .stack .run { color: #fff; background: var(--fill); }
   .stack .run b, .stack .run em { color: #fff; }
 
+  .form b { width: 23cqi; }
+  .files b { width: 9cqi; }
+  .xml b { width: auto; }
+  .xml { font-size: clamp(0.72rem, 2.5cqi, 1.3rem); }
+  .files i { font-style: normal; font-weight: 700; }
+  .files .cut { color: #0b0809; font-weight: 600; background: #f7f2f2; }
+  .files .cut b, .files .cut em { color: #0b0809; }
+
   .path { padding: min(5cqi, 2.75rem); }
   .path p { font-size: clamp(0.82rem, 3cqi, 1.7rem); font-weight: 600; line-height: 1.5; letter-spacing: -0.03em; overflow-wrap: anywhere; }
   .path i { display: inline-block; width: 0.75em; height: 1.15em; margin-inline: 0.12em; vertical-align: -0.2em; background: var(--accent); box-shadow: 0 0 24px rgb(var(--glow) / 0.9); }
@@ -62,6 +93,10 @@ const { id, motif } = Astro.props;
     .stack li { animation: reach 8s calc(var(--t) * 1.15s) infinite; }
     .fill span { animation: flood 8s infinite; }
     .run span { animation: decode 9s linear infinite; }
+    .typed { max-width: 13ch; animation: type-in 8s 2.3s steps(13) infinite backwards; }
+    .files i { animation: lock 8s infinite backwards; }
+    .files li:nth-child(2) i { animation-delay: 1.15s; }
+    .files li:nth-child(3) i { animation-delay: 2.3s; }
     .path i { animation: blink 1.1s step-end infinite; }
     .path .read { animation: read 7s steps(10) infinite; display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; }
     .path .first { animation: reach 7s 1.7s infinite; }
@@ -73,6 +108,8 @@ const { id, motif } = Astro.props;
   @keyframes flood { 0% { clip-path: inset(0 100% 0 0); } 12%, 100% { clip-path: inset(0); } }
   @keyframes decode { from { text-indent: 0; } to { text-indent: -22em; } }
   @keyframes read { 0% { max-width: 0; } 22%, 100% { max-width: 10ch; } }
+  @keyframes type-in { 0% { max-width: 0; } 22%, 100% { max-width: 13ch; } }
+  @keyframes lock { 0% { opacity: 0; } 8%, 100% { opacity: 1; } }
   @keyframes blink { 50% { opacity: 0.35; } }
   @keyframes drift-text { to { transform: translateX(-50%); } }
 </style>

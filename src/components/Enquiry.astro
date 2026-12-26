@@ -1,18 +1,22 @@
 ---
 import Icon from './Icon.astro';
-import { CONSULTING, SERVICES, SITE, TEAM } from '../site';
+import { PRACTICES, SITE, TEAM } from '../site';
 
-const services = [...SERVICES, ...CONSULTING];
-const timing = ['As soon as possible', 'In the next three months', 'Only exploring for now'];
+const timing = ['It is happening now', 'As soon as possible', 'In the next three months', 'Only exploring for now'];
 ---
 <!-- Writes the message in the browser. The visitor sends it from their own mail app. -->
-<form class="enquiry night" data-enquiry={SITE.email} data-telegram={`https://t.me/${SITE.telegram}`} data-team={TEAM.name}>
+<form class="enquiry night" id="enquiry" data-enquiry={SITE.email} data-telegram={`https://t.me/${SITE.telegram}`} data-team={TEAM.name}>
   <div class="ask">
     <fieldset>
       <legend>What do you need?</legend>
-      <div class="picks">
-        {services.map(({ icon, name }) => <label><input type="checkbox" name="service" value={name} /><span><Icon name={icon} size={22} />{name}</span></label>)}
-      </div>
+      {PRACTICES.map((practice) => (
+        <div role="group" aria-labelledby={`need-${practice.id}`}>
+          <p class="group" id={`need-${practice.id}`}>{practice.name}</p>
+          <div class="picks">
+            {practice.services.map(({ icon, name }) => <label><input type="checkbox" name="service" value={name} /><span><Icon name={icon} size={22} />{name}</span></label>)}
+          </div>
+        </div>
+      ))}
     </fieldset>
     <fieldset>
       <legend>When?</legend>
@@ -20,6 +24,7 @@ const timing = ['As soon as possible', 'In the next three months', 'Only explori
         {timing.map((name) => <label><input type="radio" name="when" value={name} /><span>{name}</span></label>)}
       </div>
     </fieldset>
+    <p class="hurry" data-hurry hidden><Icon name="siren" size={24} /><span>Call <a href={`tel:${SITE.phone.replaceAll(' ', '')}`}>{SITE.phone}</a> instead of writing, from a phone outside the affected network.</span></p>
     <label class="field">Your company<input type="text" name="company" autocomplete="organization" maxlength="80" /></label>
     <label class="field">Anything we should know<textarea name="notes" rows="3" maxlength="600"></textarea></label>
   </div>
@@ -54,9 +59,14 @@ const timing = ['As soon as possible', 'In the next three months', 'Only explori
     if (data.get('when') || company) lines.push('');
     if (notes) lines.push(notes, '');
     lines.push('Please tell us what you need to scope it.');
-    return { text: lines.join('\n'), subject: `Enquiry: ${services.length === 1 ? services[0] : 'security work'}${company ? `, ${company}` : ''}` };
+    return { text: lines.join('\n'), subject: `${data.get('when') === 'It is happening now' ? 'Incident' : 'Enquiry'}: ${services.length === 1 ? services[0] : 'security work'}${company ? `, ${company}` : ''}` };
   }
+  // Links from the services page arrive with their choices already made.
+  const asked = new URLSearchParams(location.search).getAll('service');
+  form.querySelectorAll<HTMLInputElement>('[name=service]').forEach((box) => (box.checked = asked.includes(box.value)));
+
   function show() {
+    form.querySelector<HTMLElement>('[data-hurry]')!.hidden = new FormData(form).get('when') !== 'It is happening now';
     const { text, subject } = compose();
     draft.textContent = text;
     mail.href = `mailto:${form.dataset.enquiry}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replaceAll('\n', '\r\n'))}`;
@@ -78,13 +88,18 @@ const timing = ['As soon as possible', 'In the next three months', 'Only explori
 </script>
 
 <style>
-  .enquiry { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-  .ask { padding: 2.25rem; }
+  .enquiry { scroll-margin-top: 1.5rem; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .ask { padding: 2.25rem; border-right: 1px solid var(--line); }
   fieldset { margin: 0 0 1.75rem; padding: 0; border: 0; }
   legend, .field { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
   legend { margin-bottom: 0.8rem; }
   .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.5rem; }
-  .when { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .group { margin: 1.1rem 0 0.5rem; font-size: 0.98rem; color: var(--muted); }
+  .when { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hurry { display: flex; gap: 0.8rem; margin: -0.75rem 0 1.75rem; padding: 1rem 1.15rem; line-height: 1.45; color: #fff; background: linear-gradient(100deg, #e02433, #8d0f1b); }
+  .hurry[hidden] { display: none; }
+  .hurry :global(.icon) { flex: none; }
+  .hurry a { font-weight: 600; white-space: nowrap; color: #fff; }
   .picks input { position: absolute; opacity: 0; pointer-events: none; }
   .picks label { position: relative; cursor: pointer; }
   .picks span { display: flex; align-items: center; gap: 0.7rem; min-height: 3.1rem; padding: 0.55rem 0.9rem; line-height: 1.25; background: var(--raised); box-shadow: inset 0 0 0 1px transparent; transition: background-color 0.2s, box-shadow 0.2s; }
@@ -97,7 +112,7 @@ const timing = ['As soon as possible', 'In the next three months', 'Only explori
   .field + .field { margin-top: 1.25rem; }
   .field input, .field textarea { display: block; width: 100%; margin-top: 0.6rem; padding: 0.8rem 1rem; font: 400 1.05rem/1.5 var(--sans); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 0; resize: vertical; }
   .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
-  .draft { display: flex; flex-direction: column; background: radial-gradient(30rem 20rem at 100% 100%, rgb(var(--glow) / 0.22), transparent 75%), #0a0809; border-left: 1px solid var(--line); }
+  .draft { position: sticky; top: 1.5rem; align-self: start; display: flex; flex-direction: column; background: radial-gradient(30rem 20rem at 100% 100%, rgb(var(--glow) / 0.22), transparent 75%), #0a0809; }
   .bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.9rem 1.4rem; font: 500 0.95rem/1.4 var(--mono); color: var(--muted); border-bottom: 1px solid var(--line); }
   .bar i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--line); }
   .bar i:first-child { background: var(--accent); }
@@ -105,6 +120,6 @@ const timing = ['As soon as possible', 'In the next three months', 'Only explori
   pre { flex: 1; min-height: 18rem; margin: 0; padding: 1.5rem 1.4rem; font: 400 1rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
   .send { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 1.4rem; border-top: 1px solid var(--line); }
   .send p { width: 100%; margin-top: 0.3rem; font-size: 0.95rem; color: var(--muted); }
-  @media (max-width: 60rem) { .enquiry { grid-template-columns: minmax(0, 1fr); } .draft { border-left: 0; border-top: 1px solid var(--line); } pre { min-height: 0; } }
+  @media (max-width: 60rem) { .enquiry { grid-template-columns: minmax(0, 1fr); } .ask { border-right: 0; } .draft { position: static; border-top: 1px solid var(--line); } pre { min-height: 0; } }
   @media (max-width: 42rem) { .ask { padding: 1.25rem; } .when { grid-template-columns: minmax(0, 1fr); } }
 </style>

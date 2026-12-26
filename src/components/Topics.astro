@@ -8,7 +8,7 @@ interface Props {
 }
 const { current } = Astro.props;
 const posts = await getPosts();
-const icons: Record<string, string> = { windows: 'monitor', 'exploit-development': 'bug', 'privilege-escalation': 'crown' };
+const icons: Record<string, string> = { windows: 'monitor', 'exploit-development': 'bug', 'privilege-escalation': 'crown', 'active-directory': 'network', 'web-security': 'globe', 'incident-response': 'siren', detection: 'activity' };
 ---
 <ul aria-label="Filter by topic">
   <li><a href="/blog/" aria-current={current ? undefined : 'page'}><Icon name="list" size={19} />All posts<b>{posts.length}</b></a></li>

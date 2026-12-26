@@ -100,6 +100,68 @@ const radar = [[214, 44], [118, 58], [196, 104], [140, 112], [232, 82]];
       <g class="stopped"><path class="hot" d="M193 65l14 14m0-14-14 14" /><text class="hotText" x="200" y="38" text-anchor="middle">secret found</text></g>
     </svg>
   )}
+  {kind === 'mail-warning' && (
+    <svg viewBox="0 0 320 170">
+      <rect class="body" x="94" y="18" width="132" height="88" />
+      <path class="faint" d="M94 18l66 50 66-50" />
+      <path class="hot draw" pathLength="1" d="M94 18l66 50 66-50" />
+      <g class="swap"><rect class="glow" x="52" y="122" width="216" height="32" /><text class="hotText" x="160" y="143" text-anchor="middle">Verify your account</text></g>
+    </svg>
+  )}
+  {kind === 'siren' && (
+    <svg viewBox="0 0 320 170">
+      <path class="faint" d="M36 80h248" />
+      {[36, 98, 160, 222, 284].map((x, i) => <g style={`--i:${i}`}><circle class="node" cx={x} cy="80" r="15" />{i < 3 && <circle class="own" cx={x} cy="80" r="15" />}</g>)}
+      <g style="--i:4"><path class="wall draw" pathLength="1" d="M191 26v108" /><text x="191" y="158" text-anchor="middle">contained</text></g>
+    </svg>
+  )}
+  {kind === 'microscope' && (
+    <svg viewBox="0 0 320 170">
+      <path class="faint" d="M22 88h276" /><path class="hot draw" pathLength="1" d="M22 88h276" />
+      {[['login', 50], ['tool', 122], ['copy', 194], ['wipe', 266]].map(([label, x], i) => <g style={`--i:${i}`}><path class="faint" d={`M${x} ${i % 2 ? 88 : 54}v34`} /><circle class="node" cx={x} cy="88" r="8" /><circle class="own" cx={x} cy="88" r="8" /><text x={x} y={i % 2 ? 140 : 44} text-anchor="middle">{label}</text></g>)}
+    </svg>
+  )}
+  {kind === 'scan-search' && (
+    <svg viewBox="0 0 320 170">
+      {[0, 1, 2, 3].flatMap((row) => [0, 1, 2, 3, 4, 5, 6].map((col) => <rect class="body" x={39 + col * 36} y={17 + row * 36} width="26" height="26" />))}
+      <g style="--i:1"><rect class="own" x="183" y="53" width="26" height="26" /></g><g style="--i:3"><rect class="own" x="75" y="125" width="26" height="26" /></g>
+      <g class="scan"><rect class="beam" x="22" y="8" width="276" height="26" /><path class="hot" d="M22 34h276" /></g>
+    </svg>
+  )}
+  {kind === 'messages-square' && (
+    <svg viewBox="0 0 320 170">
+      <rect class="body" x="22" y="18" width="170" height="36" /><text x="38" y="41">Payroll is down</text>
+      <rect class="body" x="128" y="67" width="170" height="36" /><text x="144" y="90">Is it an attack?</text>
+      <g class="swap"><rect class="glow" x="22" y="116" width="170" height="36" /><text class="hotText" x="38" y="139">Who decides?</text></g>
+    </svg>
+  )}
+  {kind === 'list-checks' && (
+    <svg viewBox="0 0 320 170">
+      {[112, 104, 86, 70, 48, 30, 16].map((h, i) => <g style={`--i:${i}`}><rect class="body" x={34 + i * 37} y={136 - h} width="28" height={h} /><rect class="bar" x={34 + i * 37} y={136 - h} width="28" height={h} /></g>)}
+      <path class="faint" d="M26 136h268" /><text class="axis" x="160" y="158" text-anchor="middle">open findings</text>
+    </svg>
+  )}
+  {kind === 'telescope' && (
+    <svg viewBox="0 0 320 170">
+      {[34, 64, 124, 154].map((y) => <text class="dim" x="24" y={y}>svchost.exe  C:\Windows\System32</text>)}
+      <g class="swap"><rect class="glow" x="10" y="75" width="300" height="30" /><text class="hotText" x="24" y="94">svchost.exe  C:\Users\Public</text></g>
+    </svg>
+  )}
+  {kind === 'landmark' && (
+    <svg viewBox="0 0 320 170">
+      {[1, 2, 3, 4, 5].map((level) => <g style={`--i:${5 - level}`}><rect class="body" x={30 + level * 20} y={150 - level * 27} width={260 - level * 40} height="23" />{level === 3 && <rect class="own" x={30 + level * 20} y={150 - level * 27} width={260 - level * 40} height="23" />}<text class={level === 3 ? 'onHot' : 'dim'} x="160" y={166 - level * 27} text-anchor="middle">level {level}</text></g>)}
+    </svg>
+  )}
+  {kind === 'user-cog' && (
+    <svg viewBox="0 0 320 170">
+      {[['now', 0, 96], ['next', 58, 104], ['later', 124, 84]].map(([label, x, w], i) => <g style={`--i:${i}`}><text class="dim" x="22" y={47 + i * 44}>{label}</text><path class="faint" d={`M88 ${43 + i * 44}h208`} /><path class="hot wide draw" pathLength="1" d={`M${88 + Number(x)} ${43 + i * 44}h${w}`} /></g>)}
+    </svg>
+  )}
+  {kind === 'users' && (
+    <svg viewBox="0 0 320 170">
+      {[0, 1].flatMap((row) => [0, 1, 2, 3, 4].map((col) => <g style={`--i:${(row * 2 + col) % 5}`}><circle class="body" cx={52 + col * 54} cy={34 + row * 72} r="9" /><path class="body" d={`M${36 + col * 54} ${70 + row * 72}a16 16 0 0 1 32 0`} /><path class="own" d={`M${36 + col * 54} ${70 + row * 72}a16 16 0 0 1 32 0Z`} /><circle class="own" cx={52 + col * 54} cy={34 + row * 72} r="9" /></g>))}
+    </svg>
+  )}
 </div>
 
 <style>
@@ -114,6 +176,8 @@ const radar = [[214, 44], [118, 58], [196, 104], [140, 112], [232, 82]];
   .body { stroke: rgb(255 255 255 / 0.3); stroke-width: 1.5; fill: rgb(255 255 255 / 0.025); }
   .hot { stroke: var(--accent); stroke-width: 2.5; }
   .thin { stroke-width: 1.6; }
+  .wide { stroke-width: 11; stroke-linecap: butt; }
+  .wall { stroke: #fff; stroke-width: 3; }
   .node { fill: #0a0809; stroke: rgb(255 255 255 / 0.38); stroke-width: 1.6; }
   .own { fill: var(--accent); stroke: none; }
   .hotText, .tag { fill: var(--accent); font-weight: 700; }
