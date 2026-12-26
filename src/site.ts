@@ -116,16 +116,23 @@ export const CERTIFICATES: Certificate[] = [
   { id: 'osce', short: 'OSCE', name: 'OffSec Certified Expert', issuer: 'OffSec', badge: 'osce.webp', earned: 'Sep 2019' },
   { id: 'oscp', short: 'OSCP+', name: 'OffSec Certified Professional Plus', issuer: 'OffSec', badge: 'oscp.svg', earned: 'Nov 2025, OSCP since Jul 2018' },
   { id: 'crest-crt', short: 'CREST CRT', name: 'CREST Registered Penetration Tester', issuer: 'CREST', badge: 'crest-crt.webp', earned: 'May 2025' },
-  { id: 'cissp', short: 'CISSP', name: 'Certified Information Systems Security Professional', issuer: 'ISC2', badge: 'cissp.webp', plate: true },
   { id: 'aws-security', short: 'AWS Security', name: 'AWS Certified Security, Specialty', issuer: 'Amazon Web Services', badge: 'aws-security.webp', earned: 'Jul 2023', expired: 'Jul 2026' },
   { id: 'az-500', short: 'AZ-500', name: 'Azure Security Engineer Associate', issuer: 'Microsoft', badge: 'az-500.svg', earned: 'May 2023', expired: 'May 2024' },
   { id: 'ceh', short: 'CEH', name: 'Certified Ethical Hacker v9', issuer: 'EC-Council' },
 ];
 
+/** A plan, not a certificate: no badge, not counted, never written after the name.
+    ISC2 allows its marks only to people it has certified. After the exam, leave this as it is until ISC2 confirms. */
+export const NEXT = {
+  title: 'Next: security management',
+  knowledge: 'Working knowledge of risk, security architecture, identity, operations and secure development, from more than nine years in the field.',
+  plan: 'Studying for the CISSP exam, planned for 2027. Not certified yet.',
+};
+
 export const STATS = [
   { icon: 'users', value: '~25', label: 'specialists in the team' },
   { icon: 'bug', value: '4', label: 'published CVEs' },
-  { icon: 'award', value: '11', label: 'certifications earned by our lead' },
+  { icon: 'award', value: '10', label: 'certifications earned by our lead' },
   { icon: 'calendar-days', value: '5+', label: 'years of experience, every member' },
 ];
 
@@ -252,7 +259,7 @@ export const TEAM = {
   /** True of the whole team, unlike the certificates further up, which belong to the lead. */
   strengths: [
     { certs: ['oscp', 'oswe'], name: 'OSCP+ and OSWE', text: 'Held by every member of the team.' },
-    { certs: ['osep', 'cissp'], name: 'OSEP and CISSP', text: 'Held by some members, on top of those two.' },
+    { certs: ['osep'], name: 'OSEP', text: 'Held by some members, on top of those two.' },
     { icon: 'calendar-days', name: '5+ years each', text: 'Every member has at least five years of experience.' },
     { icon: 'building-2', name: 'Enterprise background', text: 'Experience inside leading Vietnamese companies.' },
   ] as { name: string; text: string; icon?: string; certs?: string[] }[],

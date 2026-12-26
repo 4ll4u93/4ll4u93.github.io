@@ -2,14 +2,14 @@
 import Badge from './Badge.astro';
 import { CERTIFICATES } from '../site';
 
-const order = [['osep', 'oswe', 'osed', 'oscp'], ['cissp', 'osce3', 'crest-crt'], ['osce', 'aws-security', 'az-500', 'ceh']];
+const order = [['osep', 'oswe', 'osed'], ['oscp', 'osce3', 'crest-crt', 'osce'], ['aws-security', 'az-500', 'ceh']];
 const rows = order.map((ids) => ids.map((id) => CERTIFICATES.find((cert) => cert.id === id)!));
 const lead = CERTIFICATES.find((cert) => cert.featured)!;
 ---
 <section class="section comb">
   <div class="text">
     <h2>{CERTIFICATES.length} certifications earned by our lead</h2>
-    <p class="lede">Exploit development, evasion and web attacks at expert level, with cloud and governance to match.</p>
+    <p class="lede">Exploit development, evasion and web attacks at expert level, backed by CREST and cloud security.</p>
     <div class="detail" aria-hidden="true">
       <strong>{lead.name}</strong>
       <span>{lead.issuer}, earned {lead.earned}</span>
